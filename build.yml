@@ -1,0 +1,155 @@
+name: Build Mutap Saga APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: 8.5
+      - name: Generate Android project
+        run: |
+          true
+          cat > settings.gradle <<'EOF_MUTAP'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          rootProject.name = "MutapSaga"
+          include ':app'
+          EOF_MUTAP
+          true
+          cat > build.gradle <<'EOF_MUTAP'
+          plugins { id 'com.android.application' version '8.2.2' apply false }
+          EOF_MUTAP
+          true
+          cat > gradle.properties <<'EOF_MUTAP'
+          android.useAndroidX=true
+          org.gradle.jvmargs=-Xmx2g
+          EOF_MUTAP
+          mkdir -p app
+          cat > app/build.gradle <<'EOF_MUTAP'
+          plugins { id 'com.android.application' }
+          android {
+              namespace 'com.mutap.saga'
+              compileSdk 34
+              defaultConfig { applicationId 'com.mutap.saga'; minSdk 24; targetSdk 34; versionCode 1; versionName '1.0' }
+              compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+          }
+          dependencies { implementation 'androidx.webkit:webkit:1.9.0' }
+          EOF_MUTAP
+          mkdir -p app/src/main
+          cat > app/src/main/AndroidManifest.xml <<'EOF_MUTAP'
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <application android:label="Mutap Saga" android:icon="@drawable/ic_launcher" android:theme="@style/T" android:allowBackup="false" android:hardwareAccelerated="true">
+                  <activity android:name=".MainActivity" android:exported="true" android:screenOrientation="sensorLandscape"
+                      android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN"/>
+                          <category android:name="android.intent.category.LAUNCHER"/>
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          EOF_MUTAP
+          mkdir -p app/src/main/res/values
+          cat > app/src/main/res/values/styles.xml <<'EOF_MUTAP'
+          <resources>
+              <style name="T" parent="android:Theme.Material.NoActionBar">
+                  <item name="android:windowBackground">@android:color/black</item>
+                  <item name="android:windowFullscreen">true</item>
+              </style>
+          </resources>
+          EOF_MUTAP
+          mkdir -p app/src/main/res/drawable
+          cat > app/src/main/res/drawable/ic_launcher.xml <<'EOF_MUTAP'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+              <path android:fillColor="#000000" android:pathData="M0,0h108v108h-108z"/>
+              <path android:strokeColor="#FFFFFF" android:strokeWidth="8" android:strokeLineCap="round" android:pathData="M22,38L46,38"/>
+              <path android:strokeColor="#FFFFFF" android:strokeWidth="8" android:strokeLineCap="round" android:pathData="M52,26L66,54"/>
+              <path android:strokeColor="#FFFFFF" android:strokeWidth="8" android:strokeLineCap="round" android:pathData="M72,48L90,32"/>
+              <path android:strokeColor="#D9545A" android:strokeWidth="4" android:strokeLineCap="round" android:pathData="M10,70L98,70"/>
+              <path android:strokeColor="#D9545A" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M18,86L34,92M46,88L62,88M74,92L90,84"/>
+          </vector>
+          EOF_MUTAP
+          mkdir -p app/src/main/java/com/mutap/saga
+          cat > app/src/main/java/com/mutap/saga/MainActivity.java <<'EOF_MUTAP'
+          package com.mutap.saga;
+          
+          import android.app.Activity;
+          import android.content.Intent;
+          import android.net.Uri;
+          import android.os.Build;
+          import android.os.Bundle;
+          import android.view.View;
+          import android.view.WindowManager;
+          import android.webkit.*;
+          import androidx.webkit.WebViewAssetLoader;
+          
+          public class MainActivity extends Activity {
+              WebView w;
+              ValueCallback<Uri[]> fc;
+          
+              @Override protected void onCreate(Bundle b) {
+                  super.onCreate(b);
+                  if (Build.VERSION.SDK_INT >= 28) {
+                      WindowManager.LayoutParams lp = getWindow().getAttributes();
+                      lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+                      getWindow().setAttributes(lp);
+                  }
+                  hide();
+                  w = new WebView(this);
+                  setContentView(w);
+                  WebSettings s = w.getSettings();
+                  s.setJavaScriptEnabled(true);
+                  s.setDomStorageEnabled(true);
+                  s.setMediaPlaybackRequiresUserGesture(false);
+                  s.setAllowFileAccess(false);
+                  final WebViewAssetLoader L = new WebViewAssetLoader.Builder()
+                      .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this)).build();
+                  w.setWebViewClient(new WebViewClient() {
+                      @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+                          return L.shouldInterceptRequest(r.getUrl());
+                      }
+                  });
+                  w.setWebChromeClient(new WebChromeClient() {
+                      @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
+                          if (fc != null) fc.onReceiveValue(null);
+                          fc = cb;
+                          try { startActivityForResult(p.createIntent(), 1); }
+                          catch (Exception e) { fc = null; return false; }
+                          return true;
+                      }
+                  });
+                  w.loadUrl("https://appassets.androidplatform.net/assets/index.html");
+              }
+          
+              @Override protected void onActivityResult(int q, int r, Intent d) {
+                  if (q == 1 && fc != null) {
+                      fc.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(r, d));
+                      fc = null;
+                  }
+              }
+          
+              void hide() {
+                  getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                      | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                      | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_FULLSCREEN
+                      | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
+              }
+              @Override public void onWindowFocusChanged(boolean f) { super.onWindowFocusChanged(f); if (f) hide(); }
+              @Override protected void onPause() { super.onPause(); w.onPause(); }
+              @Override protected void onResume() { super.onResume(); w.onResume(); }
+          }
+          EOF_MUTAP
+          mkdir -p app/src/main/assets
+          cp mutap-saga.html app/src/main/assets/index.html
+      - run: gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MutapSaga-APK
+          path: app/build/outputs/apk/debug/app-debug.apk

@@ -14,18 +14,15 @@ jobs:
           gradle-version: 8.5
       - name: Generate Android project
         run: |
-          true
           cat > settings.gradle <<'EOF_MUTAP'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
           dependencyResolutionManagement { repositories { google(); mavenCentral() } }
           rootProject.name = "MutapSaga"
           include ':app'
           EOF_MUTAP
-          true
           cat > build.gradle <<'EOF_MUTAP'
           plugins { id 'com.android.application' version '8.2.2' apply false }
           EOF_MUTAP
-          true
           cat > gradle.properties <<'EOF_MUTAP'
           android.useAndroidX=true
           org.gradle.jvmargs=-Xmx2g
@@ -45,7 +42,10 @@ jobs:
           cat > app/src/main/AndroidManifest.xml <<'EOF_MUTAP'
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-              <application android:label="Mutap Saga" android:icon="@drawable/ic_launcher" android:theme="@style/T" android:allowBackup="false" android:hardwareAccelerated="true">
+              <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
+              <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
+              <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29"/>
+              <application android:label="Mutap Saga" android:icon="@drawable/ic_launcher" android:theme="@style/T" android:allowBackup="false" android:hardwareAccelerated="true" android:requestLegacyExternalStorage="true">
                   <activity android:name=".MainActivity" android:exported="true" android:screenOrientation="sensorLandscape"
                       android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout">
                       <intent-filter>
@@ -66,34 +66,33 @@ jobs:
           </resources>
           EOF_MUTAP
           mkdir -p app/src/main/res/drawable
-          cat > app/src/main/res/drawable/ic_launcher.xml <<'EOF_MUTAP'
-          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-              <path android:fillColor="#000000" android:pathData="M0,0h108v108h-108z"/>
-              <path android:strokeColor="#FFFFFF" android:strokeWidth="8" android:strokeLineCap="round" android:pathData="M22,38L46,38"/>
-              <path android:strokeColor="#FFFFFF" android:strokeWidth="8" android:strokeLineCap="round" android:pathData="M52,26L66,54"/>
-              <path android:strokeColor="#FFFFFF" android:strokeWidth="8" android:strokeLineCap="round" android:pathData="M72,48L90,32"/>
-              <path android:strokeColor="#D9545A" android:strokeWidth="4" android:strokeLineCap="round" android:pathData="M10,70L98,70"/>
-              <path android:strokeColor="#D9545A" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M18,86L34,92M46,88L62,88M74,92L90,84"/>
-          </vector>
-          EOF_MUTAP
+          cp "$(ls *.png | head -1)" app/src/main/res/drawable/ic_launcher.png
           mkdir -p app/src/main/java/com/mutap/saga
           cat > app/src/main/java/com/mutap/saga/MainActivity.java <<'EOF_MUTAP'
           package com.mutap.saga;
-          
+
           import android.app.Activity;
           import android.content.Intent;
+          import android.content.pm.PackageManager;
           import android.net.Uri;
           import android.os.Build;
           import android.os.Bundle;
+          import android.os.Environment;
+          import android.provider.Settings;
+          import android.util.Base64;
           import android.view.View;
           import android.view.WindowManager;
           import android.webkit.*;
           import androidx.webkit.WebViewAssetLoader;
-          
+          import org.json.JSONArray;
+          import java.io.File;
+          import java.io.FileOutputStream;
+          import java.io.RandomAccessFile;
+
           public class MainActivity extends Activity {
               WebView w;
               ValueCallback<Uri[]> fc;
-          
+
               @Override protected void onCreate(Bundle b) {
                   super.onCreate(b);
                   if (Build.VERSION.SDK_INT >= 28) {
@@ -109,6 +108,7 @@ jobs:
                   s.setDomStorageEnabled(true);
                   s.setMediaPlaybackRequiresUserGesture(false);
                   s.setAllowFileAccess(false);
+                  w.addJavascriptInterface(new Bridge(), "MutapNative");
                   final WebViewAssetLoader L = new WebViewAssetLoader.Builder()
                       .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this)).build();
                   w.setWebViewClient(new WebViewClient() {
@@ -127,14 +127,14 @@ jobs:
                   });
                   w.loadUrl("https://appassets.androidplatform.net/assets/index.html");
               }
-          
+
               @Override protected void onActivityResult(int q, int r, Intent d) {
                   if (q == 1 && fc != null) {
                       fc.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(r, d));
                       fc = null;
                   }
               }
-          
+
               void hide() {
                   getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE
                       | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
@@ -144,6 +144,48 @@ jobs:
               @Override public void onWindowFocusChanged(boolean f) { super.onWindowFocusChanged(f); if (f) hide(); }
               @Override protected void onPause() { super.onPause(); w.onPause(); }
               @Override protected void onResume() { super.onResume(); w.onResume(); }
+
+              /* file access for the game: Mutap:Saga/Songs and Mutap:Saga/Replays */
+              class Bridge {
+                  File f(String p) {
+                      try { File c = new File(p).getCanonicalFile(); return c.getPath().startsWith("/storage/") ? c : null; }
+                      catch (Exception e) { return null; }
+                  }
+                  @JavascriptInterface public boolean hasAccess() {
+                      if (Build.VERSION.SDK_INT >= 30) return Environment.isExternalStorageManager();
+                      return checkSelfPermission(android.Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
+                  }
+                  @JavascriptInterface public void requestAccess() {
+                      runOnUiThread(() -> {
+                          if (Build.VERSION.SDK_INT >= 30) {
+                              try { startActivity(new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:" + getPackageName()))); }
+                              catch (Exception e) { startActivity(new Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION)); }
+                          } else {
+                              requestPermissions(new String[]{android.Manifest.permission.READ_EXTERNAL_STORAGE, android.Manifest.permission.WRITE_EXTERNAL_STORAGE}, 8);
+                          }
+                      });
+                  }
+                  @JavascriptInterface public String root() { return Environment.getExternalStorageDirectory().getAbsolutePath(); }
+                  @JavascriptInterface public boolean ensure(String p) { File d = f(p); return d != null && (d.isDirectory() || d.mkdirs()) && d.isDirectory(); }
+                  @JavascriptInterface public boolean isDir(String p) { File d = f(p); return d != null && d.isDirectory(); }
+                  @JavascriptInterface public String list(String p) {
+                      JSONArray a = new JSONArray(); File d = f(p); File[] l = d == null ? null : d.listFiles();
+                      if (l != null) for (File x : l) { JSONArray e = new JSONArray(); e.put(x.getName()); e.put(x.isDirectory()); a.put(e); }
+                      return a.toString();
+                  }
+                  @JavascriptInterface public String size(String p) { File d = f(p); return String.valueOf(d == null ? 0L : d.length()); }
+                  @JavascriptInterface public String read(String p, double off, double len) {
+                      try (RandomAccessFile r = new RandomAccessFile(f(p), "r")) {
+                          r.seek((long) off); byte[] b = new byte[(int) len]; int n = r.read(b);
+                          return n <= 0 ? "" : Base64.encodeToString(b, 0, n, Base64.NO_WRAP);
+                      } catch (Exception e) { return ""; }
+                  }
+                  @JavascriptInterface public boolean write(String p, String data, boolean append) {
+                      try (FileOutputStream o = new FileOutputStream(f(p), append)) { o.write(Base64.decode(data, Base64.DEFAULT)); return true; }
+                      catch (Exception e) { return false; }
+                  }
+                  @JavascriptInterface public boolean remove(String p) { try { File d = f(p); return d != null && d.delete(); } catch (Exception e) { return false; } }
+              }
           }
           EOF_MUTAP
           mkdir -p app/src/main/assets

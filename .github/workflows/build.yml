@@ -1,0 +1,59 @@
+name: Build Mutap Saga APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+      - name: Unzip project
+        run: |
+          if [ ! -f mutap-saga-android.zip ]; then
+            echo "::error::mutap-saga-android.zip is not on the main page of the repo (check the exact name)"
+            exit 1
+          fi
+          unzip -q mutap-saga-android.zip -d project
+      # Newer files uploaded to the main page of the repo replace the ones inside the zip
+      - name: Use the newer files
+        run: |
+          main=project/app/src/main
+          put() { mkdir -p "$(dirname "$2")"; cp "$1" "$2"; echo "::notice::Using the new $1 (replaced $2)"; }
+          missing() { echo "::warning::$1 is not on the main page of the repo, so the old one in the zip is used"; }
+          if [ -f mutap-saga.html ]; then
+            found=$(find project -type f -name mutap-saga.html)
+            for d in ${found:-$main/assets/mutap-saga.html}; do put mutap-saga.html "$d"; done
+          else missing mutap-saga.html; fi
+          if [ -f AndroidManifest.xml ]; then put AndroidManifest.xml $main/AndroidManifest.xml; else missing AndroidManifest.xml; fi
+          if [ -f MainActivity.kt ]; then
+            d=$(find $main -type f -name MainActivity.kt | head -n 1)
+            if [ -z "$d" ]; then echo "::error::The zip has no MainActivity.kt to replace"; exit 1; fi
+            put MainActivity.kt "$d"
+          else missing MainActivity.kt; fi
+      # The same signing key every build, so a new APK installs over the old one
+      - name: Use the saved signing key
+        run: |
+          if [ -f debug.keystore ]; then
+            dir="${ANDROID_USER_HOME:-$HOME/.android}"
+            mkdir -p "$dir"
+            cp debug.keystore "$dir/debug.keystore"
+          else
+            echo "::warning::debug.keystore is not on the main page of the repo, so this APK will not install over your next one"
+          fi
+      - name: Build APK
+        run: gradle assembleDebug --no-daemon
+        working-directory: project
+      - name: Check which game is in the APK
+        run: |
+          v=$(unzip -p project/app/build/outputs/apk/debug/app-debug.apk assets/mutap-saga.html | grep -o '>build [0-9][^<]*' | head -n 1 | cut -c2- || true)
+          if [ -n "$v" ]; then echo "::notice::The APK contains: $v"; else echo "::warning::The APK still contains the OLD game"; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MutapSaga-APK
+          path: project/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

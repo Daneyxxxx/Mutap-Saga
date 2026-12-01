@@ -22,7 +22,7 @@ h1{margin:0;font-weight:800;letter-spacing:.2em;transition:color .2s}
 input[type=range]{flex:1;accent-color:#d9545a;min-width:80px}
 textarea,input[type=text]{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:12px;padding:10px;font:inherit;min-width:0;flex:1;user-select:text}
 #hud{position:fixed;top:max(10px,env(safe-area-inset-top));right:10px;display:none;gap:8px}
-button,.cd{touch-action:manipulation}#tz{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);background:#d9545a;color:#fff;padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9;max-width:90%;text-align:center}.b:disabled{opacity:.4}
+button,.cd{touch-action:manipulation}#tz{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);background:#d9545a;color:#fff;padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9;width:max-content;max-width:90%;overflow-wrap:anywhere;text-align:center}.b:disabled{opacity:.4}
 .cd{transition:background-color .35s,border-color .35s,transform .45s cubic-bezier(.22,1,.36,1),margin-left .45s cubic-bezier(.22,1,.36,1)}
 #sb{flex:1;min-height:0;display:flex;gap:10px}#ls{min-width:0}
 #ip{display:none;flex:0 0 46%;flex-direction:column;gap:8px;overflow:auto;touch-action:pan-y;padding:12px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15)}
@@ -44,7 +44,7 @@ html.short .s{gap:7px;padding-top:8px;padding-bottom:8px}html.short .pn{gap:7px;
 .df{padding:8px 10px;margin-top:6px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.25)}.df.on{border-color:#d9545a;background:rgba(217,84,90,.35)}
 </style></head><body>
 <canvas id="c"></canvas>
-<div class="s" id="sI" style="justify-content:center;align-items:center;text-align:center"><h1 id="ti" style="font-size:min(calc(var(--h)*.13),64px);white-space:nowrap">MUTAP SAGA</h1><p style="opacity:.7;letter-spacing:.3em">TAP TO ENTER</p><small style="opacity:.45">build 4 · landscape + full screen</small></div>
+<div class="s" id="sI" style="justify-content:center;align-items:center;text-align:center"><h1 id="ti" style="font-size:min(calc(var(--h)*.13),64px);white-space:nowrap">MUTAP SAGA</h1><p style="opacity:.7;letter-spacing:.3em">TAP TO ENTER</p><small style="opacity:.45">build 5 · landscape + full screen</small></div>
 <div class="s" id="sM"><div class="r"><b style="letter-spacing:.2em;flex:1">MUTAP SAGA</b><button class="b" onclick="prof()">👤</button><button class="b" onclick="$('#imf').click()">📥</button><button class="b" onclick="dirs()">📁</button><button class="b" onclick="rset();mode='set';show('#sS')">⚙</button></div>
 <div class="r" id="md"></div><div id="sb"><div id="ls" style="flex:1;overflow:auto;display:flex;flex-direction:column;gap:12px"></div><div id="ip"></div></div><input type="file" id="imf" multiple hidden>
 <div class="r"><button class="b" style="flex:2" onclick="load(ml()[sel])">▶ Play</button><button class="b" style="flex:1" onclick="edit(ml()[sel])">✎ Edit</button><button class="b" onclick="del()">🗑</button><button class="b" style="flex:1" onclick="edit({id:Date.now()+'',name:'New Mutap',dn:'Normal',od:5,cs:5,drop:1.4,len:0,v:2,notes:[]})">＋ New</button></div></div>
@@ -85,7 +85,7 @@ if(maps.some(m=>m.v!=2)){maps.forEach(m=>{if(m.v!=2){(m.notes||[]).forEach(n=>{n
 const D={id:'demo',name:'Mutap Saga Theme',od:5,cs:5,drop:1.3,len:64*B,demo:1,notes:[]};
 for(let i=4;i<62;i++){D.notes.push({t:i*B,x:Math.random(),k:Math.random()*5|0});if(i>=32&&i%2)D.notes.push({t:(i+.5)*B,x:Math.random(),k:Math.random()*5|0})}
 D.notes.sort((a,b)=>a.t-b.t);
-function toast(t){const e=$('#tz');e.textContent=t;e.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.opacity=0,3000)}
+function toast(t,ms){const e=$('#tz');e.textContent=t;e.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.opacity=0,ms||3000)}
 const ml=()=>[D,...maps],show=(...q)=>{document.querySelectorAll('.s,.pn,#hud').forEach(e=>e.classList.remove('on'));q.forEach(s=>$(s).classList.add('on'))};
 /* W x H is the game's own (landscape) size. ROT = the screen is upright, so the page is rotated. PW = width of the editor panel, VW = width of the note area */
 let ROT=false,PW=0,VW=0;const TOUCH=matchMedia('(pointer:coarse)'),EJ=()=>H*(PW?.8:.55),XY=e=>ROT?[e.clientY,innerWidth-e.clientX]:[e.clientX,e.clientY],
@@ -401,7 +401,15 @@ const stars=m=>Math.sqrt(sst(m))*.5,scol=v=>`hsl(${Math.max(0,200-v*30)},80%,58%
 function sets(){const g=new Map();for(const m of ml()){const k=sid(m);if(!g.has(k))g.set(k,[]);g.get(k).push(m)}return[...g.values()].map(a=>{const q=new Map(a.map(m=>[m,stars(m)]));return a.sort((x,y)=>q.get(x)-q.get(y))})}
 function syncSet(m){for(const t of sib(m))if(t!==m){for(const k of['name','lyr','bg','au','len','dim'])t[k]=m[k];t.ly=m.ly?JSON.parse(JSON.stringify(m.ly)):m.ly;t.dr=m.dr?m.dr.slice():m.dr}}
 const mck=m=>{let h=m.notes.length*31+Math.round(m.od*10)*7+Math.round((m.cs==null?5:m.cs)*10)*13+Math.round(m.drop*100)*17|0;for(const n of m.notes)h=Math.imul(h,31)+Math.round(n.t*1000)*7+n.k|0;return h};
-const dl=async(b,n)=>{if(AN){try{if(!AN.hasAccess())return toast('Allow file access first (📁)');const d=AN.root()+'/Download';AN.ensure(d);const w=await new NF(d+'/'+n).createWritable();await w.write(b);await w.close();return toast('Saved to Download/'+n)}catch(e){return toast('Could not save the file')}}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)};
+const dl=(b,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast('Downloaded '+n)};
+/* export = write into the game's own folders (.mts into Songs, .msr into Replays). "Saved" is only shown once the file is there */
+const toFolder=k=>!!(AN||ST[k]),queued=f=>new Promise((ok,no)=>qq(()=>f().then(ok,no))),
+where=k=>AN?ST[k].p.replace(AN.root(),'Phone storage'):stPath(k),saved=(k,n)=>toast('Saved: '+where(k)+'/'+n,9000);
+async function ready(k){if(AN){if(!AN.hasAccess()){AN.requestAccess();toast('NOT saved yet. Turn on "All files access" for Mutap Saga, come back, then export again',9000);return 0}
+if(!ST.root)await stInitN();if(!AN.ensure(ST[k].p))throw new Error('Could not create '+ST[k].p)}
+else if(!await stOK(k))await ST[k].requestPermission({mode:'readwrite'});
+if(await stOK(k))return 1;toast('NOT saved. Allow folder access first (📁)',6000);return 0}
+async function has(k,n){try{if(AN)return +AN.size(ST[k].p+'/'+n)>0;await ST[k].getFileHandle(n);return true}catch(e){return false}}
 let Q=Promise.resolve();const qq=f=>Q=Q.then(f).catch(()=>0);
 /* ===== zip container (.mts = mutap set, .msr = replay). Real ZIP files: JSON is deflated, music/pictures are stored ===== */
 const CT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})(),
@@ -420,7 +428,9 @@ async function packSet(set){const m=set[0],k=aK(m),en=new TextEncoder(),a=await 
 if(m.bg){const b=await ida('b'+k);if(b){bg=new Uint8Array(await b.arrayBuffer());bm=b.type||''}}
 const j={f:'mts',v:1,sid:k,name:m.name,lyr:m.lyr||'',ly:m.ly||null,dr:m.dr||[],len:m.len||0,dim:m.dim==null?.45:m.dim,bg:bg?m.bg:0,am:a.type||'',bm,diffs:set.map(d=>({id:d.id,dn:d.dn||'Normal',od:d.od,cs:d.cs==null?5:d.cs,drop:d.drop,off:d.off||0,notes:d.notes.map(n=>[Math.round(n.t*1000)/1000,Math.round(n.x*1000)/1000,n.k])}))};
 const f=[['set.json',en.encode(JSON.stringify(j))],['audio',new Uint8Array(await a.arrayBuffer())]];if(bg)f.push(['bg',bg]);return zipW(f)}
-async function exs(){try{svm();const n=safe(E.m.name);toast('Packing…');dl(await packSet(sib(E.m)),n+'.mts');toast('Exported '+n+'.mts')}catch(e){toast(e&&e.message?e.message:'Could not export')}}
+async function exs(){try{svm();const a=sib(E.m);if(!await ida('a'+aK(E.m)))return toast('NOT saved. Import music first');
+if(!toFolder('songs'))return dl(await packSet(a),safe(E.m.name)+'.mts');
+if(!await ready('songs'))return;toast('Saving…');const n=await queued(()=>stSet(a));if(!n)throw 0;saved('songs',n)}catch(e){toast('NOT saved'+(e&&e.message?': '+e.message:''),6000)}}
 async function ndf(){const m=E.m;if(!m.au&&!bufs[aK(m)])return toast('Import music first');svm();pl(0);const k=aK(m);m.sid=k;const n=JSON.parse(JSON.stringify(m));n.id=uid();n.sid=k;n.notes=[];n.off=0;n.dn='Difficulty '+(sib(m).length+1);maps.push(n);mark(k);toast('New difficulty');await edit(n)}
 async function impM(file,fn){const z=await zipR(await file.arrayBuffer());if(!z['set.json']||!z.audio)throw 0;const j=JSON.parse(new TextDecoder().decode(z['set.json']));if(j.f!='mts'||!Array.isArray(j.diffs)||!j.diffs.length)throw 0;
 const k=cid(j.sid)||uid();if(fn&&S.ud&&S.ud[k]&&maps.some(x=>sid(x)==k)){S.sf[k]=fn;sv();return null}await au();await ac.decodeAudioData(z.audio.slice().buffer);
@@ -436,7 +446,9 @@ const id=cid(j.id)||uid(),ex=R.find(r=>r.id==id);if(ex){if(fn&&!ex.fn){ex.fn=fn;
 R.push({id,mid:cid(j.mid),sid:cid(j.sid),name:String(j.name||'').slice(0,80),dn:String(j.dn||'').slice(0,40),player:String(j.player||'Player').slice(0,20),date:num(j.date,Date.now(),0,9e15),mods:{dt:+!!md.dt,hd:+!!md.hd,hr:+!!md.hr},off:num(j.off,0,-300,300),ck:j.ck|0,sc:Math.floor(num(j.sc,0,0,1e12)),acc:num(j.acc,0,0,100),tp:num(j.tp,0,0,1e6),r:/^(SS|S|A|B|C|D|F)$/.test(j.r)?j.r:'F',mx:num(j.mx,0,0,1e6)|0,h:[0,1,2].map(i=>num(h[i],0,0,1e6)|0),ms:num(j.ms,0,0,1e6)|0,fn:fn||undefined});
 await ida('r'+id,{ev:ev.map(Number)});sv();return 1}
 async function watch(id){try{const x=R.find(r=>r.id==id),d=await ida('r'+id);if(!x||!d)return toast('Replay data is missing');const m=ml().find(q=>q.id==x.mid);if(!m)return toast('Import this mutap to watch the replay');if(mck(m)!=x.ck)return toast('This map was edited after the replay was recorded');await play(m,{...x,ev:d.ev})}catch(e){toast('Could not start the replay')}}
-async function xrp(id){try{const x=R.find(r=>r.id==id),d=await ida('r'+id);if(!x||!d)throw 0;dl(await repBlob(x,d.ev),safe(x.name)+' - '+safe(x.player)+'.msr');toast('Replay exported')}catch(e){toast('Could not export the replay')}}
+async function xrp(id){try{const x=R.find(r=>r.id==id),d=await ida('r'+id);if(!x||!d)return toast('Replay data is missing');
+if(!toFolder('reps'))return dl(await repBlob(x,d.ev),safe(x.name)+' - '+safe(x.player)+'.msr');
+if(!await ready('reps'))return;const n=x.fn&&await has('reps',x.fn)?x.fn:await queued(()=>stRepW(x));if(!n)throw 0;saved('reps',n)}catch(e){toast('NOT saved'+(e&&e.message?': '+e.message:''),6000)}}
 let dq=null;function drp(id){if(dq!=id){dq=id;return toast('Tap again to delete this replay')}dq=null;delRep(id).then(ri)}
 async function delRep(id){const x=R.find(r=>r.id==id);R=R.filter(r=>r.id!=id);await ida('r'+id,0,1);if(x&&x.fn){const f=x.fn;qq(()=>stDel('reps',f))}sv()}
 function rend(){const N=G.n.length,[a,b,c]=G.h,acc=N?(a*300+b*100+c*30)/(N*300)*100:0,id=G.rp.id;mode='res';show('#sR');$('#sR').innerHTML=`<div style="text-align:center;margin:auto"><div style="opacity:.7;letter-spacing:.2em">REPLAY · ${esc(G.rp.player)}</div><div style="font-size:min(calc(var(--h)*.28),150px);font-weight:900;color:#d9545a;line-height:1">${RT(acc)}</div><h2 style="margin:6px">${Math.floor(G.sc).toLocaleString()}</h2><p>Accuracy ${acc.toFixed(2)}% · Max combo ${G.mx}</p><p style="opacity:.8">300×${a} · 100×${b} · 30×${c} · Miss×${G.ms}</p><div class="r" style="justify-content:center"><button class="b" onclick="watch('${id}')">Watch again</button><button class="b" onclick="menu()">Menu</button></div></div>`}
@@ -451,23 +463,23 @@ const AN=window.MutapNative||null,ST={sup:!!(AN||window.showDirectoryPicker),roo
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)},unb=t=>{const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
 class NF{constructor(p){this.p=p;this.kind='file';this.name=p.split('/').pop()}
 async getFile(){const n=+AN.size(this.p),a=[];for(let o=0;o<n;o+=786432)a.push(unb(AN.read(this.p,o,786432)));return new File(a,this.name)}
-async createWritable(){const p=this.p;let f=1;return{async write(b){const u=new Uint8Array(await new Blob([b]).arrayBuffer());let o=0;do{if(!AN.write(p,b64(u.subarray(o,o+786432)),!f))throw new Error('write');f=0;o+=786432}while(o<u.length)},async close(){if(f)AN.write(p,'',false)},async abort(){}}}}
+async createWritable(){const p=this.p;let f=1;return{async write(b){const u=new Uint8Array(await new Blob([b]).arrayBuffer());let o=0;do{if(!AN.write(p,b64(u.subarray(o,o+786432)),!f))throw new Error('write');f=0;o+=786432}while(o<u.length)},async close(){if(f)AN.write(p,'',false);if(AN.scan)AN.scan(p)},async abort(){}}}}
 class ND{constructor(p){this.p=p;this.kind='directory';this.name=p.split('/').pop()}
 async queryPermission(){return AN.hasAccess()?'granted':'prompt'}
 async requestPermission(){AN.requestAccess();return'prompt'}
 async*entries(){for(const[n,d]of JSON.parse(AN.list(this.p)))yield[n,d?new ND(this.p+'/'+n):new NF(this.p+'/'+n)]}
 async getDirectoryHandle(n,o){const p=this.p+'/'+n;if(o&&o.create)AN.ensure(p);if(!AN.isDir(p))throw new Error('missing');return new ND(p)}
-async getFileHandle(n){return new NF(this.p+'/'+n)}
-async removeEntry(n){AN.remove(this.p+'/'+n)}}
+async getFileHandle(n,o){if(o&&o.create&&!AN.ensure(this.p))throw new Error('could not create '+this.p);return new NF(this.p+'/'+n)}
+async removeEntry(n){AN.remove(this.p+'/'+n);if(AN.scan)AN.scan(this.p+'/'+n)}}
 async function hsave(k,h){if(AN){S.np=S.np||{};S.np[k]=h.p}else await ida('h:'+k,h)}
 async function stInitN(){const b=AN.root();let p=b+'/'+FN;if(!AN.ensure(p)){p=b+'/'+FA;if(!AN.ensure(p))throw 0}ST.root=new ND(p);ST.songs=await ST.root.getDirectoryHandle('Songs',{create:true});ST.reps=await ST.root.getDirectoryHandle('Replays',{create:true});S.cu={};S.sp='';S.sd=1;await hsave('root',ST.root);await hsave('songs',ST.songs);await hsave('reps',ST.reps);sv();await stScan();await stPush('songs');await stPush('reps');rd();toast('Folder ready: '+p)}
 async function stTyped(k){try{const p=($('#pth'+k).value||'').trim().replace(/\/+$/,'');if(!/^\/(storage|sdcard)\//.test(p))return toast('Use a path like /storage/emulated/0/Mutap:Saga/Songs');if(!AN.hasAccess())return toast('Allow file access first');if(!AN.ensure(p))return toast('Could not create that folder');await stSwap(k,new ND(p),1)}catch(e){toast('Could not use that folder')}}
 addEventListener('visibilitychange',()=>{if(AN&&!document.hidden&&mode=='dir'){if(!ST.root&&AN.hasAccess())stSetup();else{rd();stScan()}}});
 async function stOK(k){const h=ST[k];if(!h)return 0;try{return(await h.queryPermission({mode:'readwrite'}))=='granted'}catch(e){return 0}}
-async function wf(d,n,b){const f=await d.getFileHandle(n,{create:true}),w=await f.createWritable();try{await w.write(b);await w.close()}catch(e){try{await w.abort()}catch(x){}throw e}}
+async function wf(d,n,b){const f=await d.getFileHandle(n,{create:true}),w=await f.createWritable();try{await w.write(b);await w.close()}catch(e){try{await w.abort()}catch(x){}throw e}if(AN&&+AN.size(d.p+'/'+n)!==b.size)throw new Error('the file did not arrive on the phone')}
 async function stDel(k,fn){try{if(await stOK(k))await ST[k].removeEntry(fn)}catch(e){}}
-async function stSet(a){if(a[0]&&!a[0].demo)a=sib(a[0]);const m=a[0];if(!m||m.demo||!await stOK('songs'))return;const k=sid(m),v=(S.ud||{})[k],nm=safe(m.name)+' ['+k.slice(-6)+'].mts',o=S.sf[k];await wf(ST.songs,nm,await packSet(a));S.sf[k]=nm;if(S.ud&&S.ud[k]===v)delete S.ud[k];sv();if(o&&o!=nm)try{await ST.songs.removeEntry(o)}catch(e){}}
-async function stRepW(x){if(!await stOK('reps'))return;const d=await ida('r'+x.id);if(!d)return;const nm=safe(x.name)+' ['+safe(x.dn)+'] '+safe(x.player)+' '+x.id.slice(-5)+'.msr';await wf(ST.reps,nm,await repBlob(x,d.ev));x.fn=nm;sv()}
+async function stSet(a){if(a[0]&&!a[0].demo)a=sib(a[0]);const m=a[0];if(!m||m.demo||!await stOK('songs'))return;const k=sid(m),v=(S.ud||{})[k],nm=safe(m.name)+' ['+k.slice(-6)+'].mts',o=S.sf[k];await wf(ST.songs,nm,await packSet(a));S.sf[k]=nm;if(S.ud&&S.ud[k]===v)delete S.ud[k];sv();if(o&&o!=nm)try{await ST.songs.removeEntry(o)}catch(e){}return nm}
+async function stRepW(x){if(!await stOK('reps'))return;const d=await ida('r'+x.id);if(!d)return;const nm=safe(x.name)+' ['+safe(x.dn)+'] '+safe(x.player)+' '+x.id.slice(-5)+'.msr';await wf(ST.reps,nm,await repBlob(x,d.ev));x.fn=nm;sv();return nm}
 async function stPush(k){if(!await stOK(k))return;if(k=='songs'){const seen=new Set();for(const m of maps.slice()){const q=sid(m);if(seen.has(q)||(S.sf[q]&&!(S.ud||{})[q]))continue;seen.add(q);try{await stSet(sib(m))}catch(e){}}}else for(const r of R.slice())if(!r.fn)await stRepW(r)}
 async function stScan(v){let a=0,b=0;try{if(await stOK('songs'))for await(const[n,h]of ST.songs.entries())if(h.kind=='file'&&/\.mts$/i.test(n)&&!Object.values(S.sf).includes(n)){try{if(await impM(await h.getFile(),n))a++}catch(e){}}
 if(await stOK('reps'))for await(const[n,h]of ST.reps.entries())if(h.kind=='file'&&/\.msr$/i.test(n)&&!R.some(r=>r.fn==n)){try{b+=await impR(await h.getFile(),n)}catch(e){}}}catch(e){}

@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.media.MediaScannerConnection
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -153,6 +154,12 @@ class MainActivity : Activity() {
             FileOutputStream(file, append).use { it.write(Base64.decode(data, Base64.DEFAULT)) }
             true
         } catch (e: Exception) { false }
+
+        // tells Android's file index about a new or deleted file, so file manager apps (and a PC over USB) list it
+        @JavascriptInterface
+        fun scan(p: String) {
+            f(p)?.let { MediaScannerConnection.scanFile(applicationContext, arrayOf(it.path), null, null) }
+        }
 
         @JavascriptInterface fun remove(p: String): Boolean = try { f(p)?.delete() == true } catch (e: Exception) { false }
     }

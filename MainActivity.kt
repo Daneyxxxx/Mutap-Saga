@@ -38,6 +38,7 @@ class MainActivity : Activity() {
                 layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
             }
         }
+        fastestScreen()
         web = WebView(this)
         setContentView(web)
         web.settings.javaScriptEnabled = true
@@ -54,6 +55,28 @@ class MainActivity : Activity() {
         }
         web.loadUrl("file:///android_asset/mutap-saga.html")
         goFullScreen()
+    }
+
+    // asks Android to run this app at the screen's fastest refresh rate (90, 120, 144 Hz...) instead of the usual 60 Hz.
+    // Only modes with the same resolution as now are considered, so the picture never changes size.
+    @Suppress("DEPRECATION")
+    private fun fastestScreen() {
+        if (Build.VERSION.SDK_INT < 23) return
+        try {
+            val d = windowManager.defaultDisplay
+            val cur = d.mode
+            var best: android.view.Display.Mode? = null
+            for (m in d.supportedModes) {
+                if (m.physicalWidth == cur.physicalWidth && m.physicalHeight == cur.physicalHeight &&
+                    (best == null || m.refreshRate > best.refreshRate)) best = m
+            }
+            val b = best ?: return
+            window.attributes = window.attributes.apply {
+                preferredDisplayModeId = b.modeId
+                preferredRefreshRate = b.refreshRate
+            }
+        } catch (e: Throwable) {
+        }
     }
 
     // the bars can come back after the keyboard, file picker or Settings, so hide them again each time the game regains focus
@@ -148,18 +171,45 @@ class MainActivity : Activity() {
             }
         } catch (e: Exception) { "" }
 
+        // the reason the last write failed, so the game can show it instead of just "failed"
+        @Volatile private var lastErr = ""
+        @JavascriptInterface fun lastError(): String = lastErr
+
+        // free space on the phone, in bytes
+        @JavascriptInterface fun free(): String = Environment.getExternalStorageDirectory().usableSpace.toString()
+
         @JavascriptInterface
         fun write(p: String, data: String, append: Boolean): Boolean = try {
-            val file = f(p)!!
-            FileOutputStream(file, append).use { it.write(Base64.decode(data, Base64.DEFAULT)) }
+            val file = f(p) ?: throw java.io.IOException("path not allowed: $p")
+            file.parentFile?.let { if (!it.isDirectory) it.mkdirs() }
+            val bytes = Base64.decode(data, Base64.DEFAULT)
+            try {
+                FileOutputStream(file, append).use { it.write(bytes) }
+            } catch (e: java.io.FileNotFoundException) {
+                // an old file left by an earlier install may refuse to be overwritten: replace it
+                if (!append && file.exists() && file.delete()) FileOutputStream(file, false).use { it.write(bytes) } else throw e
+            }
+            lastErr = ""
             true
-        } catch (e: Exception) { false }
+        } catch (e: Throwable) {
+            lastErr = e.message ?: e.javaClass.simpleName
+            false
+        }
 
         // tells Android's file index about a new or deleted file, so file manager apps (and a PC over USB) list it
         @JavascriptInterface
         fun scan(p: String) {
             f(p)?.let { MediaScannerConnection.scanFile(applicationContext, arrayOf(it.path), null, null) }
         }
+
+        // moves or renames a file or folder (used to rename the old Mutap:Saga folder to Mutap)
+        @JavascriptInterface
+        fun move(from: String, to: String): Boolean = try {
+            val a = f(from)
+            val b = f(to)
+            a != null && b != null && a.exists() && !b.exists() &&
+                (b.parentFile?.let { it.isDirectory || it.mkdirs() } ?: true) && a.renameTo(b)
+        } catch (e: Exception) { false }
 
         @JavascriptInterface fun remove(p: String): Boolean = try { f(p)?.delete() == true } catch (e: Exception) { false }
     }

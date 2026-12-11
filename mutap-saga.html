@@ -47,9 +47,19 @@ html.short .s{gap:7px;padding-top:8px;padding-bottom:8px}html.short .pn{gap:7px;
 .bpc small{font-size:9px;letter-spacing:.14em;opacity:.85}.bpc b{font-size:24px}
 .bpc.pl{background:#d9545a;animation:bpp var(--bl,.5s) ease-out infinite}
 @keyframes bpp{0%{transform:scale(1.13)}100%{transform:scale(1)}}
+#mpb{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .4s;z-index:20}
+#mp{position:fixed;left:3%;right:3%;bottom:3%;max-height:90%;display:flex;flex-direction:column;gap:10px;padding:12px 14px;border-radius:22px;background:rgba(14,10,12,.97);border:1px solid rgba(217,84,90,.65);transform:translateY(112%) scale(.95);opacity:0;pointer-events:none;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .35s;z-index:21;overflow:hidden}
+#mpb.open{opacity:1;pointer-events:auto}#mp.open{transform:none;opacity:1;pointer-events:auto}
+#mpg{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;overflow:auto;touch-action:pan-y;min-height:0}html.rot #mpg{touch-action:pan-x pan-y}
+.mg{display:flex;flex-direction:column;gap:6px}.mh{font-size:11px;letter-spacing:.12em;opacity:.8;display:flex;justify-content:space-between;gap:6px}
+.mc{display:block;width:100%;box-sizing:border-box;padding:6px 10px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);text-align:left;color:#fff;font:inherit;transition:background-color .25s,border-color .25s,transform .3s cubic-bezier(.22,1,.36,1)}
+.mc b{font-size:14px}.mc small{display:block;opacity:.65;font-size:11px;font-weight:500;line-height:1.25}.mc:active{transform:scale(.97)}.mc.m1{background:rgba(217,84,90,.38);border-color:#d9545a}
+#mp.open .mc{animation:mi .5s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i)*38ms + 140ms)}@keyframes mi{from{opacity:0;transform:translateY(16px) scale(.96)}}
+.pb{display:flex;align-items:center;gap:8px;font-size:13px;width:min(100%,380px);margin:0 auto}.pb span{flex:0 0 86px;text-align:right;opacity:.8}.pb i{flex:1;height:7px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden}
+.pb b{display:block;height:100%;background:#d9545a;border-radius:4px;transform-origin:0 50%;animation:pg .9s cubic-bezier(.22,1,.36,1) both}@keyframes pg{from{transform:scaleX(0)}}.pb em{flex:0 0 46px;font-style:normal;text-align:left}
 </style></head><body>
-<canvas id="c"></canvas>
-<div class="s" id="sI" style="justify-content:center;align-items:center;text-align:center"><h1 id="ti" style="font-size:min(calc(var(--h)*.13),64px);white-space:nowrap">MUTAP SAGA</h1><p style="opacity:.7;letter-spacing:.3em">TAP TO ENTER</p><small style="opacity:.45">build 9 · breaks + timing + metronome</small></div>
+<canvas id="c"></canvas><div id="mpb" onclick="mpc(0)"></div><div id="mp"></div>
+<div class="s" id="sI" style="justify-content:center;align-items:center;text-align:center"><h1 id="ti" style="font-size:min(calc(var(--h)*.13),64px);white-space:nowrap">MUTAP SAGA</h1><p style="opacity:.7;letter-spacing:.3em">TAP TO ENTER</p><small style="opacity:.45">build 10 · mods + TP + editor</small></div>
 <div class="s" id="sM"><div class="r"><b style="letter-spacing:.2em;flex:1">MUTAP SAGA</b><button class="b" onclick="prof()">👤</button><button class="b" onclick="$('#imf').click()">📥</button><button class="b" onclick="dirs()">📁</button><button class="b" onclick="rset();mode='set';show('#sS')">⚙</button></div>
 <div class="r" id="md"></div><div id="sb"><div id="ls" style="flex:1;overflow:auto;display:flex;flex-direction:column;gap:12px"></div><div id="ip"></div></div><input type="file" id="imf" multiple hidden>
 <div class="r"><button class="b" style="flex:2" onclick="load(ml()[sel])">▶ Play</button><button class="b" style="flex:1" onclick="edit(ml()[sel])">✎ Edit</button><button class="b" onclick="del()">🗑</button><button class="b" style="flex:1" onclick="edit({id:Date.now()+'',name:'New Mutap',dn:'Normal',od:5,cs:5,drop:1.4,len:0,v:2,notes:[]})">＋ New</button></div></div>
@@ -67,7 +77,7 @@ html.short .s{gap:7px;padding-top:8px;padding-bottom:8px}html.short .pn{gap:7px;
 <div class="r"><span>Note drop</span><input type="range" id="dr" min=".6" max="2.5" step=".1"><span id="dv"></span></div>
 <div class="r"><span>Difficulty (OD)</span><input type="range" id="od" min="0" max="10" step=".5"><span id="ov"></span></div>
 <div class="r"><span>Circle size</span><input type="range" id="cs" min="1" max="10" step=".1"><span id="csv" style="min-width:34px;text-align:right"></span><button class="b" id="eac" onclick="S.apc^=1;sv();this.classList.toggle('on',!!S.apc)">◎ Approach</button></div>
-<div style="opacity:.6;font-size:12px">Circle size works like osu!: higher number = smaller circles.</div>
+<div style="opacity:.6;font-size:12px">Circle size: higher number = smaller circles.</div>
 <div class="r"><label class="b" style="flex:1">🖼 Background<input type="file" id="bi" accept="image/*,video/*" hidden></label><button class="b" onclick="rbg()">✕ Remove</button><span>Dim</span><input type="range" id="bd" min="0" max=".9" step=".05"></div>
 <div class="r"><button class="b" onclick="adf()">⛲ Add fountain here</button><button class="b" onclick="E.m.dr=[]">Clear fountains</button><button class="b" onclick="adt()">Auto-detect</button></div>
 <div class="r"><span style="flex:1">Audio delay</span><input type="range" id="fd" min="-300" max="1000" step="5" style="flex:2"><span id="fdv" style="min-width:70px;text-align:right"></span></div>
@@ -79,9 +89,9 @@ html.short .s{gap:7px;padding-top:8px;padding-bottom:8px}html.short .pn{gap:7px;
 <div id="tz"></div><div id="hud"><button class="b" id="fdn" style="display:none" onclick="mode=='lyr'?lye(1):fend(1)">✔</button><button class="b" id="pz">II</button><button class="b" onclick="quit()">✕</button></div>
 <script>
 window.onerror=(m,u,l)=>toast('Error: '+m+' (line '+l+')');addEventListener('unhandledrejection',e=>toast('Error: '+((e.reason&&e.reason.message)||e.reason)));
-const $=s=>document.querySelector(s),C=$('#c'),X=C.getContext('2d',{alpha:false}),B=60/128,PI=Math.PI,fd=new Uint8Array(256),esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-let lt=0,fp=60,lowT=0,W,H,ac,an,bus,mt0=0,mb=0,mode='intro',G,E,sel=0,P=[],pulse=0,avg=0,lv=0,la=0,kiai=0,pr=[0,0,0,0,0],bufs={};
-const S=Object.assign({g:2,l:0,h:.24,b:{},q:1,cap:0,fp:1,ao:1,px:1,ft:1,bm:1,fi:1,pi:1,apc:1,vis:1,sl:1,nm:'Player',lf:0,hsm:0,met:0,mv:.6,dv:4,pf:{n:0,sc:0,ac:0},sf:{},cu:{}},JSON.parse(localStorage.mts||'{}')),M={dt:0,hd:0,hr:0};if(!S.u8){S.u8=1;S.cap=0}
+const $=s=>document.querySelector(s),C=$('#c'),X0=C.getContext('2d',{alpha:false}),B=60/128,PI=Math.PI,fd=new Uint8Array(256),esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+let X=X0,lt=0,fp=60,lowT=0,W,H,ac,an,OUT,bus,ax=0,ED=null,mt0=0,mb=0,mode='intro',G,E,sel=0,P=[],pulse=0,avg=0,lv=0,la=0,kiai=0,pr=[0,0,0,0,0],bufs={};
+const S=Object.assign({g:2,l:0,h:.24,b:{},q:1,cap:0,fp:1,ao:1,px:1,ft:1,bm:1,fi:1,pi:1,apc:1,vis:1,sl:1,nm:'Player',lf:0,hsm:0,met:0,mv:.6,dv:4,pf:{n:0,sc:0,ac:0},sf:{},cu:{}},JSON.parse(localStorage.mts||'{}')),M={ap:0,sl:0,hd:0,dt:0,ms:0,nc:0,on:0,hr:0,ez:0,nf:0,dc:0,ve:0,cv:0,sp:1.25};if(!S.u8){S.u8=1;S.cap=0}
 let maps=JSON.parse(localStorage.mtm||'[]'),R=[];try{R=JSON.parse(localStorage.mtr||'[]')}catch(e){}
 const aK=m=>m.sid||m.id,sid=aK,sib=m=>maps.filter(x=>sid(x)==sid(m));
 const sv=()=>{try{localStorage.mts=JSON.stringify(S);localStorage.mtm=JSON.stringify(maps);localStorage.mtr=JSON.stringify(R)}catch(e){toast('Phone storage is full - could not save')}};
@@ -123,9 +133,11 @@ function hsd(){const t=atob(HS),a=new Uint8Array(t.length);for(let i=0;i<t.lengt
 /* hitsound for a circle that was hit. Synced (0): a slightly early tap plays on the circle's own beat on the audio clock, so it leaves the speaker
    together with the music; a late or on-time tap plays at once. Instant (1): always at once. A missed circle never plays anything */
 function hhs(n){if(S.hsm==0&&ac&&G&&G.hg){const T=G.t0+n.t/G.r;if(T>ac.currentTime+.002&&T<ac.currentTime+.3){hsp(T,G.hg);return}}hsp()}
-function hsp(t,d){if(HB&&ac){const q=ac.createBufferSource();q.buffer=HB;q.connect(d||ac.destination);q.start(t||0)}}
+function hsp(t,d){if(HB&&ac){const q=ac.createBufferSource();q.buffer=HB;q.connect(d||OUT);q.start(t||0)}}
 const nb=()=>{bus=ac.createGain();bus.connect(an)};
-async function au(){if(!ac){const A=window.AudioContext||webkitAudioContext;try{ac=new A({latencyHint:0})}catch(e){ac=new A()}an=ac.createAnalyser();an.fftSize=512;an.smoothingTimeConstant=.6;an.connect(ac.destination);vg();nb();hsd()}await Promise.race([ac.resume(),new Promise(r=>setTimeout(r,600))])}
+/* one soft limiter for all sound: loud music plus a hitsound used to add up past full scale and crackle. Below 0.8 nothing is changed */
+function mkOut(){const g=ac.createGain();g.gain.value=.5;const w=ac.createWaveShaper(),n=4096,c=new Float32Array(n);for(let i=0;i<n;i++){const x=(i/(n-1)*2-1)*2,a=Math.abs(x);c[i]=Math.sign(x)*(a<.8?a:.8+.2*Math.tanh((a-.8)/.2))}w.curve=c;w.oversample='2x';g.connect(w);w.connect(ac.destination);return g}
+async function au(){if(!ac){const A=window.AudioContext||webkitAudioContext;try{ac=new A({latencyHint:'interactive'})}catch(e){ac=new A()}OUT=mkOut();an=ac.createAnalyser();an.fftSize=512;an.smoothingTimeConstant=.6;an.connect(OUT);vg();nb();hsd()}await Promise.race([ac.resume(),new Promise(r=>setTimeout(r,600))])}
 function tn(t,ty,f0,f1,v,d){const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(bus);o.start(t);o.stop(t+d)}
 function sy(t,i){if(i==16||i==48)setTimeout(drop,Math.max(0,(t-ac.currentTime)*1000));tn(t,'sine',170,40,.9,.3);tn(t+B/2,'sawtooth',7000,6000,.035,.05);if(i%2)tn(t,'triangle',300,120,.3,.12);if(i>=8){const b=[55,55,73,82][i>>2&3];tn(t,'sawtooth',b,b,.25,B*.9)}if(i>=16){const f=[440,523,659,784][i&3]*(i>=48?1.5:1);tn(t,'square',f,f,.1,B*.4);tn(t+B/2,'square',f*2,f*2,.06,.1)}}
 function mus(){if(!ac||mode=='play'||mode=='edit'||PV)return;if(!mt0){mt0=ac.currentTime+.1;mb=0}while(mt0+mb*B<ac.currentTime+1.2){sy(mt0+mb*B,mb%64);mb++}}
@@ -139,7 +151,7 @@ const up=ac.createGain();up.channelCount=2;up.channelCountMode='explicit';up.cha
 const sp=ac.createChannelSplitter(2);up.connect(sp);AL=ac.createAnalyser();AR=ac.createAnalyser();AL.fftSize=AR.fftSize=1024;sp.connect(AL,0);sp.connect(AR,1)}
 function spec(){if(!SA)return;SA.getByteFrequencyData(sf);const hz=ac.sampleRate/2048;for(let i=0;i<NB;i++){const a=Math.floor(40*Math.pow(300,i/NB)/hz),z=Math.max(a+1,Math.ceil(40*Math.pow(300,(i+1)/NB)/hz));let m=0;for(let j=a;j<z&&j<1024;j++)m=Math.max(m,sf[j]);
 const v=Math.min(1,Math.pow(Math.max(0,(m-70)/185),1.7)*(1+i/NB*.5));VB[i]+=(v-VB[i])*ek(v>VB[i]?55:180)}}
-/* left glow follows the left channel, right glow the right channel; beats flash the sides in turn, like osu!lazer */
+/* left glow follows the left channel, right glow the right channel; beats flash the sides in turn */
 function side(beat){const r=[0,0];if(AL)[AL,AR].forEach((A,i)=>{A.getByteTimeDomainData(td);let q=0;for(let j=0;j<1024;j++){const v=(td[j]-128)/128;q+=v*v}r[i]=Math.sqrt(q/1024)});
 pk=Math.max(r[0],r[1],pk*Math.exp(-fdt/6000),.06);
 if(beat){const i=bn++&1;LF[i]=1;if(kiai>.5)LF[i^1]=Math.max(LF[i^1],.7)}
@@ -148,7 +160,7 @@ function fx(){let b=0,a=0,beat=0;if(an){an.getByteFrequencyData(fd);for(let i=0;
 const k=q=>1-Math.pow(q,dk);avg+=(b-avg)*k(.97);pulse*=Math.pow(.9,dk);lv+=(a-lv)*k(.95);la+=(lv-la)*k(.996);kiai+=((lv>la*1.25+3?1:0)-kiai)*k(.94);bp+=(pulse-bp)*ek(45);for(let i=0;i<64;i++)sfd[i]+=(fd[i]-sfd[i])*ek(fd[i]>sfd[i]?60:200);spec();side(beat)}
 /* drawing */
 /* visual effects: background media, parallax, lights, fountain */
-let BG=null,btk=0,px=0,py=0,tx=0,ty=0,bx0=null,by0=0,gyT=-9e9,dp=0,df=0,dk=1;const FT=[],SW=[];
+let BG=null,btk=0,px=0,py=0,tx=0,ty=0,bx0=null,by0=0,gyT=-9e9,dp=0,df=0,dk=1;const FPM=300,FPA=new Float32Array(FPM*7),SW=[];let FPN=0;
 const mk=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));return c},
 gs=(r,g,b)=>mk(64,64,x=>{const q=x.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,`rgba(${r},${g},${b},1)`);q.addColorStop(.3,`rgba(${r},${g},${b},.45)`);q.addColorStop(1,`rgba(${r},${g},${b},0)`);x.fillStyle=q;x.fillRect(0,0,64,64)}),
 sg=(r,g,b)=>mk(128,256,x=>{const q=x.createLinearGradient(0,0,128,0);[[0,1],[.12,.7],[.35,.3],[.65,.08],[1,0]].forEach(([p,a])=>q.addColorStop(p,`rgba(${r},${g},${b},${a})`));x.fillStyle=q;x.fillRect(0,0,128,256);
@@ -171,7 +183,7 @@ function dbg(){if(!BG||!S.bm)return 0;const e=BG.el,v=BG.vid,w=v?e.videoWidth:e.
 const z=1.14+bp*.025+dp*.04,s=Math.max(W/w,H/h)*z,dw=w*s,dh=h*s;X.drawImage(e,(W-dw)/2-px*W*.035,(H-dh)/2-py*H*.035,dw,dh);
 const dm0=BG.m.dim==null?.45:BG.m.dim,dim=dm0*(1-dp*.5)*(1-df*.3);if(dim>0){X.globalAlpha=Math.min(.95,dim);X.fillStyle='#000';X.fillRect(0,0,W,H);X.globalAlpha=1}return 1}
 /* fountain: n sparks from the bottom, e = emitter 0-4 or -1 random */
-function fo(n,e){if(!S.ft)return;n=Math.ceil(n*[.4,1,2][S.fi]);const u=Math.min(W,H),fm=[.4,1,2][S.fi],cap=[70,220,420][S.g-1]*fm,ey=mode=='edit'?EJ():H;for(let i=0;i<n&&FT.length<cap;i++){const k=e>=0?e:Math.random()*5|0;FT.push({x:W*(.1+.2*k)+(Math.random()-.5)*W*.04,y:ey,vx:(Math.random()-.5)*H*.01+(k-2)*H*.0022,vy:-H*(.019+Math.random()*.013),s:u*(.035+Math.random()*.045),l:1,c:Math.random()*3|0})}}
+function fo(n,e){if(!S.ft)return;n=Math.ceil(n*[.4,1,2][S.fi]*.6);const u=Math.min(W,H),cap=Math.min(FPM,[56,120,190][S.g-1]*[.5,1,1.4][S.fi]|0),ey=mode=='edit'?EJ():H;for(let i=0;i<n&&FPN<cap;i++){const k=e>=0?e:Math.random()*5|0,o=FPN++*7;FPA[o]=W*(.1+.2*k)+(Math.random()-.5)*W*.04;FPA[o+1]=ey;FPA[o+2]=(Math.random()-.5)*H*.01+(k-2)*H*.0022;FPA[o+3]=-H*(.019+Math.random()*.013);FPA[o+4]=u*(.045+Math.random()*.055);FPA[o+5]=1;FPA[o+6]=Math.random()*3|0}}
 function drop(){dp=1;df=1;if(S.ft){SW.push({r:0,a:1});fo([40,100,180][S.g-1],-1)}}
 /* offline drop finder: big jump in bass+level after a calmer part */
 function dd(b){const d=b.getChannelData(0),sr=b.sampleRate,h=sr/10|0,n=d.length/h|0;if(n<60)return[];const al=1-Math.exp(-2*PI*160/sr),e=new Float32Array(n);let lp=0;
@@ -181,6 +193,8 @@ for(let i=25;i<n-10;i++){let a=0,c=0;for(let j=i-22;j<i-2;j++)a+=e[j];a/=20;for(
 sc.sort((x,y)=>y[1]-x[1]);const o=[];for(const[i]of sc){if(o.length<6&&o.every(j=>Math.abs(j-i)>100))o.push(i)}
 return o.sort((a,b)=>a-b).map(i=>Math.round(i*h/sr*100)/100)}
 function ln(x,y,k,L,col,a,w){const t=[0,90,62,-35][k]*PI/180,c=Math.cos(t)*L,s=Math.sin(t)*L;X.globalAlpha=a;X.strokeStyle=col;X.lineWidth=w;X.lineCap='round';X.beginPath();X.moveTo(x-c,y-s);X.lineTo(x+c,y+s);X.stroke();X.globalAlpha=1}
+let BC=null,BCx=null,bgT=-1e9;
+function bgc(a){bg(a)}
 function bg(d){const u=Math.min(W,H),t=performance.now(),fa=mode=='play'?.7:1,ox=-px*u*.1,oy=-py*u*.07,ey=mode=='edit'?EJ():H,gl=Math.min(1.2,.1+lv/170+bp*.3+dp*.7);
 X.globalCompositeOperation='source-over';X.globalAlpha=1;X.fillStyle='#000';X.fillRect(0,0,W,H);
 const has=(mode=='play'||mode=='edit'||mode=='res'||mode=='load'||mode=='free')&&dbg();
@@ -193,7 +207,7 @@ if(S.sl){const q=[.8,.92,1][S.g-1]*(mode=='play'?.85:mode=='free'?.8:1);for(let 
 const no=[6,12,20][S.g-1];for(let i=0;i<no;i++){const o=OR[i],v=sfd[o.b]/255,yy=((o.y-t*.000012*(.4+o.z))%1+1)%1,s=u*(.05+o.z*.1)*(1+v*.7+bp*.15+dp*.4);X.globalAlpha=Math.min(1,(.05+v*.55+dp*.25)*(.35+o.z*.65)*fa);X.drawImage(SP[o.c],W*o.x+ox*o.z*1.2-s/2,H*yy+oy*o.z*1.2-s/2,s,s)}
 /* fountain */
 const cap=[70,220,420][S.g-1];if(S.ft&&dp>.02)fo(Math.floor(dp*cap/45*dk+Math.random()),-1);
-const gr=H*.0006*dk;let w2=0;for(let i=0;i<FT.length;i++){const p=FT[i];p.vy+=gr;p.x+=p.vx*dk;p.y+=p.vy*dk;p.l-=.01*dk;if(p.l>0&&p.y<ey+30){const s=p.s*(.6+p.l*.6);X.globalAlpha=Math.min(1,p.l*1.3)*.85*fa;X.drawImage(SP[p.c],p.x+ox*.9-s/2,p.y+oy*.9-s/2,s,s);FT[w2++]=p}}FT.length=w2;
+const gr=H*.0006*dk;let w2=0;for(let i=0;i<FPN;i++){const o=i*7;FPA[o+3]+=gr;FPA[o]+=FPA[o+2]*dk;FPA[o+1]+=FPA[o+3]*dk;const l=FPA[o+5]-.01*dk;FPA[o+5]=l;if(l>0&&FPA[o+1]<ey+30){const s=FPA[o+4]*(.6+l*.6);X.globalAlpha=Math.min(1,l*1.3)*.85*fa;X.drawImage(SP[FPA[o+6]],FPA[o]+ox*.9-s/2,FPA[o+1]+oy*.9-s/2,s,s);if(w2!=i)FPA.copyWithin(w2*7,o,o+7);w2++}}FPN=w2;
 for(let i=SW.length-1;i>=0;i--){const s=SW[i];s.r+=W*.025*dk;s.a-=.02*dk;if(s.a<=0){SW.splice(i,1);continue}X.globalAlpha=s.a*.8*fa;X.strokeStyle='#ff8a8f';X.lineWidth=4+s.a*8;X.beginPath();X.arc(W/2+ox*.3,ey,s.r,0,PI*2);X.stroke()}
 dp*=Math.pow(.985,dk);df*=Math.pow(.9,dk);
 X.globalCompositeOperation='source-over';X.globalAlpha=1;
@@ -207,7 +221,7 @@ function dvis(){if(!S.vis||!SA)return;const u=Math.min(W,H),intro=mode[0]=='i',g
 if(intro){const R=u*.36*(1+bp*.04),n=NB*2;X.lineWidth=Math.max(2,R*PI/n*1.1);for(let j=0;j<n;j++){const v=VB[j<NB?j:n-1-j],a=(j+.5)/n*PI*2-PI/2,c=Math.cos(a),s=Math.sin(a),L=2+v*u*.13;X.moveTo(W/2+c*R,H/2+s*R);X.lineTo(W/2+c*(R+L),H/2+s*(R+L))}X.globalAlpha=.8}
 else{const base=mode=='edit'?EJ():game?H*(1-S.h):H,top=H*(game?.15:.2),st=VW/(NB*2);X.lineWidth=Math.max(2,st*.62);for(let i=0;i<NB;i++){const L=1+VB[i]*top;for(const d of[-1,1]){const x=VW/2+d*(i+.5)*st;X.moveTo(x,base);X.lineTo(x,base-L)}}X.globalAlpha=game?.32:.5}
 X.stroke();X.restore()}
-/* circle size 1-10 uses the osu! radius curve; 5 is the size the game had before */
+/* circle size 1-10 uses a radius curve; 5 is the size the game had before */
 const CR=cs=>Math.max(18,Math.min(Math.min(W,H)*.075,W*.058))*(54.4-4.48*(cs==null?5:cs))/32,CM=r=>Math.max(VW*.06,r+4),NX=(x,r)=>CM(r)+x*(VW-2*CM(r));
 function nt(n,y,a,col,r){const u=Math.min(W,H),x=NX(n.x,r);if(S.g>2){X.globalAlpha=a*Math.min(1,.3+bp*.35+dp*.35);X.drawImage(RG,x-r*2,y-r*2,r*4,r*4)}
 X.globalAlpha=a*.6;X.fillStyle='#14080a';X.beginPath();X.arc(x,y,r,0,PI*2);X.fill();X.strokeStyle=col;X.lineWidth=Math.max(1.5,Math.min(Math.max(3,u*.012),r*.2));X.globalAlpha=a;X.stroke();X.globalAlpha=1;nm(x,y,n.k,Math.max(11,r*1.15),col,a)}
@@ -215,19 +229,72 @@ X.globalAlpha=a*.6;X.fillStyle='#14080a';X.beginPath();X.arc(x,y,r,0,PI*2);X.fil
 function apr(n,y,left,lead,r,a,next){if(!S.apc||left<0||left>lead||a<=0)return;const k=left/lead;X.globalAlpha=a*(next?Math.max(.65,1-k*.4):Math.min(.75,.15+(1-k)*.9));X.strokeStyle=next?'#ff6a70':'#fff';X.lineWidth=Math.max(1.5,r*(next?.14:.08));X.beginPath();X.arc(NX(n.x,r),y,r*(1+2*k),0,PI*2);X.stroke();X.globalAlpha=1}
 const bt=()=>{const[a,b]=[[8,W-8],[W*.2,W*.8],[8,W*.62],[W*.38,W-8]][S.l],w=(b-a-24)/5;return[0,1,2,3,4].map(i=>[a+i*(w+6),w])};
 function btns(jy,ck=-1){X.strokeStyle='#d9545a';X.fillStyle='#d9545a';X.lineWidth=3+bp*3+dp*3;X.beginPath();X.moveTo(0,jy);X.lineTo(W,jy);X.stroke();const bh=H-jy-24,u=Math.min(W,H);bt().forEach(([x,w],i)=>{pr[i]*=Math.pow(.85,dk);X.globalAlpha=.08+pr[i]*.5+(i==ck?.25:0);X.lineWidth=2;X.beginPath();(X.roundRect||X.rect).call(X,x,jy+12,w,bh,14);X.fill();X.globalAlpha=1;X.strokeStyle='#d9545a';X.stroke();nm(x+w/2,jy+12+bh/2,i,Math.min(w,bh)*.55,'#fff',.9)})}
+/* ===== mods ===== */
+const MODS=[['ap','Autoplay',0,'Plays a perfect game for you'],['sl','Slide',0,'Slide a finger onto a key and the game taps it for you'],
+['hd','Hidden',1,'Notes fade out before they reach the line'],['dt','Double Time',1,'1.8× speed'],['ms','Master',1,'Blinds cover the field, notes only show near the line'],['nc','Nightcore',1,'1.8× speed with a higher pitch'],['on','On Note',1,'Only a perfect 300 counts, anything less is a miss'],['hr','Hard Rock',1,'Tighter timing, smaller circles, faster fall'],
+['ez','Easy',2,'Bigger circles, slower fall, gentler health'],['nf','No Fail',2,'You can not fail'],['dc','Daycore',2,'0.75× speed with a lower pitch'],['ve','Very Easy',2,'Everything is much easier, much less TP'],
+['cv','Custom Speed',3,'Any speed from 0.5× to 2.0×']],
+MX={dt:['nc','dc','cv'],nc:['dt','dc','cv'],dc:['dt','nc','cv'],cv:['dt','nc','dc'],ez:['hr','ve'],hr:['ez','ve'],ve:['ez','hr','on'],hd:['ms'],ms:['hd'],ap:['sl','on','nf'],sl:['ap'],on:['ap','ve'],nf:['ap']},
+MA={ap:'AP',sl:'SL',hd:'HD',dt:'DT',ms:'MS',nc:'NC',on:'ON',hr:'HR',ez:'EZ',nf:'NF',dc:'DC',ve:'VE'},
+rt=md=>md.r||(md.dt?1.25:1),mcf=(a,b)=>(MX[a]||[]).includes(b)||(MX[b]||[]).includes(a),
+rmul=r=>r>=1?1+(r-1)*.4:Math.max(.3,1-(1-r)*.6),
+mlb=md=>{const a=[];for(const k in MA)if(md[k])a.push(MA[k]);if(md.cv)a.push('×'+(+md.sp).toFixed(2).replace(/0$/,''));return a.join(' ')},
+mdc=md=>{const o={};for(const[k]of MODS)if(k!='ap'&&k!='sl')o[k]=+!!md[k];o.sp=num(md.sp,1,.5,2);o.r=num(md.r,0,0,3);return o};
+function mdM(){const o={};for(const[k]of MODS)o[k]=+!!M[k];o.sp=+M.sp;o.r=M.dt||M.nc?1.8:M.dc?.75:M.cv?+M.sp:1;return o}
+function smul(md){let x=rmul(rt(md));if(md.hd)x*=1.06;if(md.ms)x*=1.12;if(md.on)x*=1.1;if(md.hr)x*=1.1;if(md.ez)x*=.5;if(md.nf)x*=.5;if(md.ve)x*=.3;return x}
+function tmul(md){let x=1;if(md.hd)x*=1.06;if(md.ms)x*=1.12;if(md.on)x*=1.15;if(md.hr)x*=1.08;if(md.ez)x*=.85;if(md.nf)x*=.92;if(md.dc)x*=.95;if(md.ve)x*=.4;return x}
+/* what the mods change for one map: timing windows, circle size, fall time, score multiplier */
+function mfx(m,md){const od=Math.max(0,Math.min(10,m.od+(md.hr?2:0)-(md.ve?3:0))),c0=m.cs==null?5:m.cs,cs=Math.max(1,Math.min(10,c0+(md.hr?1.2:0)-(md.ez?1.5:0)-(md.ve?2.5:0)));
+return{od,cs,w:[80-6*od,140-8*od,200-10*od].map(v=>v/1000),dr:m.drop/(md.hr?1.15:1)*(md.ez?1.3:1)*(md.ve?1.6:1),mm:smul(md)}}
+function mtg(k){const on=!M[k];M[k]=+on;if(on)for(const o in M)if(o!=k&&o!='sp'&&M[o]&&mcf(k,o))M[o]=0;mpu()}
+function msp(v){M.sp=+v;if(!M.cv)mtg('cv');else mpu()}
+function mrs(){for(const k in M)if(k!='sp')M[k]=0;mpu()}
+function mpu(){mbl();document.querySelectorAll('#mp .mc[data-k]').forEach(e=>e.classList.toggle('m1',!!M[e.dataset.k]));const md=mdM(),v=$('#mspv'),z=$('#mpm');if(v)v.textContent=(+M.sp).toFixed(2)+'×';
+if(z)z.textContent=!mlb(md)?'no mods':md.ap||md.sl?'no TP with assists':'Score ×'+smul(md).toFixed(2)+' · TP ×'+tmul(md).toFixed(2)+(rt(md)!=1?' · speed ×'+rt(md).toFixed(2):'')}
+function mpr(){let i=0;const H4=[['AUTOMATION','no TP'],['DIFFICULTY INCREASE','TP up'],['DIFFICULTY DECREASE','TP down'],['CONVERSION','speed']];
+$('#mp').innerHTML=`<div class="r"><b style="letter-spacing:.2em;flex:1">MODS</b><span id="mpm" style="opacity:.85;font-size:13px"></span><button class="b" onclick="mrs()">Reset</button><button class="b" onclick="mpc(0)">Done</button></div><div id="mpg">`+H4.map(([h,t],g)=>`<div class="mg"><div class="mh"><span>${h}</span><span>${t}</span></div>`+MODS.filter(q=>q[2]==g).map(([k,n,,d])=>`<button class="mc" data-k="${k}" style="--i:${i++}" onclick="mtg('${k}')"><b>${n}</b><small>${d}</small></button>`).join('')+(g==3?`<div class="mc" style="--i:${i++}"><div class="r" style="flex-wrap:nowrap"><input type="range" min="0.5" max="2" step="0.05" value="${M.sp}" oninput="msp(this.value)"><b id="mspv"></b></div></div>`:'')+`</div>`).join('')+`</div>`;mpu()}
+function mpc(o){const p=$('#mp');if(!p)return;if(o&&!p.classList.contains('open'))mpr();p.classList.toggle('open',!!o);$('#mpb').classList.toggle('open',!!o);if(!o&&mode=='menu')rm()}
+/* time stretch that keeps the pitch (overlap-add with the best matching start point), cached per song and speed.
+   Nightcore and Daycore skip this on purpose: they change speed and pitch together */
+const STR={k:'',b:null};
+async function wsola(b,r,pg){const sr=b.sampleRate,nc=b.numberOfChannels,N=b.length,Ho=1024,FL=2048,Ha=Ho*r,TOL=512,D=8,L=Ho/D,frames=Math.ceil(N/r/Ho),out=ac.createBuffer(nc,frames*Ho+FL,sr),ch=[],od=[];
+for(let c=0;c<nc;c++){ch.push(b.getChannelData(c));od.push(out.getChannelData(c))}
+const n8=Math.floor(N/D),dm=new Float32Array(n8),w=new Float32Array(FL);for(let i=0;i<FL;i++)w[i]=.5-.5*Math.cos(2*PI*i/FL);
+let t0=performance.now();for(let i=0;i<n8;i++){let a=0;for(let c=0;c<nc;c++){const x=ch[c],o=i*D;for(let j=0;j<D;j++)a+=x[o+j]}dm[i]=a/(D*nc);if((i&16383)==0&&performance.now()-t0>8){await new Promise(z=>setTimeout(z));t0=performance.now()}}
+let q=0;for(let k=0;k<frames;k++){const p=Math.round(k*Ha);if(k){const tg=(q+Ho)/D|0,lo=Math.max(0,(p-TOL)/D|0),hi=Math.min(n8-L-1,(p+TOL)/D|0);q=Math.max(0,Math.min(p,N-FL));
+if(tg+L<n8&&hi>=lo){let best=-1e30;for(let c0=lo;c0<=hi;c0++){let dot=0,en=0;for(let i=0;i<L;i++){const bb=dm[c0+i];dot+=dm[tg+i]*bb;en+=bb*bb}const sc=dot/Math.sqrt(en+1e-9);if(sc>best){best=sc;q=c0*D}}}}
+for(let c=0;c<nc;c++){const x=ch[c],y=od[c],o=k*Ho;for(let i=0;i<FL;i++){const z=q+i;if(z<N)y[o+i]+=x[z]*w[i]}}
+if(performance.now()-t0>8){if(pg)pg(k/frames);await new Promise(z=>setTimeout(z));t0=performance.now()}}
+return out}
+async function stch(m,bf,r){const k=aK(m)+'|'+r;if(STR.k==k)return STR.b;STR.k='';STR.b=null;toast('Preparing audio…');try{const o=await wsola(bf,r,p=>{const e=$('#lb');if(e)e.style.width=Math.round(p*100)+'%'});STR.k=k;STR.b=o;return o}catch(e){return null}}
+const kyAt=(x,y)=>{if(y<=H*(1-S.h))return-1;const i=bt().findIndex(([a,w])=>x<a+w+3);return i<0?4:i};
 /* gameplay */
-async function play(m,rp){const md=rp?rp.mods:{dt:M.dt,hd:M.hd,hr:M.hr};if(!m.notes.length)return toast('Add some notes first');await au();spv();let bf=null;if(!m.demo){bf=await gb(m);if(!bf)return toast('Import music in the editor first');if(!m.dr){m.dr=dd(bf);sv()}}
-await lbg(m);bus.disconnect();nb();mt0=0;const r=md.dt&&!m.demo?1.25:1,od=Math.min(10,m.od+(md.hr?2:0)),t0=ac.currentTime+1.6;
-G={ck:{},m,n:m.notes.map(n=>({...n,t:n.t-(rp?rp.off:(m.off||0))/1000*r,s:0})),fx:[],ds:0,dtp:0,cw:-1e4,sc:0,c:0,mx:0,h:[0,0,0],ms:0,hits:0,r,t0,len:m.demo?m.len:bf.duration,w:[80-6*od,140-8*od,200-10*od].map(v=>v/1000),dr:m.drop/(md.hr?1.15:1),mm:(md.dt&&!m.demo?1.2:1)*(md.hd?1.06:1)*(md.hr?1.1:1),tx:null,p:0,i:0,ln:-9,pn:0,sb:0,fq:(m.dr||[]).slice(),fj:0,he:[],rec:[],rp:rp||null,ri:0,md,off:rp?rp.off:(m.off||0)};G.ss=G.dtp=mtp(G.n,r,od,md.hd);G.hg=ac.createGain();G.hg.connect(ac.destination);G.hi=0;G.hl=-1;G.ly=lyb(m,r);G.br=brk(G);G.bk=0;
-if(!m.demo){const s=ac.createBufferSource();s.buffer=bf;s.playbackRate.value=r;s.connect(an);s.start(t0);G.src=s}
-P=[];mode='play';show('#hud')}
-function mss(now){const nn=G.n,wd=G.w;for(let j=G.i;j<nn.length;j++){const n=nn[j];if(n.t-now>wd[2])break;if(!n.s&&now-n.t>wd[2]){n.s=-1;G.c=0;G.ms++;jt('MISS','#d9545a')}}}
-function hit(i,tt){pr[i]=1;if(mode!='play'||G.p||(G.rp&&tt==null))return;const now=tt==null?gnow():tt,k=i,nn=G.n,wd=G.w;mss(now);if(!G.rp)G.rec.push(now,i);let n=null,o=null;
+async function play(m,rp){const md=rp?rp.mods:mdM();if(!m.notes.length)return toast('Add some notes first');await au();spv();let bf=null;if(!m.demo){bf=await gb(m);if(!bf)return toast('Import music in the editor first');if(!m.dr){m.dr=dd(bf);sv()}}
+mpc(0);const r=rt(md);let sb=bf,pq=1;if(bf&&Math.abs(r-1)>.001){if(md.nc||md.dc)pq=r;else{sb=await stch(m,bf,r)||bf;if(sb===bf)pq=r}}
+await lbg(m);bus.disconnect();nb();mt0=0;const o=mfx(m,md),t0=ac.currentTime+1.6;
+G={ck:{},m,n:m.notes.map(n=>({...n,t:n.t-(rp?rp.off:(m.off||0))/1000*r,s:0})),fx:[],ds:0,dtp:0,cw:-1e4,sc:0,c:0,mx:0,h:[0,0,0],ms:0,hits:0,r,t0,len:m.demo?m.len:bf.duration,w:o.w,dr:o.dr,mm:o.mm,cs:o.cs,tx:null,p:0,i:0,ln:-9,pn:0,sb:0,fq:(m.dr||[]).slice(),fj:0,he:[],rec:[],rp:rp||null,ri:0,md,off:rp?rp.off:(m.off||0),hp:1,hd:md.ez?.6:md.ve?.3:md.hr?1.2:1,nof:!!(md.nf||md.ap||rp),fl:0,tk:{},es:0,e2:0,en:0,na:!!(md.ap||md.sl),ml:mlb(md)};
+G.sp=tpm(G.n,r,o.od,o.cs,o.dr);G.ss=G.dtp=tpt(G.sp)*tmul(md);G.hg=ac.createGain();G.hg.connect(OUT);G.hi=0;G.hl=-1;G.ly=lyb(m,r);G.br=brk(G);G.bk=0;
+if(sb){const s=ac.createBufferSource();s.buffer=sb;s.playbackRate.value=pq;s.connect(an);s.start(t0);G.src=s}
+P=[];wup();mode='play';show('#hud')}
+/* the first frames of a play do work nothing has done before: code is compiled on its first call, text and sprites are set up.
+   That used to land on the first visible frames as a stutter, so it is done once here, on a tiny hidden canvas, before play starts */
+let WC=null;
+function wup(){const sx=X,sm=mode,sk=dk,sf=fdt;try{if(!WC){WC=document.createElement('canvas');WC.width=96;WC.height=54}const q=WC.getContext('2d');q.setTransform(96/W,0,0,54/H,0,0);X=q;mode='play';dk=1;fdt=16.7;frT=performance.now();const r=CR(G.cs);gp();nt({x:.5,k:2},H*.4,1,'#fff',r);nt({x:.3,k:4},H*.3,.3,'#d9545a',r);apr({x:.5},H*.4,.5,1,r,1,true);heb([{e:.01,w:performance.now()},{e:-.02,w:performance.now()}],G.w[2],[G.w[0],G.w[1]],30);X.font='800 20px system-ui';X.fillText('300 100 30 MISS WRONG 0123456789',4,20);fo(6,-1);bg(1)}catch(e){}finally{X=sx;mode=sm;dk=sk;fdt=sf;G.ck={};G.ln=-9;G.tx=null;P=[];FPN=0;dp=0;df=0;SW.length=0}}
+function mis(n,tag){n.s=-1;G.c=0;G.ms++;hpc(-.07);jt(tag||'MISS','#d9545a')}
+function mss(now){const nn=G.n,wd=G.w;for(let j=G.i;j<nn.length;j++){const n=nn[j];if(n.t-now>wd[2])break;if(!n.s&&now-n.t>wd[2])mis(n)}}
+function hit(i,tt){pr[i]=1;if(mode!='play'||G.p||(G.rp&&tt==null)||G.md.ap)return;const now=tt==null?gnow():tt,k=i,nn=G.n,wd=G.w;mss(now);if(!G.rp)G.rec.push(now,i);let n=null,o=null;
 for(let j=G.i;j<nn.length;j++){const m=nn[j];if(m.t-now>wd[2])break;if(m.s||Math.abs(now-m.t)>wd[2])continue;if(m.k==k){n=m;break}if(!o)o=m}
-if(!n){if(o){o.s=-1;G.c=0;G.ms++;jt('WRONG','#d9545a')}return}
-G.he.push({e:now-n.t,w:performance.now()});if(G.he.length>60)G.he.shift();const d=Math.abs(now-n.t),jg=d<=wd[0]?0:d<=wd[1]?1:2;n.s=1;if(S.hsm!=2)hhs(n);G.cw=performance.now();G.c++;G.mx=Math.max(G.mx,G.c);G.h[jg]++;G.hits++;G.sc+=[300,100,30][jg]*Math.min(5,1+.3*(G.c/10|0))*G.mm;
-const jy=H*(1-S.h),r=CR(G.m.cs),col=['#fff','#8cf','#fa6'][jg];for(let q=0;q<(S.g-1)*7;q++)P.push({x:NX(n.x,r),y:jy,vx:Math.random()*8-4,vy:-Math.random()*7,l:1});
+if(!n){if(o)mis(o,'WRONG');return}
+jud(n,now)}
+/* one note judged at time now (taps, replays, Autoplay and Slide all end up here) */
+function jud(n,now){const wd=G.w,e=now-n.t,d=Math.abs(e),jg=d<=wd[0]?0:d<=wd[1]?1:2;pr[n.k]=1;G.he.push({e,w:performance.now()});if(G.he.length>60)G.he.shift();
+if(G.md.on&&jg){mis(n);return}
+n.s=1;if(S.hsm!=2)hhs(n);G.cw=performance.now();G.c++;G.mx=Math.max(G.mx,G.c);G.h[jg]++;G.hits++;G.es+=e;G.e2+=e*e;G.en++;hpc([.016,.007,0][jg]);G.sc+=[300,100,30][jg]*Math.min(5,1+.3*(G.c/10|0))*G.mm;
+const jy=H*(1-S.h),r=CR(G.cs),col=['#fff','#8cf','#fa6'][jg];for(let q=0;q<(S.g-1)*7;q++)P.push({x:NX(n.x,r),y:jy,vx:Math.random()*8-4,vy:-Math.random()*7,l:1});
 G.fx.push({x:n.x,y:jy-(n.t-now)*(jy+60)/G.dr,w:performance.now(),c:col});jt(['300','100','30'][jg],col)}
+/* health: starts full, hits refill it a little, every miss takes more. Replays, Autoplay and No Fail never fail */
+function hpc(d){if(G.rp||G.fl)return;G.hp=Math.max(0,Math.min(1,G.hp+(d<0?d*G.hd:d)));if(G.hp<=0&&!G.nof)fail()}
+function fail(){if(G.fl)return;G.fl=1;stp();mode='res';show('#sR');$('#sR').innerHTML=`<div style="text-align:center;margin:auto"><div style="font-size:min(calc(var(--h)*.2),110px);font-weight:900;color:#d9545a;line-height:1">FAILED</div><p style="opacity:.85">Health ran out · ${G.hits} of ${G.n.length} notes hit · no TP for this try</p><p style="opacity:.6;font-size:13px">No Fail, Easy or Very Easy make it more forgiving.</p><div class="r" style="justify-content:center"><button class="b" onclick="play(G.m)">Retry</button><button class="b" onclick="menu()">Menu</button></div></div>`}
 const jt=(t,c)=>G.tx={t,c,w:performance.now()};
 function sparks(){X.fillStyle='#fff';let w=0;for(let i=0;i<P.length;i++){const p=P[i];p.l-=.04*dk;if(p.l>0){p.x+=p.vx*dk;p.y+=p.vy*dk;p.vy+=.3*dk;X.globalAlpha=p.l;X.fillRect(p.x,p.y,4,4);P[w++]=p}}P.length=w;X.globalAlpha=1}
 function clk(){const o=ac.getOutputTimestamp?ac.getOutputTimestamp():null;if(o&&o.performanceTime>0){const t=o.contextTime+(performance.now()-o.performanceTime)/1000;if(Math.abs(t-ac.currentTime)<.5)return t}return ac.currentTime}
@@ -240,45 +307,65 @@ if(o.q.length<30||Math.abs(e)>150)o.z=m;else if(Math.abs(e)>5)o.z+=cl(e*(1-Math.
 return((T==null?n:T)-o.z)/1000}
 /* with T = the time of the frame being drawn; without T = right now (used to judge taps) */
 function gnow(T){if(G.p)return G.pn;const v=(smc(G.ck,clk()-G.t0,T)-(S.fd||0)/1000)*G.r;return T==null?v:(G.ln=Math.max(G.ln,v))}
-function gp(){const jy=H*(1-S.h),u=Math.min(W,H),now=gnow(frT),sp=(jy+60)/G.dr,nn=G.n,wd=G.w,r=CR(G.m.cs),top=-Math.max(60,r+8);let cue=-1,nxt=null,last=G.i;if(G.rp){const e=G.rp.ev;while(G.ri<e.length&&e[G.ri]<=now){hit(e[G.ri+1],e[G.ri]);G.ri+=2}}
+function gp(){const jy=H*(1-S.h),u=Math.min(W,H),now=gnow(frT),sp=(jy+60)/G.dr,nn=G.n,wd=G.w,r=CR(G.cs),top=-Math.max(60,r+8);let cue=-1,nxt=null,last=G.i;if(G.rp){const e=G.rp.ev;while(G.ri<e.length&&e[G.ri]<=now){hit(e[G.ri+1],e[G.ri]);G.ri+=2}}
 while(G.fj<G.fq.length&&now>=G.fq[G.fj]){if(now-G.fq[G.fj]<1)drop();G.fj++}
-if(G.m.demo)while(G.sb<64&&G.t0+G.sb*B<ac.currentTime+1.5){sy(G.t0+G.sb*B,G.sb);G.sb++}
+if(G.m.demo)while(G.sb<64&&G.t0+G.sb*B/G.r<ac.currentTime+1.5){sy(G.t0+G.sb*B/G.r,G.sb);G.sb++}
+if(!G.p&&G.na){const hold=G.md.ap?null:Object.values(G.tk);for(let j=G.i;j<nn.length;j++){const n=nn[j];if(n.t>now)break;if(n.s||now-n.t>wd[2])continue;if(hold===null||hold.includes(n.k))jud(n,n.t)}}
 const Y=n=>jy-(n.t-now)*sp;
-for(let j=G.i;j<nn.length;j++){const n=nn[j];if(n.s>0){last=j+1;continue}if(!n.s&&now-n.t>wd[2]){n.s=-1;G.c=0;G.ms++;jt('MISS','#d9545a')}if(Y(n)<top)break;last=j+1;if(!n.s){if(nxt==null)nxt=n.t;if(cue<0&&n.t-now<.45)cue=n.k}}
+for(let j=G.i;j<nn.length;j++){const n=nn[j];if(n.s>0){last=j+1;continue}if(!n.s&&now-n.t>wd[2])mis(n);if(Y(n)<top)break;last=j+1;if(!n.s){if(nxt==null)nxt=n.t;if(cue<0&&n.t-now<.45)cue=n.k}}
 const al=(n,y)=>n.s<0?.25:Math.max(0,Math.min(1,(y-top)/(jy*.12)))*(G.md.hd?Math.max(0,Math.min(1,(jy*.6-y)/(jy*.15))):1);
 /* draw latest first so the earliest circle is always on top */
 for(let j=last-1;j>=G.i;j--){const n=nn[j];if(n.s>0)continue;const y=Y(n);if(y<=H+r)nt(n,y,al(n,y),n.s<0?'#d9545a':'#fff',r)}
-if(!G.md.hd)for(let j=last-1;j>=G.i;j--){const n=nn[j];if(n.s)continue;const y=Y(n);apr(n,y,n.t-now,G.dr,r,al(n,y),n.t-nxt<.005)}
+if(!G.md.hd&&!G.md.ms)for(let j=last-1;j>=G.i;j--){const n=nn[j];if(n.s)continue;const y=Y(n);apr(n,y,n.t-now,G.dr,r,al(n,y),n.t-nxt<.005)}
+if(G.md.ms){const y1=jy-jy*Math.max(.1,.3-.0025*G.c);X.globalAlpha=1;X.fillStyle='#0a0709';X.fillRect(0,0,W,y1);X.globalAlpha=.6;X.strokeStyle='#d9545a';X.lineWidth=2;X.beginPath();X.moveTo(0,y1);X.lineTo(W,y1);X.stroke();X.globalAlpha=1}
 while(G.i<nn.length&&(nn[G.i].s>0||(nn[G.i].s<0&&now-nn[G.i].t>G.dr+.5)))G.i++;
 btns(jy,cue);brd(now,jy,u);const wl=performance.now();
 let z=0;for(let i=0;i<G.fx.length;i++){const f=G.fx[i],q=(wl-f.w)/280;if(q<1){const e=1-Math.pow(1-q,3);X.globalAlpha=1-q;X.strokeStyle=f.c;X.lineWidth=Math.max(1,r*.16*(1-q));X.beginPath();X.arc(NX(f.x,r),f.y,r*(1+e*.7),0,PI*2);X.stroke();G.fx[z++]=f}}G.fx.length=z;
 sparks();
 const tot=G.hits+G.ms,acc=tot?(G.h[0]*300+G.h[1]*100+G.h[2]*30)/(tot*300)*100:100,mu=Math.min(5,1+.3*(G.c/10|0))*G.mm;
 G.ds+=(G.sc-G.ds)*ek(90);G.dtp+=(tpl(G)-G.dtp)*ek(140);
-X.fillStyle='#fff';X.textAlign='left';X.font=`800 ${u*.06}px system-ui`;X.fillText(Math.round(G.ds),14,56);X.font=`600 ${u*.035}px system-ui`;X.fillText(acc.toFixed(2)+'%  ·  x'+mu.toFixed(1),14,56+u*.05);X.fillText('TP '+G.dtp.toFixed(1)+'  /  SS '+G.ss.toFixed(1),14,56+u*.1);heb(G.he,wd[2],[wd[0],wd[1]],30);lyd(G.ly,now,56+u*.19);
+X.fillStyle='#fff';X.textAlign='left';X.font=`800 ${u*.06}px system-ui`;X.fillText(Math.round(G.ds),14,56);X.font=`600 ${u*.035}px system-ui`;X.fillText(acc.toFixed(2)+'%  ·  x'+mu.toFixed(1),14,56+u*.05);X.fillText(G.na?'No TP (assisted)':'TP '+G.dtp.toFixed(1)+'  /  SS '+G.ss.toFixed(1),14,56+u*.1);heb(G.he,wd[2],[wd[0],wd[1]],30);lyd(G.ly,now,56+u*.19);
 X.textAlign='center';if(G.c>1&&!(G.bk>.02)){X.globalAlpha=.5;X.font=`800 ${u*.12*(1+.2*Math.exp(-(wl-G.cw)/80))}px system-ui`;X.fillText(G.c,W/2,jy*.5);X.globalAlpha=1}
 if(G.tx){const age=wl-G.tx.w;if(age<700){X.globalAlpha=Math.min(1,(700-age)/250);X.fillStyle=G.tx.c;X.font=`800 ${u*.05*(1+.4*Math.exp(-age/60))}px system-ui`;X.fillText(G.tx.t,W/2,jy-22);X.globalAlpha=1}}
 X.fillStyle='#d9545a';X.fillRect(0,0,W*Math.max(0,Math.min(1,now/G.len)),3);
+{const bw=Math.min(W*.3,220),hp=G.hp;X.globalAlpha=.28;X.fillStyle='#fff';X.fillRect(14,10,bw,6);X.globalAlpha=.95;X.fillStyle=G.nof&&!G.rp?'#8cf':hp>.5?'#6c6':hp>.25?'#fd5':'#f66';X.fillRect(14,10,bw*hp,6);if(G.ml){X.globalAlpha=.85;X.fillStyle='#fff';X.font=`700 ${u*.03}px system-ui`;X.textAlign='left';X.fillText(G.ml,14,10+u*.05)}X.globalAlpha=1;X.textAlign='center'}
 if(G.p){X.fillStyle='#fff';X.font=`800 ${u*.07}px system-ui`;X.fillText('PAUSED',W/2,H/2)}
-if(now>G.len+.3||(G.i>=nn.length&&now>nn[nn.length-1].t+1))end()}
+if(!G.fl&&(now>G.len+.3||(G.i>=nn.length&&now>nn[nn.length-1].t+1)))end()}
 const RT=a=>a>=98?'SS':a>=93?'S':a>=85?'A':a>=70?'B':a>=55?'C':a>=40?'D':'F';
 function stp(){if(G&&G.hg)G.hg.disconnect();if(G&&G.src)try{G.src.stop()}catch(e){}if(G&&G.p){G.p=0;ac.resume()}bus.disconnect();nb();mt0=0}
-function end(){stp();if(G.rp)return rend();const N=G.n.length,[a,b,c]=G.h,acc=(a*300+b*100+c*30)/(N*300)*100,tp=tpa(G.ss,N,acc/100,G.mx,G.ms),r=RT(acc),k=G.m.id,was=tpw();
-if(!S.b[k]||tp>S.b[k].tp)S.b[k]={tp,r,nm:G.m.name};const gain=tpw()-was;S.pf.n++;S.pf.sc+=G.sc;S.pf.ac+=acc;sv();try{saveRep(acc,tp,r)}catch(e){}mode='res';show('#sR');
-$('#sR').innerHTML=`<div style="text-align:center;margin:auto"><div style="font-size:min(calc(var(--h)*.28),150px);font-weight:900;color:#d9545a;line-height:1">${r}</div><h2 style="margin:6px">${Math.floor(G.sc).toLocaleString()}</h2><p>TP ${tp.toFixed(2)} <span style="opacity:.7">/ SS ${G.ss.toFixed(2)}</span> · Accuracy ${acc.toFixed(2)}%</p><p>Profile TP ${tpw().toFixed(2)}${gain>.005?' (+'+gain.toFixed(2)+')':''}</p><p style="opacity:.8">Max combo ${G.mx} · 300×${a} · 100×${b} · 30×${c} · Miss×${G.ms}</p><div class="r" style="justify-content:center"><button class="b" onclick="play(G.m)">Retry</button><button class="b" onclick="menu()">Menu</button></div></div>`}
-/* TP (performance points), osu!-style. The old formula was broken: it grew when the combo broke (notes / maxCombo), ignored
-   100s and 30s, scaled with notes x length (thousands of TP) and took only 1 off per miss.
-   SS TP = value of a perfect play: tap density (average + busiest 2 s), OD, note count, mods.
-   Play TP = SS TP x accuracy^4 x combo factor x 0.97^misses, so every 100, 30 and miss takes TP away. */
-const mtp=(ns,r,od,hd)=>{const t=ns.map(n=>n.t).sort((a,b)=>a-b),N=t.length;if(N<2)return 0;let pk=0;for(let i=0,j=0;i<N;i++){while(t[i]-t[j]>2)j++;pk=Math.max(pk,i-j+1)}
-const d=(.6*N/Math.max(2,t[N-1]-t[0])+.4*pk/2)*r,sr=.9*Math.pow(d,.85)*(1+(od-5)*.03);return 8*sr*sr*(.7+.5*Math.min(1,N/600))*(hd?1.06:1)},
-sst=m=>mtp(m.notes,M.dt&&!m.demo?1.25:1,Math.min(10,m.od+(M.hr?2:0)),M.hd),
-tpa=(ss,N,acc,mx,ms)=>N?ss*Math.pow(acc,4)*(.5+.5*Math.sqrt(Math.min(1,mx/N)))*Math.pow(.97,ms):0,
-/* live TP: what the play is worth if you hit everything left perfectly. Starts at SS TP, drops on every 100, 30 and miss */
-tpl=g=>{const N=g.n.length,R=N-g.hits-g.ms;return tpa(g.ss,N,(g.h[0]*300+g.h[1]*100+g.h[2]*30+R*300)/(N*300),Math.max(g.mx,g.c+R),g.ms)},
-/* profile total, like osu!: best score per map, sorted, weighted 100%, 95%, 90.25% ... */
+function end(){stp();if(G.rp)return rend();const N=G.n.length,[a,b,c]=G.h,acc=(a*300+b*100+c*30)/(N*300)*100,r=RT(acc),k=G.m.id,na=G.na,mul=tmul(G.md),pt=tpp(G.sp,tst(G,0)),tp=na?0:tpt(pt)*mul,was=tpw();
+if(!na){if(!S.b[k]||tp>S.b[k].tp)S.b[k]={tp,r,nm:G.m.name,p:TPN.map(([,x])=>+(pt[x]*mul).toFixed(2)),mo:G.ml};S.pf.n++;S.pf.sc+=G.sc;S.pf.ac+=acc}const gain=tpw()-was;sv();try{if(!na)saveRep(acc,tp,r)}catch(e){}mode='res';show('#sR');
+const bars=na?'<p style="opacity:.7">Assisted play: no TP</p>':TPN.map(([n,x])=>{const v=pt[x]*mul,m=G.sp[x]*mul||1;return`<div class="pb"><span>${n}</span><i><b style="width:${Math.max(2,Math.min(100,v/m*100)).toFixed(0)}%"></b></i><em>${v.toFixed(1)}</em></div>`}).join('');
+$('#sR').innerHTML=`<div style="text-align:center;margin:auto;display:flex;flex-direction:column;gap:6px"><div style="font-size:min(calc(var(--h)*.2),100px);font-weight:900;color:#d9545a;line-height:1">${r}</div><h2 style="margin:0">${Math.floor(G.sc).toLocaleString()}</h2>${G.ml?`<div style="opacity:.75;font-size:13px">${G.ml}</div>`:''}<p style="margin:2px 0">${na?'':'TP '+tp.toFixed(2)+' <span style="opacity:.7">/ SS '+G.ss.toFixed(2)+'</span> · '}Accuracy ${acc.toFixed(2)}%</p>${bars}${na?'':`<p style="margin:2px 0">Profile TP ${tpw().toFixed(2)}${gain>.005?' (+'+gain.toFixed(2)+')':''}</p>`}<p style="opacity:.8;margin:2px 0;font-size:13px">Max combo ${G.mx} · 300×${a} · 100×${b} · 30×${c} · Miss×${G.ms}</p><div class="r" style="justify-content:center"><button class="b" onclick="play(G.m)">Retry</button><button class="b" onclick="menu()">Menu</button></div></div>`}
+/* TP = five parts (Accuracy, Timing, Tapping, Speed, Judgement), added with a power sum so one very strong part cannot hide a weak one.
+   tpm: what each part is worth for a perfect play of the map. tpp: how much of it a real play earns. tpt: the total. */
+var TPC={a:1.84,t:.111,k:.0161,s:.0282,j:.295,e:2.5};
+function tpm(ns,r,od,cs,drop){const q=ns.slice().sort((a,b)=>a.t-b.t),N=q.length,z={a:0,t:0,k:0,s:0,j:0};if(N<2)return z;
+const SEC=1.5,pk=[[],[],[]],rdc=Math.pow(1.4/Math.max(.5,drop),.3),csf=1+.06*(cs-5);let sS=0,sK=0,sR=0,dir=0,pdt=0,cur=[0,0,0],sec=Math.floor(q[0].t/r/SEC);
+for(let i=1;i<N;i++){const dt=Math.max(.05,(q[i].t-q[i-1].t)/r),s=Math.floor(q[i].t/r/SEC);if(s!=sec){for(let x=0;x<3;x++)pk[x].push(cur[x]);cur=[0,0,0];sec=s}
+const j=Math.abs(q[i].k-q[i-1].k),d=Math.sign(q[i].k-q[i-1].k);
+sS=sS*Math.pow(.3,dt)+Math.min(16,1/dt);
+const tv=(j?.5+.5*j:.35)/dt*(j&&dir&&d!=dir?1.3:1);if(d)dir=d;sK=sK*Math.pow(.25,dt)+Math.min(20,tv)*csf*rdc;
+let rv=0;if(i>1){const l=Math.abs(Math.log(dt/pdt));rv=l<.12?0:Math.min(1.1,l)*Math.pow(Math.min(8,1/dt),.7)}pdt=dt;sR=sR*Math.pow(.5,dt)+rv;
+cur[0]=Math.max(cur[0],sS);cur[1]=Math.max(cur[1],sK);cur[2]=Math.max(cur[2],sR)}
+for(let x=0;x<3;x++)pk[x].push(cur[x]);
+const D=a=>a.sort((x,y)=>y-x).reduce((s,v,i)=>s+v*Math.pow(.9,i),0),len=Math.max(2,(q[N-1].t-q[0].t)/r),dens=N/len,lb=.85+.15*Math.min(1,N/400),odf=1+.05*(od-5),ls=Math.min(1.2,Math.pow(N/500,.3));
+return{s:TPC.s*Math.pow(Math.sqrt(D(pk[0])),TPC.e)*lb,k:TPC.k*Math.pow(Math.sqrt(D(pk[1])),TPC.e)*lb,
+t:TPC.t*(Math.pow(Math.sqrt(D(pk[2])),2)*lb+3*Math.pow(1.2,od)*ls)*odf,
+a:TPC.a*Math.pow(1.32,od)*ls*(1+Math.min(.8,dens*.06)),j:TPC.j*Math.sqrt(N)*odf*(1+Math.min(.8,dens*.05))}}
+function tpt(p){return Math.pow(Math.pow(p.a,1.1)+Math.pow(p.t,1.1)+Math.pow(p.k,1.1)+Math.pow(p.s,1.1)+Math.pow(p.j,1.1),1/1.1)}
+function tpp(sp,st){const N=st.N||1,acc=(st.a*300+st.b*100+st.c*30)/(N*300),p3=st.a/N,mp=st.ms?.97*Math.pow(1-Math.pow(st.ms/N,.775),st.ms):1,cf=Math.min(1,Math.pow(Math.max(1,st.mx)/N,.35)),
+f={a:Math.pow(acc,16),t:Math.sqrt(st.hits/N)/(1+Math.pow(st.sg/(1.2*st.w0),2)),k:mp*Math.pow(acc,3),s:mp*Math.pow(acc,5)*(.7+.3*cf),j:Math.pow(cf,1.3)*Math.pow(p3,.6)*Math.pow(.96,st.ms)},o={};for(const x in f)o[x]=sp[x]*f[x];return o}
+
+const TPN=[['Accuracy','a'],['Timing','t'],['Tapping','k'],['Speed','s'],['Judgement','j']];
+/* what a play has done so far: R = notes still to come (counted as perfect for the live number) */
+const tst=(g,R=0)=>{const N=g.n.length,n=g.en,sg=n>5?Math.sqrt(Math.max(0,g.e2/n-Math.pow(g.es/n,2))):0;return{N,a:g.h[0]+R,b:g.h[1],c:g.h[2],ms:g.ms,mx:Math.max(g.mx,g.c+R),sg,w0:g.w[0],hits:g.hits+R}},
+sst=m=>{const md=mdM(),o=mfx(m,md);return tpt(tpm(m.notes,rt(md),o.od,o.cs,o.dr))*tmul(md)},
+/* live TP: what the play is worth if everything left is hit perfectly. Starts at SS TP and drops on every miss, 100 and 30 */
+tpl=g=>tpt(tpp(g.sp,tst(g,g.n.length-g.hits-g.ms)))*tmul(g.md),
+/* profile total: best score per map, sorted, weighted 100%, 95%, 90.25% ... plus a small bonus for how many maps have a score */
 tpr=()=>Object.entries(S.b).sort((a,b)=>(b[1].tp||0)-(a[1].tp||0)),
-tpw=()=>tpr().reduce((s,[,b],i)=>s+(b.tp||0)*Math.pow(.95,i),0);
+tpw=()=>{const a=tpr();return a.reduce((s,[,b],i)=>s+(b.tp||0)*Math.pow(.95,i),0)+(a.length?25*(1-Math.pow(.92,a.length)):0)};
 function quit(){if(mode=='free')return fend(0);if(mode=='lyr')return lye(0);stp();menu()}
 $('#pz').onclick=async()=>{if(mode!='play')return;const g=G;if(!g.p){g.pn=gnow();g.p=true;ac.suspend()}else{await au();g.ck={};g.p=false}if(BG&&BG.vid)g.p?BG.el.pause():BG.el.play().catch(()=>0)};
 document.onvisibilitychange=()=>{if(document.hidden&&mode=='play'&&!G.p)$('#pz').click()};
@@ -290,7 +377,7 @@ let b;try{b=await gb(m)}catch(e){return}if(!b||tk!=PT||mode=='play'||mode=='edit
 if(!m.dr){m.dr=dd(b);sv()}bus.disconnect();nb();mt0=0;
 const f=Math.min(m.dr.length?Math.max(0,m.dr[0]-8):b.duration*.3,Math.max(0,b.duration-2)),s=ac.createBufferSource();s.buffer=b;s.connect(an);s.start(0,f);PV={s,m,b,t0:ac.currentTime-f,q:f}}
 function pvt(){if(!PV||!ac)return;const q=PV.q,p=ac.currentTime-PV.t0;PV.q=p;for(const t of PV.m.dr||[])if(t>q&&t<=p&&p-q<.5)drop();if(p>=PV.b.duration-.05){const i=ml().indexOf(PV.m);spv();if(i>=0)pv(i)}}
-/* hit error bar (osu-style): early left, late right */
+/* hit error bar: early left, late right */
 function heb(L,R,th,y){const u=Math.min(W,H),w=Math.min(W*.44,u*.8),cx=W/2,now=performance.now(),cs=['#fff','#8cf','#fa6'];X.save();
 X.globalAlpha=.18;X.fillStyle=cs[2];X.fillRect(cx-w/2,y-5,w,10);X.fillStyle=cs[1];X.fillRect(cx-w*th[1]/R/2,y-5,w*th[1]/R,10);X.fillStyle=cs[0];X.fillRect(cx-w*th[0]/R/2,y-5,w*th[0]/R,10);
 for(const h of L){const a=1-(now-h.w)/6000;if(a<=0)continue;const ae=Math.abs(h.e);X.globalAlpha=a*.9;X.fillStyle=cs[ae<=th[0]?0:ae<=th[1]?1:2];X.fillRect(cx+cl(h.e/R,1)*w/2-1.5,y-9,3,18)}
@@ -367,7 +454,7 @@ function lye(keep){const L=LY;if(!L)return;LY=null;try{L.s.stop()}catch(e){}let 
 E.pos=L.a;E.pl=0;$('#ps').value=E.pos;mode='edit';show('#sE');$('#fdn').style.display='none';$('#pz').style.display='';commit();toast(keep?n+' / '+L.U.length+' syllables timed':'Discarded')}
 /* player profile */
 function prof(){mode='prof';show('#sP');const p=S.pf,tp=tpw(),c=(l,v)=>`<div class="cd"><div style="opacity:.7;font-size:13px">${l}</div><div style="font-size:28px;font-weight:800">${v}</div></div>`;
-$('#sP').innerHTML=`<div class="r"><h1 style="font-size:22px;flex:1">PLAYER PROFILE</h1><button class="b" onclick="S.nm=$('#pn').value||'Player';sv();menu()">Back</button></div><input type="text" id="pn" maxlength="20" value="${esc(S.nm)}" style="flex:none">`+c('Total TP',tp.toFixed(2))+c('Total Score',Math.floor(p.sc).toLocaleString())+c('Overall Average',p.n?(p.ac/p.n).toFixed(2)+'%':'—')+c('Plays',p.n)+(tpr().length?'<div style="opacity:.7">Best performances (weighted like osu!)</div>':'')+tpr().slice(0,100).map(([k,b],i)=>{const w=Math.pow(.95,i),m=ml().find(m=>m.id==k);return`<div class="cd" style="padding:10px 14px"><b>${i+1}. ${esc(m?m.name:b.nm||'Deleted map')}</b><div style="opacity:.75;font-size:13px">${(b.tp||0).toFixed(1)} TP × ${(w*100).toFixed(0)}% = ${((b.tp||0)*w).toFixed(1)} · ${b.r}</div></div>`}).join('')}
+$('#sP').innerHTML=`<div class="r"><h1 style="font-size:22px;flex:1">PLAYER PROFILE</h1><button class="b" onclick="S.nm=$('#pn').value||'Player';sv();menu()">Back</button></div><input type="text" id="pn" maxlength="20" value="${esc(S.nm)}" style="flex:none">`+c('Total TP',tp.toFixed(2))+c('Total Score',Math.floor(p.sc).toLocaleString())+c('Overall Average',p.n?(p.ac/p.n).toFixed(2)+'%':'—')+c('Plays',p.n)+(tpr().length?'<div style="opacity:.7">Best performances (weighted)</div>':'')+tpr().slice(0,100).map(([k,b],i)=>{const w=Math.pow(.95,i),m=ml().find(m=>m.id==k);return`<div class="cd" style="padding:10px 14px"><b>${i+1}. ${esc(m?m.name:b.nm||'Deleted map')}</b><div style="opacity:.75;font-size:13px">${(b.tp||0).toFixed(1)} TP × ${(w*100).toFixed(0)}% = ${((b.tp||0)*w).toFixed(1)} · ${b.r}</div></div>`}).join('')}
 /* loading screen: offset + background dim */
 let LM=null;
 const lsv=(t,p)=>{$('#ls2').textContent=t;$('#lb').style.width=p*100+'%'},lov=v=>(v>0?'+':'')+v+' ms';
@@ -390,7 +477,7 @@ let dm=null,hv=0,NP=0;async function del(){const m=ml()[sel];if(m.demo)return to
 const k=aK(m);maps=maps.filter(x=>x!==m);dm=null;for(const r of R.filter(r=>r.mid==m.id))await delRep(r.id);const left=sib(m);
 if(!left.length){ida('a'+k,0,1);ida('b'+k,0,1);delete bufs[k];if(BG&&BG.id==k)ubg();if(S.ud)delete S.ud[k];qq(async()=>{const f=S.sf[k];if(f){delete S.sf[k];sv();await stDel('songs',f)}})}else{mark(k);qq(()=>stSet(left))}
 sel=Math.max(0,Math.min(sel,ml().length-1));hv=0;sv();rm();spv();pv(sel,1)}
-$('#md').innerHTML=[['dt','DT 1.25x'],['hd','HD Hidden'],['hr','HR Hard']].map(([k,t])=>`<button class="b" onclick="M.${k}^=1;this.classList.toggle('on');rm()">${t}</button>`).join('');
+function mbl(){$('#md').innerHTML=`<button class="b" style="flex:1" onclick="mpc(1)">⚙ MODS${mlb(mdM())?' · '+mlb(mdM()):''}</button>`}mbl();
 const bs=a=>a.map(([t,o,c])=>`<button class="b${o?' on':''}" onclick="${c};rset()">${t}</button>`).join('');
 function rset(){$('#hsr').innerHTML=bs(['Hit · synced','Hit · instant','Off'].map((t,i)=>[t,S.hsm==i,'S.hsm='+i]));$('#apx').innerHTML=bs([['On',S.apc,'S.apc=1'],['Off',!S.apc,'S.apc=0']]);$('#fti').innerHTML=bs(['Low','Medium','High'].map((t,i)=>[t,S.fi==i,'S.fi='+i+';fo(40,-1)']));$('#pxi').innerHTML=bs(['Subtle','Normal','Strong'].map((t,i)=>[t,S.pi==i,'S.pi='+i]));$('#pt').innerHTML=bs([['Battery saver',0,'pre(0)'],['Balanced',0,'pre(1)'],['Max quality',0,'pre(2)']]);
 $('#gg').innerHTML=bs(['Low','Medium','High'].map((t,i)=>[t,S.g==i+1,'S.g='+(i+1)]));
@@ -446,11 +533,11 @@ await ida('a'+k,new Blob([z.audio],{type:String(j.am||'')}));if(nm[0].bg)await i
 delete bufs[k];ubg();maps=maps.filter(x=>sid(x)!=k).concat(nm);if(fn)S.sf[k]=fn;else{S.ud=S.ud||{};S.ud[k]=(S.ud[k]||0)+1}sv();if(!fn){const a=sib(nm[0]);qq(()=>stSet(a))}return nm}
 /* ===== replays (.msr): every finished play is kept; events = [time, button, time, button, ...] ===== */
 const repBlob=(x,ev)=>{const{fn,...mt}=x;return zipW([['replay.json',new TextEncoder().encode(JSON.stringify({f:'msr',v:1,...mt,ev}))]])};
-async function saveRep(acc,tp,r){const g=G,m=g.m;if(m.demo||!g.rec.length)return;const id=uid(),x={id,mid:m.id,sid:sid(m),name:m.name,dn:m.dn||'',player:S.nm,date:Date.now(),mods:{dt:+!!g.md.dt,hd:+!!g.md.hd,hr:+!!g.md.hr},off:g.off,ck:mck(m),sc:Math.floor(g.sc),acc:+acc.toFixed(2),tp:+tp.toFixed(2),r,mx:g.mx,h:g.h.slice(),ms:g.ms};await ida('r'+id,{ev:g.rec});R.push(x);sv();qq(()=>stRepW(x))}
+async function saveRep(acc,tp,r){const g=G,m=g.m;if(m.demo||!g.rec.length)return;const id=uid(),x={id,mid:m.id,sid:sid(m),name:m.name,dn:m.dn||'',player:S.nm,date:Date.now(),mods:mdc(g.md),off:g.off,ck:mck(m),sc:Math.floor(g.sc),acc:+acc.toFixed(2),tp:+tp.toFixed(2),r,mx:g.mx,h:g.h.slice(),ms:g.ms};await ida('r'+id,{ev:g.rec});R.push(x);sv();qq(()=>stRepW(x))}
 async function impR(file,fn){const z=await zipR(await file.arrayBuffer());if(!z['replay.json'])throw 0;const j=JSON.parse(new TextDecoder().decode(z['replay.json'])),ev=j.ev;if(j.f!='msr'||!Array.isArray(ev)||ev.length%2||ev.length>400000)throw 0;
 for(let i=0;i<ev.length;i+=2)if(!Number.isFinite(ev[i])||!(ev[i+1]>=0&&ev[i+1]<=4&&ev[i+1]%1==0)||(i&&ev[i]<ev[i-2]))throw 0;
 const id=cid(j.id)||uid(),ex=R.find(r=>r.id==id);if(ex){if(fn&&!ex.fn){ex.fn=fn;sv()}return 0}const md=j.mods||{},h=Array.isArray(j.h)?j.h:[];
-R.push({id,mid:cid(j.mid),sid:cid(j.sid),name:String(j.name||'').slice(0,80),dn:String(j.dn||'').slice(0,40),player:String(j.player||'Player').slice(0,20),date:num(j.date,Date.now(),0,9e15),mods:{dt:+!!md.dt,hd:+!!md.hd,hr:+!!md.hr},off:num(j.off,0,-300,300),ck:j.ck|0,sc:Math.floor(num(j.sc,0,0,1e12)),acc:num(j.acc,0,0,100),tp:num(j.tp,0,0,1e6),r:/^(SS|S|A|B|C|D|F)$/.test(j.r)?j.r:'F',mx:num(j.mx,0,0,1e6)|0,h:[0,1,2].map(i=>num(h[i],0,0,1e6)|0),ms:num(j.ms,0,0,1e6)|0,fn:fn||undefined});
+R.push({id,mid:cid(j.mid),sid:cid(j.sid),name:String(j.name||'').slice(0,80),dn:String(j.dn||'').slice(0,40),player:String(j.player||'Player').slice(0,20),date:num(j.date,Date.now(),0,9e15),mods:mdc(md),off:num(j.off,0,-300,300),ck:j.ck|0,sc:Math.floor(num(j.sc,0,0,1e12)),acc:num(j.acc,0,0,100),tp:num(j.tp,0,0,1e6),r:/^(SS|S|A|B|C|D|F)$/.test(j.r)?j.r:'F',mx:num(j.mx,0,0,1e6)|0,h:[0,1,2].map(i=>num(h[i],0,0,1e6)|0),ms:num(j.ms,0,0,1e6)|0,fn:fn||undefined});
 await ida('r'+id,{ev:ev.map(Number)});sv();return 1}
 async function watch(id){try{const x=R.find(r=>r.id==id),d=await ida('r'+id);if(!x||!d)return toast('Replay data is missing');const m=ml().find(q=>q.id==x.mid);if(!m)return toast('Import this mutap to watch the replay');if(mck(m)!=x.ck)return toast('This map was edited after the replay was recorded');await play(m,{...x,ev:d.ev})}catch(e){toast('Could not start the replay')}}
 async function xrp(id){try{const x=R.find(r=>r.id==id),d=await ida('r'+id);if(!x||!d)return toast('Replay data is missing');
@@ -461,7 +548,7 @@ async function delRep(id){const x=R.find(r=>r.id==id);R=R.filter(r=>r.id!=id);aw
 function rend(){const N=G.n.length,[a,b,c]=G.h,acc=N?(a*300+b*100+c*30)/(N*300)*100:0,id=G.rp.id;mode='res';show('#sR');$('#sR').innerHTML=`<div style="text-align:center;margin:auto"><div style="opacity:.7;letter-spacing:.2em">REPLAY · ${esc(G.rp.player)}</div><div style="font-size:min(calc(var(--h)*.28),150px);font-weight:900;color:#d9545a;line-height:1">${RT(acc)}</div><h2 style="margin:6px">${Math.floor(G.sc).toLocaleString()}</h2><p>Accuracy ${acc.toFixed(2)}% · Max combo ${G.mx}</p><p style="opacity:.8">300×${a} · 100×${b} · 30×${c} · Miss×${G.ms}</p><div class="r" style="justify-content:center"><button class="b" onclick="watch('${id}')">Watch again</button><button class="b" onclick="menu()">Menu</button></div></div>`}
 /* info panel: shown at the side after a mutap is tapped */
 function ri(){const m=ml()[sel],p=$('#ip');$('#sb').classList.toggle('sel',!!hv&&!!m);if(!hv||!m)return;const rs=R.filter(r=>r.mid==m.id).sort((a,b)=>b.sc-a.sc).slice(0,50),b=S.b[m.id],v=stars(m);
-p.innerHTML=`<div style="font-size:20px;font-weight:800">${esc(m.name)}</div><div style="opacity:.85">${esc(m.dn||'Normal')} <span class="sp" style="background:${scol(v)}">★ ${v.toFixed(2)}</span></div><div style="opacity:.7;font-size:13px">${m.notes.length} notes · OD ${m.od} · CS ${(m.cs==null?5:m.cs).toFixed(1)} · Drop ${m.drop}s · ${Math.round(m.len||0)}s${tmTxt(m)}</div><div style="opacity:.85;font-size:13px">${b?`Best TP ${b.tp.toFixed(1)} · ${b.r}`:'No score yet'} · SS TP ${sst(m).toFixed(1)}</div><div style="font-weight:800;margin-top:6px">REPLAYS</div>`+(rs.length?rs.map(r=>`<div class="cd" style="padding:8px 10px"><b>${esc(r.player)}</b> · ${r.sc.toLocaleString()} · ${r.acc.toFixed(2)}% · ${r.r}<div style="opacity:.6;font-size:12px">${new Date(r.date).toLocaleDateString()} · TP ${r.tp.toFixed(1)}${r.mods.dt?' · DT':''}${r.mods.hd?' · HD':''}${r.mods.hr?' · HR':''}</div><div class="r" style="margin-top:6px"><button class="b" style="flex:1;padding:6px" onclick="watch('${r.id}')">▶ Watch</button><button class="b" style="padding:6px" onclick="xrp('${r.id}')">⤓ .msr</button><button class="b" style="padding:6px" onclick="drp('${r.id}')">🗑</button></div></div>`).join(''):'<div style="opacity:.6;font-size:13px">No replays yet. Finish a play to record one.</div>')+tmDom(m)}
+p.innerHTML=`<div style="font-size:20px;font-weight:800">${esc(m.name)}</div><div style="opacity:.85">${esc(m.dn||'Normal')} <span class="sp" style="background:${scol(v)}">★ ${v.toFixed(2)}</span></div><div style="opacity:.7;font-size:13px">${m.notes.length} notes · OD ${m.od} · CS ${(m.cs==null?5:m.cs).toFixed(1)} · Drop ${m.drop}s · ${Math.round(m.len||0)}s${tmTxt(m)}</div><div style="opacity:.85;font-size:13px">${b?`Best TP ${b.tp.toFixed(1)} · ${b.r}`:'No score yet'} · SS TP ${sst(m).toFixed(1)}</div><div style="font-weight:800;margin-top:6px">REPLAYS</div>`+(rs.length?rs.map(r=>`<div class="cd" style="padding:8px 10px"><b>${esc(r.player)}</b> · ${r.sc.toLocaleString()} · ${r.acc.toFixed(2)}% · ${r.r}<div style="opacity:.6;font-size:12px">${new Date(r.date).toLocaleDateString()} · TP ${r.tp.toFixed(1)}${mlb(r.mods)?' · '+mlb(r.mods):''}</div><div class="r" style="margin-top:6px"><button class="b" style="flex:1;padding:6px" onclick="watch('${r.id}')">▶ Watch</button><button class="b" style="padding:6px" onclick="xrp('${r.id}')">⤓ .msr</button><button class="b" style="padding:6px" onclick="drp('${r.id}')">🗑</button></div></div>`).join(''):'<div style="opacity:.6;font-size:13px">No replays yet. Finish a play to record one.</div>')+tmDom(m)}
 $('#imf').onchange=async e=>{const fs=[...e.target.files];e.target.value='';let m=0,r=0,bad=0,last=null;toast('Importing…');for(const f of fs){try{if(/\.msr$/i.test(f.name))r+=await impR(f);else{last=await impM(f);m++}}catch(x){bad++}}
 if(last){sel=ml().indexOf(last[0]);hv=1;pv(sel,1)}rm();toast([m&&m+' mutap'+(m>1?'s':''),r&&r+' replay'+(r>1?'s':''),bad&&bad+' file'+(bad>1?'s':'')+' not readable'].filter(Boolean).join(' · ')||'Nothing new to import')};
 /* ===== storage: Mutap / Songs + Replays, chosen once through the browser's folder permission ===== */
@@ -531,7 +618,7 @@ $('#sD').innerHTML=`<div class="r"><h1 style="font-size:22px;flex:1">${f?'STORAG
 (async()=>{try{if(AN){if(AN.hasAccess())await mig();const q=S.np;if(q&&q.root){ST.root=new ND(q.root);ST.songs=new ND(q.songs);ST.reps=new ND(q.reps);if(AN.hasAccess())stScan().then(()=>qq(()=>stPush('songs'))).then(()=>qq(()=>stPush('reps')));else if(S.sd)NP=1}return}if(!ST.sup)return;for(const k of['root','songs','reps']){const h=await ida('h:'+k);if(h)ST[k]=h}if(ST.songs){if(await stOK('songs'))stScan().then(()=>qq(()=>stPush('songs')));else if(S.sd)NP=1}}catch(e){}})();
 
 /* editor */
-/* ===== timing points, like the osu!lazer editor. m.tm = [{t, bpm, sig}] (t = seconds of the song, sig = beats in a measure).
+/* ===== timing points, like a rhythm editor. m.tm = [{t, bpm, sig}] (t = seconds of the song, sig = beats in a measure).
    Every point starts a new measure and its BPM runs until the next point; the first point also covers the time before it.
    Timing belongs to the song, so every difficulty of a set shares it (see syncSet) ===== */
 const tmF=v=>String(+(+v).toFixed(2));
@@ -551,7 +638,7 @@ if(nx&&(c>nx.t-1e-6||Math.abs(t-nx.t)<Math.abs(t-c)))c=nx.t;if(c<0)c+=st*Math.ce
 function tmPlace(m,t){if(E.sn){const s=tmSnap(m,t,E.dv);if(s!=null)return Math.max(0,s)}return Math.max(0,E.sn?Math.round(t*20)/20:Math.round(t*100)/100)}
 /* metronome click, made on the spot. k = which volume line ('m' = editor playback, 'h' = the hold circle) */
 const TGN={};
-function tmClick(T,strong,k){if(!ac)return;let g=TGN[k];if(!g){g=TGN[k]=ac.createGain();g.gain.value=S.mv==null?.6:S.mv;g.connect(ac.destination)}
+function tmClick(T,strong,k){if(!ac)return;let g=TGN[k];if(!g){g=TGN[k]=ac.createGain();g.gain.value=S.mv==null?.6:S.mv;g.connect(OUT)}
 T=Math.max(T,ac.currentTime);const o=ac.createOscillator(),e=ac.createGain();o.type='sine';o.frequency.value=strong?1760:1175;e.gain.setValueAtTime(0,T);e.gain.linearRampToValueAtTime(strong?1:.7,T+.002);e.gain.exponentialRampToValueAtTime(.001,T+.07);o.connect(e);e.connect(g);o.start(T);o.stop(T+.08)}
 function tmCut(k){const g=TGN[k];if(g){try{g.disconnect()}catch(e){}delete TGN[k]}}
 /* while the editor plays the song, clicks are booked on the audio clock a little ahead, so they sit exactly on the music */
@@ -603,7 +690,7 @@ if(TT.length<2)return toast('Keep tapping with the beat…',1500);const av=(TT[T
 /* step the song position by one grid line (or 0.1 s when there is no timing) */
 function bstp(d){const m=E.m;let t=null;if(m.tm&&m.tm.length){const dv=E.dv;if(d>0){const b=tmBeats(m,E.pos+1e-3,E.pos+4,dv)[0];if(b)t=b.t}else{const L=tmBeats(m,E.pos-4,E.pos-1e-3,dv);if(L.length)t=L[L.length-1].t}}if(t==null)t=E.pos+d*.1;tmSeek(t)}
 $('#mv').oninput=e=>{S.mv=+e.target.value;for(const k in TGN)TGN[k].gain.value=S.mv;sv()};
-/* ===== break: a long empty stretch between notes shows a big live countdown and a draining bar, like osu!lazer ===== */
+/* ===== break: a long empty stretch between notes shows a big live countdown and a draining bar,  ===== */
 function brk(g){const t=g.n.map(n=>n.t).sort((a,b)=>a-b),o=[];for(let i=0;i<t.length;i++){const a=i?t[i-1]+g.w[2]+.3:0,b=t[i]-g.dr;if((b-a)/g.r>=3)o.push({a,b})}return o}
 function brd(now,jy,u){const g=G,q=g.br.find(q=>now>=q.a&&now<q.b);if(!q){g.bk=0;return}
 const rem=Math.max(0,(q.b-now)/g.r),tot=(q.b-q.a)/g.r,al=Math.max(0,Math.min(1,(now-q.a)/g.r/.5,rem/.4));g.bk=al;
@@ -615,7 +702,7 @@ const bw=pw*.8,bh=Math.max(5,u*.018),bx=cx-bw/2,bY=y0+ph*.76,fw=bw*Math.max(0,Ma
 X.fillStyle='#d9545a';X.beginPath();(X.roundRect||X.rect).call(X,cx-fw/2,bY,fw,bh,bh/2);X.fill();
 X.fillStyle='#fff';X.textAlign='center';X.globalAlpha=al*.7;X.font=`600 ${u*.03}px system-ui`;X.fillText('get ready for the next note',cx,y0+ph*.92);X.restore()}
 async function edit(m){if(m.demo)return toast('Built-in map: tap New and import a song to make your own');await au();spv();stp();E={m,pos:0,pl:0,k:0,sn:1,dv:S.dv||4,ti:0,mq:0};$('#snb').classList.add('on');mode='edit';show('#sE');$('#nm').value=m.name;$('#dn').value=m.dn||'';$('#lyt').value=m.lyr||'';$('#dr').value=m.drop;$('#od').value=m.od;$('#dv').textContent=m.drop+'s';$('#ov').textContent=m.od;$('#cs').value=m.cs==null?5:m.cs;$('#csv').textContent=(+$('#cs').value).toFixed(1);$('#eac').classList.toggle('on',!!S.apc);$('#bd').value=m.dim==null?.45:m.dim;lbg(m);$('#ps').max=m.len||1;$('#ps').value=0;$('#fd').value=S.fd||0;$('#fdv').textContent=(S.fd||0)+' ms';shp();fields(m);m.tm=m.tm||[];$('#mv').value=S.mv==null?.6:S.mv;tmUI();E.sg=JSON.stringify(m);gb(m).then(b=>{if(b){const same=E.m===m&&JSON.stringify(m)===E.sg;$('#ps').max=m.len=b.duration;if(!m.dr)m.dr=dd(b);if(same)E.sg=JSON.stringify(m)}})}
-const shp=()=>$('#sh').innerHTML=['1','2','3','4','5'].map((t,i)=>`<button class="b${E.k==i?' on':''}" onclick="E.k=${i};shp()">${t}</button>`).join('')+'<span style="opacity:.6">tap above the red line = add / tap a number = remove</span>';
+const shp=()=>$('#sh').innerHTML=['1','2','3','4','5'].map((t,i)=>`<button class="b${E.k==i?' on':''}" onclick="E.k=${i};shp()">${t}</button>`).join('')+'<span style="opacity:.6">tap above the red line = add / tap a number = remove / drag the field to move through the song</span>';
 $('#dr').oninput=e=>{E.m.drop=+e.target.value;$('#dv').textContent=E.m.drop+'s'};
 $('#bd').oninput=e=>{E.m.dim=+e.target.value};
 $('#bi').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const m=E.m;try{ubg();await ida('b'+aK(m),f);m.bg=f.type.startsWith('video')?2:1;await lbg(m);if(!BG)throw 0;syncSet(m);E.sg=null;commit();toast('Background added')}catch(x){m.bg=0;ida('b'+aK(m),0,1);toast('Could not use that file')}};
@@ -625,8 +712,8 @@ function adt(){const b=bufs[aK(E.m)];if(!b)return toast('Import music first');E.
 $('#fd').oninput=e=>{S.fd=+e.target.value;$('#fdv').textContent=S.fd+' ms';sv()};
 $('#cs').oninput=e=>{E.m.cs=+e.target.value;E.csw=performance.now();$('#csv').textContent=E.m.cs.toFixed(1)};
 $('#od').oninput=e=>{E.m.od=+e.target.value;$('#ov').textContent=E.m.od};
-$('#ps').oninput=e=>{E.pos=+e.target.value;if(E.pl)pl(1)};
-function pl(on){tmCut('m');if(E.src){try{E.src.stop()}catch(e){}E.src=0}E.pl=0;$('#pp').textContent='▶';const b=bufs[aK(E.m)];if(on&&b){const s=ac.createBufferSource();s.buffer=b;s.connect(an);s.start(0,E.pos);E.src=s;E.t0=ac.currentTime-E.pos;E.sm={};E.pl=1;E.mq=E.pos-1e-4;$('#pp').textContent='⏸'}}
+$('#ps').oninput=e=>{E.vel=0;E.pos=+e.target.value;if(E.pl)pl(1)};
+function pl(on){E.vel=0;tmCut('m');if(E.src){try{E.src.stop()}catch(e){}E.src=0}E.pl=0;$('#pp').textContent='▶';const b=bufs[aK(E.m)];if(on&&b){const s=ac.createBufferSource();s.buffer=b;s.connect(an);s.start(0,E.pos);E.src=s;E.t0=ac.currentTime-E.pos;E.sm={};E.pl=1;E.mq=E.pos-1e-4;$('#pp').textContent='⏸'}}
 $('#fi').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{await au();const b=await ac.decodeAudioData(await f.arrayBuffer());pl(0);bufs[aK(E.m)]=b;await ida('a'+aK(E.m),f);E.m.len=b.duration;E.m.au=1;E.m.dr=dd(b);syncSet(E.m);$('#ps').max=b.duration;if($('#nm').value=='New Mutap')$('#nm').value=f.name.replace(/\.[^.]+$/,'');E.sg=null;commit()}catch(x){toast('Could not read that audio file')}};
 /* autosave: nothing waits for the Save button. Game storage is written within a second of a change; the .mts in the Songs
    folder a few seconds after the last one. S.ud = sets whose folder copy is out of date, kept until the write succeeds */
@@ -647,24 +734,42 @@ function svm(){const m=E.m;fields(m);if(!maps.includes(m))maps.push(m);syncSet(m
 function onsets(b,g){g=g||.22;const d=b.getChannelData(0),h=1024,n=d.length/h|0,e=[],o=[];for(let i=0;i<n;i++){let q=0;for(let j=0;j<h;j+=4)q+=d[i*h+j]**2;e.push(q)}
 let last=-9;for(let i=2;i<n;i++){let m=0;for(let j=Math.max(0,i-20);j<i;j++)m+=e[j];m/=20;const t=(i+.5)*h/b.sampleRate;if(e[i]>m*1.6+1e-5&&e[i]>e[i-1]&&t-last>g){o.push(Math.round(t*100)/100);last=t}}return o}
 function ag(){const b=bufs[aK(E.m)];if(!b)return toast('Import music first');E.m.notes=onsets(b).map(t=>({t,x:Math.random(),k:Math.random()*5|0}))}
-function ed(){const jy=EJ(),m=E.m,sp=(jy+60)/m.drop,u=Math.min(W,H);if(E.pl){const q=E.pos;E.pos=smc(E.sm,clk()-E.t0,frT)-(S.fd||0)/1000;for(const t of m.dr||[])if(t>q&&t<=E.pos&&E.pos-q<.5)drop();if(E.pos>=m.len)pl(0);$('#ps').value=E.pos;tmMet()}
+function ed(){const jy=EJ(),m=E.m,sp=(jy+60)/m.drop,u=Math.min(W,H);if(E.vel&&!ED&&!E.pl){E.pos+=E.vel*fdt/1000;E.vel*=Math.exp(-fdt/380);const L=m.len||60;if(E.pos<=0||E.pos>=L){E.pos=Math.max(0,Math.min(L,E.pos));E.vel=0}if(Math.abs(E.vel)<.05)E.vel=0;if(frT-(E.pt||0)>33||!E.vel){E.pt=frT;$('#ps').value=E.pos}}if(E.pl){const q=E.pos;E.pos=smc(E.sm,clk()-E.t0,frT)-(S.fd||0)/1000;for(const t of m.dr||[])if(t>q&&t<=E.pos&&E.pos-q<.5)drop();if(E.pos>=m.len)pl(0);if(frT-(E.pt||0)>33){E.pt=frT;$('#ps').value=E.pos}tmMet()}
 for(const t of m.dr||[]){const y=jy-(t-E.pos)*sp;if(y>-30&&y<jy+30){X.strokeStyle='#8cf';X.fillStyle='#8cf';X.lineWidth=2;X.setLineDash([10,7]);X.beginPath();X.moveTo(0,y);X.lineTo(VW,y);X.stroke();X.setLineDash([]);X.font=`700 ${u*.035}px system-ui`;X.textAlign='left';X.fillText('FOUNTAIN · tap to remove',8,y-6)}}
-tmLines(jy,sp,u);const r=CR(m.cs),Y=n=>jy-(n.t-E.pos)*sp,V=m.notes.filter(n=>{const y=Y(n);return y>-Math.max(60,r+8)&&y<jy+30}),first=V.find(n=>n.t>=E.pos-.001);
+wfDraw(jy,sp);tmLines(jy,sp,u);const r=CR(m.cs),Y=n=>jy-(n.t-E.pos)*sp,V=m.notes.filter(n=>{const y=Y(n);return y>-Math.max(60,r+8)&&y<jy+30}),first=V.find(n=>n.t>=E.pos-.001);
 for(let j=V.length-1;j>=0;j--)nt(V[j],Y(V[j]),1,'#fff',r);
 for(let j=V.length-1;j>=0;j--){const n=V[j];apr(n,Y(n),n.t-E.pos,m.drop,r,1,first&&n.t-first.t<.005)}
 if(performance.now()-E.csw<1500){nt({x:.5,k:0},jy*.5,1,'#8cf',r);X.fillStyle='#8cf';X.textAlign='center';X.font=`700 ${u*.035}px system-ui`;X.fillText('CS '+m.cs.toFixed(1)+' preview',VW/2,jy*.5+r+u*.05)}
-X.strokeStyle='#d9545a';X.lineWidth=3+bp*3+dp*3;X.beginPath();X.moveTo(0,jy);X.lineTo(VW,jy);X.stroke();X.fillStyle='#fff';X.font=`600 ${u*.04}px system-ui`;X.textAlign='left';X.fillText(E.pos.toFixed(2)+'s · '+m.notes.length+' notes',14,44);$('#tt').textContent=E.pos.toFixed(1)+'s';tmDraw()}
-C.onpointerdown=e=>{const[x,y]=XY(e);if(mode=='play'){if(y>H*(1-S.h)){const i=bt().findIndex(([a,w])=>x<a+w+3);hit(i<0?4:i)}}
+X.strokeStyle='#d9545a';X.lineWidth=3+bp*3+dp*3;X.beginPath();X.moveTo(0,jy);X.lineTo(VW,jy);X.stroke();X.fillStyle='#fff';X.font=`600 ${u*.04}px system-ui`;X.textAlign='left';X.fillText(E.pos.toFixed(2)+'s · '+m.notes.length+' notes',14,44);{const q=E.pos.toFixed(1)+'s';if(q!=E.tl){E.tl=q;$('#tt').textContent=q}}tmDraw()}
+C.onpointerdown=e=>{const[x,y]=XY(e);if(mode=='play'){const i=kyAt(x,y);if(i>=0)hit(i);if(G.md.sl)G.tk[e.pointerId]=i}
 else if(mode=='free'){if(y>H*(1-S.h)){const i=bt().findIndex(([a,w])=>x<a+w+3);ftap(i<0?4:i,e)}}
 else if(mode=='lyr'){if(y>H*(1-S.h))lyk(e,1)}
 else if(mode=='edit'&&tmHit(x,y)){const a=E.m.tm,p=a&&a[tmAt(E.m,E.pos)];if(!p)return toast('Add a timing point first (＋ Point here)');tmHold.d=1;tmHold(1,p.bpm,p.sig)}
-else if(mode=='edit'&&y<EJ()&&x<VW){const jy=EJ(),m=E.m,sp=(jy+60)/m.drop,q=(m.dr||[]).findIndex(t=>x<VW*.4&&Math.abs(jy-(t-E.pos)*sp-y)<18);if(q>=0){m.dr.splice(q,1);return}const r=CR(m.cs),nx=(x-CM(r))/(VW-2*CM(r)),i=m.notes.findIndex(n=>Math.hypot(NX(n.x,r)-x,jy-(n.t-E.pos)*sp-y)<Math.max(32,r));
-if(i>=0)m.notes.splice(i,1);else{m.notes.push({t:tmPlace(m,E.pos+(jy-y)/sp),x:Math.max(0,Math.min(1,nx)),k:E.k});m.notes.sort((a,b)=>a.t-b.t)}}};
+else if(mode=='edit'&&x<VW){ED={id:e.pointerId,x0:x,y0:y,p0:E.pos,mv:0,v:0,lt:performance.now(),lp:E.pos};E.vel=0}};
+/* the note field moves like a timeline: slide up or down to travel through the song, let go and it keeps gliding. A short tap still adds or removes a note */
+C.onpointermove=e=>{if(mode=='play'){if(G.tk&&e.pointerId in G.tk){const[x,y]=XY(e);G.tk[e.pointerId]=kyAt(x,y)}return}if(mode!='edit'||!ED||e.pointerId!=ED.id)return;const[x,y]=XY(e),sp=(EJ()+60)/E.m.drop;
+if(!ED.mv){if(Math.abs(y-ED.y0)<10&&Math.abs(x-ED.x0)<10)return;ED.mv=1;ED.y0=y;ED.p0=E.pos;if(E.pl)pl(0)}
+const n=performance.now(),p=Math.max(0,Math.min(E.m.len||60,ED.p0+(y-ED.y0)/sp));if(n>ED.lt)ED.v=ED.v*.5+(p-ED.lp)/((n-ED.lt)/1000)*.5;ED.lt=n;ED.lp=p;E.pos=p;$('#ps').value=p};
+C.onpointerup=C.onpointercancel=e=>{if(mode=='play'){if(G.tk)delete G.tk[e.pointerId];return}if(mode!='edit'||!ED||e.pointerId!=ED.id)return;const d=ED;ED=null;if(d.mv){E.vel=performance.now()-d.lt<90&&Math.abs(d.v)>.2?Math.max(-30,Math.min(30,d.v)):0;return}if(e.type!='pointercancel')edTap(d.x0,d.y0)};
+C.addEventListener('wheel',e=>{if(mode!='edit')return;e.preventDefault();if(E.pl)pl(0);E.vel=0;const sp=(EJ()+60)/E.m.drop;E.pos=Math.max(0,Math.min(E.m.len||60,E.pos+e.deltaY/sp*.6));$('#ps').value=E.pos},{passive:false});
+function edTap(x,y){if(y>=EJ())return;const jy=EJ(),m=E.m,sp=(jy+60)/m.drop,q=(m.dr||[]).findIndex(t=>x<VW*.4&&Math.abs(jy-(t-E.pos)*sp-y)<18);if(q>=0){m.dr.splice(q,1);return}const r=CR(m.cs),nx=(x-CM(r))/(VW-2*CM(r)),i=m.notes.findIndex(n=>Math.hypot(NX(n.x,r)-x,jy-(n.t-E.pos)*sp-y)<Math.max(32,r));
+if(i>=0)m.notes.splice(i,1);else{m.notes.push({t:tmPlace(m,E.pos+(jy-y)/sp),x:Math.max(0,Math.min(1,nx)),k:E.k});m.notes.sort((a,b)=>a.t-b.t)}}
+/* the song's waveform, shown beside the note field in the editor only. Built once per song in small slices so the screen never freezes */
+const WF={};
+function wfGet(b,key){let w=WF[key];if(w)return w;const n=Math.ceil(b.duration*100);w=WF[key]={n,pk:new Float32Array(n),rm:new Float32Array(n),done:0,sc:1};const ch=[];for(let c=0;c<b.numberOfChannels;c++)ch.push(b.getChannelData(c));const hop=b.sampleRate/100,nc=ch.length;let i=0;
+const step=()=>{const t0=performance.now();while(i<n&&performance.now()-t0<8){const a=Math.floor(i*hop),z=Math.min(ch[0].length,Math.floor((i+1)*hop));let pk=0,sq=0,cn=0;for(let k=a;k<z;k+=3){let v=0;for(let c=0;c<nc;c++)v+=ch[c][k];v/=nc;const q=v<0?-v:v;if(q>pk)pk=q;sq+=v*v;cn++}w.pk[i]=pk;w.rm[i]=cn?Math.sqrt(sq/cn):0;i++}
+if(i<n)return setTimeout(step,0);const s=Float32Array.from(w.pk).sort();w.sc=1/Math.max(.05,s[Math.floor(n*.98)]||.05);w.done=1};step();return w}
+function wfDraw(jy,sp){const m=E.m,b=bufs[aK(m)];if(!b)return;const w=wfGet(b,aK(m));if(!w.done)return;
+const ww=Math.min(130,VW*.26),cx=VW-ww/2,hw=ww/2-3,i0=Math.max(0,Math.floor((E.pos-(H-jy)/sp-.02)*100)),i1=Math.min(w.n-1,Math.ceil((E.pos+(jy+10)/sp)*100));
+X.fillStyle='rgba(8,20,22,.5)';X.fillRect(VW-ww,0,ww,H);if(i1<i0)return;
+for(const[arr,col]of[[w.pk,'rgba(90,145,155,.36)'],[w.rm,'rgba(160,210,218,.62)']]){X.fillStyle=col;X.beginPath();
+for(let i=i0;i<=i1;i++){const y=jy-((i+.5)/100-E.pos)*sp,a=Math.min(1,Math.pow(arr[i]*w.sc,.6))*hw;i==i0?X.moveTo(cx-a,y):X.lineTo(cx-a,y)}
+for(let i=i1;i>=i0;i--){const y=jy-((i+.5)/100-E.pos)*sp;X.lineTo(cx+Math.min(1,Math.pow(arr[i]*w.sc,.6))*hw,y)}X.closePath();X.fill()}}
 /* main loop */
-function ao(dt){if(!S.ao||!(mode=='play'||mode=='menu'||mode=='free')||!(dt>0)){lowT=0;return}if(fp<Math.min(S.cap||60,60)*.7)lowT+=dt;else lowT=0;if(lowT>3000){lowT=0;fp=60;if(S.g>1){S.g--;toast('Auto-optimizer: graphics '+['Low','Medium'][S.g-1]);sv()}else if(S.q>0){S.q--;rs();toast('Auto-optimizer: lower resolution');sv()}}}
-let wm=0,wv=0,wt=0;
-function fr(t){requestAnimationFrame(fr);const dt=t-lt;if(S.cap&&dt<1000/S.cap-3)return;lt=t;frT=t;vwu();if(dt<500)wm=Math.max(wm,dt);if(t-wt>1000){wv=wm;wm=0;wt=t}fdt=Math.max(1,Math.min(100,dt||16.7));dk=Math.max(.1,Math.min(3,dt/16.67||1));if(dt>0&&dt<500)fp+=(1000/dt-fp)*.1;par(t);fx();bg(mode=='play'?.35+(G.bk||0)*.3:1);if(mode=='play')gp();else if(mode=='edit')ed();else if(mode=='free')fm();else if(mode=='lyr')lym();else{mus();pvt();if(mode=='set')btns(H*(1-S.h));if(mode[0]=='i'){const t=$('#ti');t.style.transform=`scale(${1+bp*.1})`;t.style.color=kiai>.5?'#ff6a70':'#fff'}}
-if(S.fp){X.font='600 12px monospace';X.textAlign='right';X.fillStyle=fp>=50?'#7f7':fp>=30?'#fd5':'#f66';X.fillText(Math.round(fp)+' FPS · slowest '+Math.round(wv)+' ms',W-8,H-6)}
-ao(dt)}
+function ao(dt){if(!S.ao||!(mode=='play'||mode=='menu'||mode=='free'||mode=='edit')||!(dt>0)){lowT=0;return}if(fp<Math.min(S.cap||60,60)*.82)lowT+=dt;else lowT=0;if(lowT>2000){lowT=0;fp=60;if(S.g>1){S.g--;toast('Auto-optimizer: graphics '+['Low','Medium'][S.g-1]);sv()}else if(S.q>0){S.q--;rs();toast('Auto-optimizer: lower resolution');sv()}}}
+let wm=0,wv=0,wt=0,jm=0,jv=0;
+function fr(t){requestAnimationFrame(fr);const dt=t-lt;if(S.cap&&dt<1000/S.cap-3)return;lt=t;frT=t;const j0=performance.now();vwu();if(dt<500)wm=Math.max(wm,dt);if(t-wt>1000){wv=wm;wm=0;jv=jm;jm=0;wt=t}fdt=Math.max(1,Math.min(100,dt||16.7));dk=Math.max(.1,Math.min(3,dt/16.67||1));if(dt>0&&dt<500)fp+=(1000/dt-fp)*.1;par(t);ax+=dt;if(ax>=14||!(ax>=0)){const sd=fdt,sk=dk;fdt=Math.max(1,Math.min(100,ax));dk=Math.max(.1,Math.min(3,ax/16.67));fx();fdt=sd;dk=sk;ax=0}bgc(mode=='play'?.35+(G.bk||0)*.3:1);if(mode=='play')gp();else if(mode=='edit')ed();else if(mode=='free')fm();else if(mode=='lyr')lym();else{mus();pvt();if(mode=='set')btns(H*(1-S.h));if(mode[0]=='i'){const t=$('#ti');t.style.transform=`scale(${1+bp*.1})`;t.style.color=kiai>.5?'#ff6a70':'#fff'}}
+if(S.fp){X.font='600 12px monospace';X.textAlign='right';X.fillStyle=fp>=50?'#7f7':fp>=30?'#fd5':'#f66';X.fillText(Math.round(fp)+' FPS · slowest '+Math.round(wv)+' ms · game '+jv.toFixed(1)+' ms',W-8,H-6)}
+ao(dt);const jd=performance.now()-j0;if(jd>jm)jm=jd}
 requestAnimationFrame(fr);
 </script></body></html>

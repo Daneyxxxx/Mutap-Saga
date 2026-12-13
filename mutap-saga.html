@@ -103,12 +103,30 @@ html.short .s{gap:7px;padding-top:8px;padding-bottom:8px}html.short .pn{gap:7px;
 #sM #lc>.b{flex:none;background:rgba(18,8,34,var(--sa))}
 @media(orientation:portrait){html:not(.rot) #sM #sb{flex-direction:column}html:not(.rot) #sM #sb.sel #ip{flex:0 0 50%}}
 html.short .sc{padding:8px 12px}html.short .ph{padding:10px 12px 8px}html.short .pbd{padding:0 12px 6px;gap:8px}html.short .pf{padding:8px 12px 10px}html.short #sM .tb .ib{width:38px;height:38px}
-</style></head><body>
+
+#wn{position:fixed;inset:0;z-index:60;background:#000;color:#eee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px 28px;text-align:center;transition:opacity .45s;text-shadow:none;overflow:auto}
+#wn .wi{font-size:40px;line-height:1}#wn h2{margin:0;font-size:21px;letter-spacing:.24em;color:#ffcf6a}
+#wn p{margin:0;max-width:640px;font-size:14px;line-height:1.55;opacity:.88;font-weight:500}#wn .b{min-width:230px;margin-top:6px}
+/* ===== map editor: tabs, groups, fixed header and footer ===== */
+#sE{overflow:hidden;padding:0;gap:0}html.wide #sE{padding-right:env(safe-area-inset-right)}
+.edh{flex:none;padding:12px 14px 8px;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid rgba(255,255,255,.1)}
+.edh .r{flex-wrap:nowrap}.edh .b{padding:9px 13px}#nm{font-weight:800}
+.edt{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}.edt::-webkit-scrollbar{display:none}
+.edt .b{flex:1;padding:8px 8px;font-size:13px;border-radius:11px;white-space:nowrap;background:transparent;border-color:transparent;color:rgba(255,255,255,.62);transform:none}
+.edt .b.on{background:rgba(217,84,90,.35);border-color:#d9545a;color:#fff}
+.edb{flex:1;min-height:0;overflow:auto;padding:12px 14px;touch-action:pan-y;scrollbar-width:none}.edb::-webkit-scrollbar{display:none}
+.edp{display:none;flex-direction:column;gap:10px}.edp.cur{display:flex}
+.edg{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.edg h4{margin:0;font-size:11px;letter-spacing:.16em;opacity:.65;font-weight:800}
+.edg .r>span:first-child{min-width:78px}.edg .hn{opacity:.58;font-size:12px;line-height:1.4}
+.edf{flex:none;display:flex;gap:8px;padding:10px 14px 12px;border-top:1px solid rgba(255,255,255,.1)}.edf .b{flex:1;padding:11px 8px}
+html.short .edh{padding:8px 12px 6px;gap:6px}html.short .edb{padding:8px 12px}html.short .edf{padding:8px 12px 10px}html.short .edg{padding:8px 10px;gap:6px}
+</style></head><body><div id="wn"><div class="wi">⚠</div><h2>WARNING</h2><p>This game has <b>flashing lights</b>, pulsing glows and fast-moving visuals. They can trigger <b>seizures</b> in people with photosensitive epilepsy, and may cause <b>eye strain, headaches, dizziness or eye twitching</b>.</p><p>If you have ever had a seizure, ask a doctor before playing. If you feel unwell at any point, stop playing right away. You can calm the effects down in Settings (Effect intensity).</p><button class="b" id="wk" disabled>Continue</button></div>
 <canvas id="c"></canvas><div id="mpb" onclick="mpc(0)"></div><div id="mp"></div>
-<div class="s" id="sI" style="justify-content:center;align-items:center;text-align:center"><h1 id="ti" style="font-size:min(calc(var(--h)*.13),64px);white-space:nowrap">MUTAP SAGA</h1><p style="opacity:.7;letter-spacing:.3em">TAP TO ENTER</p><small style="opacity:.45">build 13 · clean song selection</small></div>
+<div class="s" id="sI" style="justify-content:center;align-items:center;text-align:center"><h1 id="ti" style="font-size:min(calc(var(--h)*.13),64px);white-space:nowrap">MUTAP SAGA</h1><p style="opacity:.7;letter-spacing:.3em">TAP TO ENTER</p><small style="opacity:.45">build 14 · tutorial, grouped editor, brighter bg</small></div>
 <div class="s" id="sM"><div class="tb"><div class="wm">MUTAP SAGA</div><div id="md"></div><button class="b ib" onclick="prof()">👤</button><button class="b ib" onclick="$('#imf').click()">📥</button><button class="b ib" onclick="dirs()">📁</button><button class="b ib" onclick="rset();mode='set';show('#sS')">⚙</button></div>
 <div id="sb"><div id="lc"><div id="ls"></div><button class="b" onclick="edit({id:Date.now()+'',name:'New Mutap',dn:'Normal',od:5,cs:5,drop:1.4,len:0,v:2,notes:[]})">＋ New mutap</button></div><div id="ip"></div></div><input type="file" id="imf" multiple hidden></div>
-<div class="s" id="sS"><div class="r"><h1 style="font-size:22px;flex:1">SETTINGS</h1><button class="b" onclick="sv();menu()">Back</button></div><button class="b" onclick="sv();dirs()">📁 Directory settings</button><div>Hitsounds</div><div class="r" id="hsr"></div><div style="opacity:.6;font-size:12px">Sounds play only on circles you hit, never on a miss. Synced: a slightly early tap plays on the beat so it matches the music. Instant: plays the moment you tap.</div><div>Approach circles</div><div class="r" id="apx"></div><div>Optimizer presets</div><div class="r" id="pt"></div><div>Graphics intensity</div><div class="r" id="gg"></div><div>Resolution</div><div class="r" id="qq"></div><div>FPS limit</div><div class="r" id="cc"></div><div class="r" id="oo"></div><div>Fountain intensity</div><div class="r" id="fti"></div><div>Parallax strength</div><div class="r" id="pxi"></div><div>Button layout</div><div class="r" id="ll"></div><div>Button height</div><input type="range" id="hh" min=".14" max=".36" step=".01" oninput="S.h=+this.value"><div>Lyric faintness <span id="lfv"></span></div><input type="range" id="lf" min="0" max=".85" step=".05" oninput="S.lf=+this.value;$('#lfv').textContent=Math.round(S.lf*100)+'%'"><div>Effect intensity <span id="fev"></span></div><input type="range" id="fe" min="0" max="150" step="5" oninput="S.fe=+this.value;$('#fev').textContent=S.fe+'%'"><div style="opacity:.6;font-size:12px">How strong the beat pulse and glowing side lights are inside an effect range. 0% turns the effect off, 100% is the normal strength.</div><div>Hitsound delay <span id="hxv"></span></div><input type="range" id="hx" min="0" max="150" step="5" oninput="S.hx=+this.value;$('#hxv').textContent=S.hx+' ms'"><div style="opacity:.6;font-size:12px">A hitsound can never play before your tap, and the phone adds its own audio delay. If sounds feel early next to the picture, raise this a little.</div><div>Selection transparency <span id="sav"></span></div><input type="range" id="sa" min="0" max="100" step="5" oninput="S.sa=+this.value;$('#sav').textContent=S.sa+'%';sta()"><div class="sc" style="pointer-events:none"><div class="st"><div class="tt">Preview song</div><div class="su">1 difficulty · 2:30</div></div><span class="sp" style="background:hsl(120,80%,58%)">★ 2.3</span></div><div style="opacity:.6;font-size:12px">How see-through the song list and the song details are. 0% is solid, 100% shows only the outline.</div><div>Scoring</div><div class="r" id="scr"></div><div style="opacity:.6;font-size:12px">Default: no limit. The multiplier starts at 1x, gains +0.3x at a combo of 2 and +0.3x for every 15 combo, and resets on a miss. Gapped: every map is scored out of 500,000 (1,000,000 with a difficulty-increase mod) no matter how many notes it has, no combo multiplier.</div></div>
+<div class="s" id="sS"><div class="r"><h1 style="font-size:22px;flex:1">SETTINGS</h1><button class="b" onclick="sv();menu()">Back</button></div><button class="b" onclick="sv();dirs()">📁 Directory settings</button><div>Hitsounds</div><div class="r" id="hsr"></div><div style="opacity:.6;font-size:12px">Sounds play only on circles you hit, never on a miss. Synced: a slightly early tap plays on the beat so it matches the music. Instant: plays the moment you tap.</div><div>Approach circles</div><div class="r" id="apx"></div><div>Optimizer presets</div><div class="r" id="pt"></div><div>Graphics intensity</div><div class="r" id="gg"></div><div>Resolution</div><div class="r" id="qq"></div><div>FPS limit</div><div class="r" id="cc"></div><div class="r" id="oo"></div><div>Fountain intensity</div><div class="r" id="fti"></div><div>Parallax strength</div><div class="r" id="pxi"></div><div>Button layout</div><div class="r" id="ll"></div><div>Button height</div><input type="range" id="hh" min=".14" max=".36" step=".01" oninput="S.h=+this.value"><div>Lyric faintness <span id="lfv"></span></div><input type="range" id="lf" min="0" max=".85" step=".05" oninput="S.lf=+this.value;$('#lfv').textContent=Math.round(S.lf*100)+'%'"><div>Effect intensity <span id="fev"></span></div><input type="range" id="fe" min="0" max="150" step="5" oninput="S.fe=+this.value;$('#fev').textContent=S.fe+'%'"><div style="opacity:.6;font-size:12px">How strong the beat pulse and glowing side lights are inside an effect range. 0% turns the effect off, 100% is the normal strength.</div><div>Hitsound delay <span id="hxv"></span></div><input type="range" id="hx" min="0" max="150" step="5" oninput="S.hx=+this.value;$('#hxv').textContent=S.hx+' ms'"><div style="opacity:.6;font-size:12px">A hitsound can never play before your tap, and the phone adds its own audio delay. If sounds feel early next to the picture, raise this a little.</div><div>Selection transparency <span id="sav"></span></div><input type="range" id="sa" min="0" max="100" step="5" oninput="S.sa=+this.value;$('#sav').textContent=S.sa+'%';sta()"><div class="sc" style="pointer-events:none"><div class="st"><div class="tt">Preview song</div><div class="su">1 difficulty · 2:30</div></div><span class="sp" style="background:hsl(120,80%,58%)">★ 2.3</span></div><div style="opacity:.6;font-size:12px">How see-through the song list and the song details are. 0% is solid, 100% shows only the outline.</div><div>Scoring</div><div class="r" id="scr"></div><div style="opacity:.6;font-size:12px">Default: no limit. The multiplier starts at 1x, gains +0.3x at a combo of 2 and +0.3x for every 4 combo, and resets on a miss. Gapped: every map is scored out of 500,000 (1,000,000 with a difficulty-increase mod) no matter how many notes it has, no combo multiplier.</div></div>
 <div class="s" id="sD"></div><div class="s" id="sR"></div><div class="s" id="sP"></div>
 <div class="s" id="sL"><div style="margin:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px"><h1 id="lt" style="font-size:min(calc(var(--h)*.09),40px);margin:0"></h1><div id="ls2" style="opacity:.7"></div><div style="width:min(calc(var(--w)*.7),360px);height:6px;border-radius:3px;background:rgba(255,255,255,.15);overflow:hidden"><div id="lb" style="height:100%;width:0;background:#d9545a;transition:width .3s"></div></div></div>
 <div class="r"><span style="flex:1">Offset</span><input type="range" id="lo" min="-300" max="300" step="5" style="flex:2"><span id="lov" style="min-width:70px;text-align:right"></span></div>
@@ -116,21 +134,39 @@ html.short .sc{padding:8px 12px}html.short .ph{padding:10px 12px 8px}html.short 
 <div class="r" id="lfr"><span style="flex:1">Lyric faintness</span><input type="range" id="lf2" min="0" max=".85" step=".05" style="flex:2"><span id="lf2v" style="min-width:70px;text-align:right"></span></div>
 <div class="r" id="ldr"><span style="flex:1">Background dim</span><input type="range" id="ld" min="0" max=".9" step=".05" style="flex:2"><span id="ldv" style="min-width:70px;text-align:right"></span></div>
 <div class="r"><button class="b" onclick="lback()">Back</button><button class="b" id="lg" style="flex:2" disabled onclick="lgo()">▶ Start</button></div></div>
-<div class="pn" id="sE"><div class="r"><label class="b" style="flex:1">🎵 Import music<input type="file" id="fi" accept="audio/*" hidden></label><input type="text" id="nm"></div>
+<div class="pn" id="sE"><div class="edh"><div class="r"><input type="text" id="nm" style="flex:1"><button class="b" onclick="pl(0);svm();menu()">✕ Exit</button></div>
 <div class="r"><button class="b" id="pp" onclick="pl(!E.pl)">▶</button><button class="b" onclick="bstp(-1)">‹</button><button class="b" onclick="bstp(1)">›</button><input type="range" id="ps" min="0" max="1" step=".01"><span id="tt"></span></div>
-<div class="r" id="sh"></div><div class="r" id="tmr"></div><div class="r" id="tml"></div><div id="tme"></div><div class="r" id="fxr"></div><div class="r"><span>Metronome volume</span><input type="range" id="mv" min=".1" max="1" step=".05"></div>
-<div class="r"><span>Note drop</span><input type="range" id="dr" min=".6" max="2.5" step=".1"><span id="dv"></span></div>
+<div class="edt" id="edt"><button class="b" onclick="etab(0)">Song</button><button class="b" onclick="etab(1)">Notes</button><button class="b" onclick="etab(2)">Timing</button><button class="b" onclick="etab(3)">Effects</button><button class="b" onclick="etab(4)">Lyrics</button></div></div>
+<div class="edb">
+<div class="edp" id="ep0">
+<div class="edg"><h4>MUSIC</h4><div class="r"><label class="b" style="flex:1">🎵 Import music<input type="file" id="fi" accept="audio/*" hidden></label></div></div>
+<div class="edg"><h4>DIFFICULTY NAME</h4><div class="r"><input type="text" id="dn" maxlength="40" placeholder="Difficulty name"><button class="b" onclick="ndf()">＋ New difficulty</button></div></div>
+<div class="edg"><h4>BACKGROUND</h4><div class="r"><label class="b" style="flex:1">🖼 Image or video<input type="file" id="bi" accept="image/*,video/*" hidden></label><button class="b" onclick="rbg()">✕ Remove</button></div><div class="r"><span>Dim</span><input type="range" id="bd" min="0" max=".9" step=".05"></div></div>
+<div class="edg"><h4>SYNC</h4><div class="r"><span>Audio delay</span><input type="range" id="fd" min="-300" max="1000" step="5"><span id="fdv" style="min-width:64px;text-align:right"></span></div></div>
+<div class="edg"><h4>EXPORT</h4><div class="r"><button class="b" style="flex:1" onclick="exs()">⤓ Export this mutap</button></div></div>
+</div>
+<div class="edp" id="ep1">
+<div class="edg"><h4>PLACE NOTES</h4><div class="r" id="sh"></div><div class="r"><button class="b on" id="snb" onclick="E.sn^=1;this.classList.toggle('on')">🧲 Snap to beat</button><button class="b" style="flex:1" onclick="fst()">🎹 Free mode (tap with the beat)</button></div></div>
+<div class="edg"><h4>SHAPE</h4><div class="r"><span>Note drop</span><input type="range" id="dr" min=".6" max="2.5" step=".1"><span id="dv"></span></div>
 <div class="r"><span>Difficulty (OD)</span><input type="range" id="od" min="0" max="10" step=".5"><span id="ov"></span></div>
-<div class="r"><span>Circle size</span><input type="range" id="cs" min="1" max="10" step=".1"><span id="csv" style="min-width:34px;text-align:right"></span><button class="b" id="eac" onclick="S.apc^=1;sv();this.classList.toggle('on',!!S.apc)">◎ Approach</button></div>
-<div style="opacity:.6;font-size:12px">Circle size: higher number = smaller circles.</div>
-<div class="r"><label class="b" style="flex:1">🖼 Background<input type="file" id="bi" accept="image/*,video/*" hidden></label><button class="b" onclick="rbg()">✕ Remove</button><span>Dim</span><input type="range" id="bd" min="0" max=".9" step=".05"></div>
-<div class="r"><button class="b" onclick="adf()">⛲ Add fountain here</button><button class="b" onclick="E.m.dr=[]">Clear fountains</button><button class="b" onclick="adt()">Auto-detect</button></div>
-<div class="r"><span style="flex:1">Audio delay</span><input type="range" id="fd" min="-300" max="1000" step="5" style="flex:2"><span id="fdv" style="min-width:70px;text-align:right"></span></div>
-<div class="r"><button class="b" style="flex:2" onclick="fst()">🎹 Free mode (tap with the beat)</button><button class="b on" id="snb" onclick="E.sn^=1;this.classList.toggle('on')">🧲 Snap</button></div>
-<div class="r"><textarea id="lyt" rows="4" style="min-height:84px;resize:none" placeholder="Paste lyrics, one line per row. Use / between syllables:&#10;Kno/cking on my bro/ken bone/s"></textarea></div>
-<div class="r"><button class="b" style="flex:2" onclick="lys()">🎤 Start lyrics edit (tap to time)</button><button class="b" onclick="E.m.ly=null;toast('Lyric timing cleared')">Clear timing</button></div>
-<div class="r"><input type="text" id="dn" maxlength="40" placeholder="Difficulty name"><button class="b" onclick="ndf()">＋ New difficulty</button><button class="b" onclick="exs()">⤓ Export</button></div>
-<div class="r"><button class="b" onclick="ag()">Auto-map</button><button class="b" onclick="E.m.notes=[]">Clear</button><button class="b" onclick="svm()">Save</button><button class="b" onclick="svm();pl(0);play(E.m)">Test</button><button class="b" onclick="pl(0);svm();menu()">Exit</button></div></div>
+<div class="r"><span>Circle size</span><input type="range" id="cs" min="1" max="10" step=".1"><span id="csv" style="min-width:34px;text-align:right"></span></div>
+<div class="r"><button class="b" id="eac" onclick="S.apc^=1;sv();this.classList.toggle('on',!!S.apc)">◎ Approach circles</button></div><div class="hn">Circle size: higher number = smaller circles.</div></div>
+<div class="edg"><h4>TOOLS</h4><div class="r"><button class="b" style="flex:1" onclick="ag()">✨ Auto-map</button><button class="b" style="flex:1" onclick="E.m.notes=[]">🗑 Clear notes</button></div></div>
+</div>
+<div class="edp" id="ep2">
+<div class="edg"><h4>TIMING POINTS</h4><div class="r" id="tmr"></div><div class="r" id="tml"></div><div id="tme"></div></div>
+<div class="edg"><h4>METRONOME</h4><div class="r"><span>Volume</span><input type="range" id="mv" min=".1" max="1" step=".05"></div></div>
+</div>
+<div class="edp" id="ep3">
+<div class="edg"><h4>BEAT EFFECT</h4><div class="r" id="fxr"></div><div class="hn">Mark where the circles pulse with the music and the side lights get stronger.</div></div>
+<div class="edg"><h4>FOUNTAINS</h4><div class="r"><button class="b" style="flex:1" onclick="adf()">⛲ Add here</button><button class="b" style="flex:1" onclick="adt()">Auto-detect</button><button class="b" style="flex:1" onclick="E.m.dr=[]">Clear</button></div></div>
+</div>
+<div class="edp" id="ep4">
+<div class="edg"><h4>LYRICS</h4><textarea id="lyt" rows="4" style="min-height:84px;resize:none" placeholder="Paste lyrics, one line per row. Use / between syllables:&#10;Kno/cking on my bro/ken bone/s"></textarea></div>
+<div class="edg"><h4>TIMING</h4><div class="r"><button class="b" style="flex:2" onclick="lys()">🎤 Start lyrics edit (tap to time)</button><button class="b" style="flex:1" onclick="E.m.ly=null;toast('Lyric timing cleared')">Clear timing</button></div></div>
+</div>
+</div>
+<div class="edf"><button class="b" onclick="svm();pl(0);play(E.m)">▶ Test</button><button class="b" onclick="svm()">💾 Save</button><button class="b" onclick="exs()">⤓ Export</button></div></div>
 <div id="tz"></div><div id="hud"><button class="b" id="fdn" style="display:none" onclick="mode=='lyr'?lye(1):fend(1)">✔</button><button class="b" id="pz">II</button><button class="b" onclick="quit()">✕</button></div>
 <script>
 window.onerror=(m,u,l)=>toast('Error: '+m+' (line '+l+')');addEventListener('unhandledrejection',e=>toast('Error: '+((e.reason&&e.reason.message)||e.reason)));
@@ -145,8 +181,12 @@ if(maps.some(m=>m.v!=2)){maps.forEach(m=>{if(m.v!=2){(m.notes||[]).forEach(n=>{n
 const D={id:'demo',name:'Mutap Saga Theme',od:5,cs:5,drop:1.3,len:64*B,demo:1,tm:[{t:0,bpm:128,sig:4}],fxr:[[8,24],[40,56]],notes:[]};
 for(let i=4;i<62;i++){D.notes.push({t:i*B,x:Math.random(),k:Math.random()*5|0});if(i>=32&&i%2)D.notes.push({t:(i+.5)*B,x:Math.random(),k:Math.random()*5|0})}
 D.notes.sort((a,b)=>a.t-b.t);
+const TUT=(()=>{const n=[],ly=[],K=(b,k)=>n.push({t:b*B,x:k/4,k});[[24,2],[28,0],[32,4],[36,1],[40,3]].forEach(a=>K(a[0],a[1]));[46,48,50,52,54,56,58,60].forEach((b,i)=>K(b,[0,2,4,2,1,3,1,2][i]));for(let i=0;i<16;i++)K(66+i,[0,1,2,3,4,3,2,1][i%8]);[90,92,94,96,98,100].forEach((b,i)=>K(b,[3,1,4,0,2,3][i]));
+for(let i=0;i<32;i++){K(104+i,[2,0,3,1,4,2,0,3][i%8]);if(i>=16&&i%2){const k=(i*3)%5;n.push({t:(104+i+.5)*B,x:k/4,k})}}for(let i=0;i<15;i++)K(140+i*2,[1,3,0,4,2][i%5]);[172,176,180,184].forEach((b,i)=>K(b,[2,1,3,2][i]));n.sort((a,b)=>a.t-b.t);
+for(const[a,b,tx]of [[1, 6, "Hey, welcome to Mutap Saga."], [6.5, 12.5, "I'll show you the basics. Won't take long."], [13, 18.5, "Circles fall down toward the red line."], [19, 26.5, "See the number in the circle? Tap that key as it lands."], [27, 34, "Nice. Don't worry about missing a few at the start."], [35, 42, "Take your time. Slow ones first."], [43, 50, "The closer you tap to the line, the better it scores."], [50.5, 58, "You'll see 300, 100 or 30 pop up. 300 is the best one."], [58.5, 65, "Miss one and your combo goes back to zero."], [65, 72, "Hit a bunch in a row and the combo number builds up."], [72.5, 80, "Every four combo, your score multiplier goes up too."], [80.5, 87, "So try not to break it if you can help it."], [87, 93.5, "Top left there's a thin health bar. Hits fill it, misses drain it."], [94, 101, "Tap the wrong key and that counts as a miss too."], [102, 109, "Now watch the circles and the glow on the sides."], [109.5, 117, "They pulse with the music. Louder beat, bigger pulse."], [117.5, 125, "If it's too much, turn Effect intensity down in Settings."], [125.5, 135, "It goes all the way to zero if you don't want it at all."], [137, 144, "Before you start a song there's a Mods button."], [144.5, 152, "Hidden, Double Time and Hard Rock make it tougher."], [152.5, 159, "Easy and No Fail are there if you just want to chill."], [159.5, 167, "Scoring has two styles in Settings. Pick whichever you like."], [168, 175, "That's pretty much it."], [175.5, 183, "You can make your own maps in the editor, with your own music."], [183.5, 192, "Have fun, and don't stress about the score."]]){const w=tx.split(' '),tot=w.reduce((s,x)=>s+x.length+2,0),dur=(b-a)*B;let t=a*B;ly.push(w.map((x,i)=>{const d=dur*(x.length+2)/tot,r=[x+(i<w.length-1?' ':''),t,t+d];t+=d;return r}))}
+return{id:'tutorial',name:'Tutorial',dn:'Basics',od:3,cs:4,drop:1.8,len:200*B,demo:1,tut:1,sbn:200,tm:[{t:0,bpm:128,sig:4}],fxr:[[104*B,136*B]],notes:n,ly}})();
 function toast(t,ms){const e=$('#tz');e.textContent=t;e.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.opacity=0,ms||3000)}
-const ml=()=>[D,...maps],show=(...q)=>{document.querySelectorAll('.s,.pn,#hud').forEach(e=>e.classList.remove('on'));q.forEach(s=>$(s).classList.add('on'))};
+const ml=()=>[D,TUT,...maps],show=(...q)=>{document.querySelectorAll('.s,.pn,#hud').forEach(e=>e.classList.remove('on'));q.forEach(s=>$(s).classList.add('on'))};
 /* W x H is the game's own (landscape) size. ROT = the screen is upright, so the page is rotated. PW = width of the editor panel, VW = width of the note area */
 let ROT=false,PW=0,VW=0;const TOUCH=matchMedia('(pointer:coarse)'),EJ=()=>H*(PW?.8:.55),XY=e=>ROT?[e.clientY,innerWidth-e.clientX]:[e.clientX,e.clientY],
 vwu=()=>{VW=mode=='edit'?W-PW:W};
@@ -212,10 +252,10 @@ sg=(r,g,b)=>mk(128,256,x=>{const q=x.createLinearGradient(0,0,128,0);[[0,1],[.12
 x.globalCompositeOperation='destination-in';const v=x.createLinearGradient(0,0,0,256);[[0,.15],[.3,1],[.75,1],[1,.4]].forEach(([p,a])=>v.addColorStop(p,`rgba(0,0,0,${a})`));x.fillStyle=v;x.fillRect(0,0,128,256)}),
 SGA=sg(255,80,96),SGW=sg(255,225,228),
 RG=mk(128,128,x=>{const q=x.createRadialGradient(64,64,0,64,64,64);[[0,0],[.32,0],[.5,.75],[.68,.18],[1,0]].forEach(([p,a])=>q.addColorStop(p,`rgba(255,200,205,${a})`));x.fillStyle=q;x.fillRect(0,0,128,128)}),
-SP=[gs(255,255,255),gs(255,106,112),gs(255,190,140)],hs=i=>{const v=Math.sin(i*127.1+1.7)*43758.5453;return v-Math.floor(v)},
+SP=[gs(255,255,255),gs(255,106,112),gs(255,190,140)],SC=[gs(80,170,255),gs(170,110,255),gs(90,240,200),gs(255,120,200)],hs=i=>{const v=Math.sin(i*127.1+1.7)*43758.5453;return v-Math.floor(v)},
 OR=Array.from({length:20},(_,i)=>({x:hs(i),y:hs(i+40),z:.2+.8*hs(i+80),b:i*5%48,c:i%3}));
 const RS=[[255,150,170],[170,190,255],[255,215,160]].map(([r,g,b])=>mk(128,128,x=>{x.strokeStyle=`rgba(${r},${g},${b},.28)`;x.lineWidth=10;x.beginPath();x.arc(64,64,54,0,6.2832);x.stroke();x.strokeStyle=`rgba(${Math.min(255,r+40)},${Math.min(255,g+40)},${Math.min(255,b+40)},.95)`;x.lineWidth=3;x.beginPath();x.arc(64,64,54,0,6.2832);x.stroke()}));
-let BGG=null,BGH=0;
+let BGG=null,BGH=0,VGG=null,VGH=0;const AU=[[.2,.3,0,.00035,1.1],[.8,.25,1,.00027,1.05],[.5,.8,2,.0003,1.15],[.1,.82,3,.0004,.9]];
 const cl=(v,a)=>Math.max(-a,Math.min(a,v));
 addEventListener('deviceorientation',e=>{if(e.gamma==null||e.beta==null)return;const o=ROT?90:(screen.orientation&&screen.orientation.angle)||window.orientation||0,a=e.gamma,b=e.beta;let x,y;if(o==90){x=b;y=-a}else if(o==270||o==-90){x=-b;y=a}else if(o==180){x=-a;y=-b}else{x=a;y=b}
 if(bx0==null){bx0=x;by0=y}bx0+=(x-bx0)*.004;by0+=(y-by0)*.004;tx=cl((x-bx0)/18,1);ty=cl((y-by0)/18,1);gyT=performance.now()});
@@ -272,9 +312,11 @@ if(y1>-10&&y1<H+10){X.strokeStyle=X.fillStyle='#7fe3a0';X.beginPath();X.moveTo(0
 if(y2>-10&&y2<H+10){X.strokeStyle=X.fillStyle='#ff8a8f';X.beginPath();X.moveTo(0,y2);X.lineTo(VW,y2);X.stroke();X.fillText('EFFECT END',8,y2+u*.036)}}
 if(E.fs!=null&&E.fm===m){const y=Y(E.fs);if(y>-10&&y<H+10){X.globalAlpha=.9;X.strokeStyle=X.fillStyle='#7fe3a0';X.setLineDash([10,7]);X.beginPath();X.moveTo(0,y);X.lineTo(VW,y);X.stroke();X.setLineDash([]);X.fillText('✨ EFFECT START… (tap Effect end)',8,y-5)}}X.globalAlpha=1}
 function bg(d){const u=Math.min(W,H),t=performance.now(),fa=mode=='play'?.7:1,ox=-px*u*.1,oy=-py*u*.07,ey=mode=='edit'?EJ():H,gl=Math.min(1.2,.1+lv/170+bp*.3+dp*.7+fxp*.35);
-X.globalCompositeOperation='source-over';X.globalAlpha=1;if(BGH!=H){BGH=H;BGG=X0.createLinearGradient(0,0,0,H);BGG.addColorStop(0,'#22103a');BGG.addColorStop(.55,'#3d1440');BGG.addColorStop(1,'#541a38')}X.fillStyle=BGG;X.fillRect(0,0,W,H);
+X.globalCompositeOperation='source-over';X.globalAlpha=1;if(BGH!=H){BGH=H;BGG=X0.createLinearGradient(0,0,0,H);BGG.addColorStop(0,'#3b2f9e');BGG.addColorStop(.5,'#8a3aa8');BGG.addColorStop(1,'#e24f7a')}X.fillStyle=BGG;X.fillRect(0,0,W,H);
 const has=(mode=='play'||mode=='edit'||mode=='res'||mode=='load'||mode=='free')&&dbg();
 X.globalCompositeOperation='lighter';
+/* slow colour clouds drifting across the screen */
+{const au=S.g>2?4:S.g>1?3:2;for(let i=0;i<au;i++){const a=AU[i],ph=t*a[3]+i*1.9,sz=u*a[4]*(1+bp*.05+fxp*.08);X.globalAlpha=Math.min(1,(.32+.1*Math.sin(ph*2.3+i)+bp*.1+fxp*.12)*fa);X.drawImage(SC[a[2]],W*(a[0]+.16*Math.sin(ph))-sz/2,H*(a[1]+.12*Math.cos(ph*1.3))-sz/2,sz,sz)}}
 /* glow from below */
 X.globalAlpha=Math.min(1,(has?.1:.2)*gl*fa);X.drawImage(SP[1],-W*.2+ox*.3,H*.25,W*1.4,H*1.3);
 /* side lights: left and right edges, brightness and width follow the music */
@@ -282,16 +324,16 @@ if(S.sl){const q=[.8,.92,1][S.g-1]*(mode=='play'?.85:mode=='free'?.8:1);for(let 
 /* glowing orbs, each driven by its own frequency band, deeper = less parallax */
 const no=[6,12,20][S.g-1];for(let i=0;i<no;i++){const o=OR[i],v=sfd[o.b]/255,yy=((o.y-t*.000012*(.4+o.z))%1+1)%1,s=u*(.05+o.z*.1)*(1+v*.7+bp*.15+dp*.4);X.globalAlpha=Math.min(1,(.05+v*.55+dp*.25)*(.35+o.z*.65)*fa);X.drawImage(SP[o.c],W*o.x+ox*o.z*1.2-s/2,H*yy+oy*o.z*1.2-s/2,s,s)}
 /* flying circles: slow rings drifting up and sideways, they swell with the music (their own phase, so beats never make them jump) */
-fph+=dk*(1+bp*.9+fxp*.7);const em=mode=='edit'?.55:1,nr=[6,10,16][S.g-1];for(let i=0;i<nr;i++){const z=.25+.75*hs(i+120),v=sfd[(i*7+3)%48]/255,q=u*(.07+.26*z)*(1+bp*.08+v*.14+fxp*.1),x=-.1+(((hs(i+130)+(hs(i+140)-.35)*.0006*fph*(.5+z))%1.2)+1.2)%1.2,y=-.1+(((hs(i+150)-(.001+.002*z)*fph)%1.2)+1.2)%1.2;X.globalAlpha=Math.min(1,(.12+z*.22)*(.7+v*.9+fxp*.8))*fa*em;X.drawImage(RS[i%3],W*x+ox*z*1.4-q/2,H*y+oy*z*1.4-q/2,q,q)}
+fph+=dk*(1+bp*.9+fxp*.7);const em=mode=='edit'?.55:1,nr=[6,10,16][S.g-1];for(let i=0;i<nr;i++){const z=.25+.75*hs(i+120),v=sfd[(i*7+3)%48]/255,q=u*(.07+.26*z)*(1+bp*.08+v*.14+fxp*.1),x=-.1+(((hs(i+130)+(hs(i+140)-.35)*.0006*fph*(.5+z))%1.2)+1.2)%1.2,y=-.1+(((hs(i+150)-(.001+.002*z)*fph)%1.2)+1.2)%1.2;X.globalAlpha=Math.min(1,(.2+z*.3)*(.7+v*.9+fxp*.8))*fa*em;X.drawImage(RS[i%3],W*x+ox*z*1.4-q/2,H*y+oy*z*1.4-q/2,q,q)}
 /* fountain */
 const cap=[70,220,420][S.g-1];if(S.ft&&dp>.02)fo(Math.floor(dp*cap/45*dk+Math.random()),-1);
 const gr=H*.0006*dk;let w2=0;for(let i=0;i<FPN;i++){const o=i*7;FPA[o+3]+=gr;FPA[o]+=FPA[o+2]*dk;FPA[o+1]+=FPA[o+3]*dk;const l=FPA[o+5]-.01*dk;FPA[o+5]=l;if(l>0&&FPA[o+1]<ey+30){const s=FPA[o+4]*(.6+l*.6);X.globalAlpha=Math.min(1,l*1.3)*.85*fa;X.drawImage(SP[FPA[o+6]],FPA[o]+ox*.9-s/2,FPA[o+1]+oy*.9-s/2,s,s);if(w2!=i)FPA.copyWithin(w2*7,o,o+7);w2++}}FPN=w2;
 for(let i=SW.length-1;i>=0;i--){const s=SW[i];s.r+=W*.025*dk;s.a-=.02*dk;if(s.a<=0){SW.splice(i,1);continue}X.globalAlpha=s.a*.8*fa;X.strokeStyle='#ff8a8f';X.lineWidth=4+s.a*8;X.beginPath();X.arc(W/2+ox*.3,ey,s.r,0,PI*2);X.stroke()}
 dp*=Math.pow(.985,dk);df*=Math.pow(.9,dk);
 X.globalCompositeOperation='source-over';X.globalAlpha=1;
-const n=[8,16,28][S.g-1];const km=Math.max(0,Math.min(1,(kiai-.3)/.4)),lc=`rgb(255,${255-149*km|0},${255-143*km|0})`;
+if(VGH!=W+H){VGH=W+H;VGG=X0.createRadialGradient(W/2,H*.45,Math.min(W,H)*.35,W/2,H*.45,Math.hypot(W,H)*.6);VGG.addColorStop(0,'rgba(15,5,40,0)');VGG.addColorStop(1,'rgba(15,5,40,.4)')}X.fillStyle=VGG;X.fillRect(0,0,W,H);const n=[8,16,28][S.g-1];const km=Math.max(0,Math.min(1,(kiai-.3)/.4)),lc=`rgb(255,${255-149*km|0},${255-143*km|0})`;
 /* flying lines: streaks slide along their own direction and wrap around, length and brightness follow the music */
-for(let i=0;i<n;i++){const v=sfd[i*2%64]/255,k=i%4,t=[0,90,62,-35][k]*PI/180,q=((((hs(i+200)+(.0014+.002*hs(i+210))*fph)%1.3)+1.3)%1.3-.65)*Math.max(W,H);ln((Math.sin(i*12.9)*.5+.5)*W*.9+W*.05+ox*1.6+Math.cos(t)*q,(Math.sin(i*78.2)*.5+.5)*H*.85+H*.05+oy*1.6+Math.sin(t)*q,k,u*(.03+v*.2),lc,(.07+v*.5+fxp*.12)*d*em,u*.012*(1+bp))}
+for(let i=0;i<n;i++){const v=sfd[i*2%64]/255,k=i%4,t=[0,90,62,-35][k]*PI/180,q=((((hs(i+200)+(.0014+.002*hs(i+210))*fph)%1.3)+1.3)%1.3-.65)*Math.max(W,H);ln((Math.sin(i*12.9)*.5+.5)*W*.9+W*.05+ox*1.6+Math.cos(t)*q,(Math.sin(i*78.2)*.5+.5)*H*.85+H*.05+oy*1.6+Math.sin(t)*q,k,u*(.03+v*.2),lc,(.13+v*.5+fxp*.12)*d*em,u*.012*(1+bp))}
 if(df>.02){X.globalCompositeOperation='lighter';X.globalAlpha=Math.min(1,df*.18)*fa;X.fillStyle='#ffb0b4';X.fillRect(0,0,W,H);X.globalCompositeOperation='source-over';X.globalAlpha=1}
 dvis()}
 function nm(x,y,k,sz,col,a){X.globalAlpha=a;X.fillStyle=col;X.font=`800 ${sz}px system-ui`;X.textAlign='center';X.textBaseline='middle';X.fillText(k+1,x,y+sz*.04);X.textBaseline='alphabetic';X.globalAlpha=1}
@@ -368,7 +410,7 @@ for(let j=G.i;j<nn.length;j++){const m=nn[j];if(m.t-now>wd[2])break;if(m.s||Math
 if(!n){if(o)mis(o,'WRONG');return}
 jud(n,now)}
 /* scoring. Default: no limit, combo multiplier. Gapped: out of 500,000 (1,000,000 with a difficulty-increase mod) whatever the note count */
-const cmu=c=>1+(c>=2?.3:0)+.3*Math.floor(c/15),ginc=m=>!!(m&&(m.hd||m.dt||m.ms||m.nc||m.on||m.hr)),gmax=m=>ginc(m)?1e6:5e5,
+const cmu=c=>1+(c>=2?.3:0)+.3*Math.floor(c/4),ginc=m=>!!(m&&(m.hd||m.dt||m.ms||m.nc||m.on||m.hr)),gmax=m=>ginc(m)?1e6:5e5,
 gcalc=(h,mx,N,m)=>N>0?Math.round(gmax(m)*(.8*(h[0]+h[1]/3+h[2]*.1)/N+.2*Math.min(1,mx/N))):0,gsc=g=>gcalc(g.h,g.mx,g.n.length,g.md),scv=g=>S.sg?gsc(g):g.sc,
 rsv=r=>S.sg?(r.sg!=null?r.sg:gcalc(r.h,r.mx,r.h[0]+r.h[1]+r.h[2]+r.ms,r.mods)):r.sc;
 let fmv=-1,fms='0';const fmn=v=>{if(v!==fmv){fmv=v;fms=v.toLocaleString('en-US')}return fms};
@@ -402,10 +444,10 @@ return((T==null?n:T)-o.z)/1000}
 function gnow(T){if(G.p)return G.pn;const v=(smc(G.ck,clk()-G.t0,T)-(S.fd||0)/1000)*G.r;return T==null?v:(G.ln=Math.max(G.ln,v))}
 function gp(){const jy=H*(1-S.h),u=Math.min(W,H),now=gnow(frT),sp=(jy+60)/G.dr,nn=G.n,wd=G.w,r=CR(G.cs),top=-Math.max(60,r+8);let cue=-1,nxt=null,last=G.i;G.nw=now;G.nT=frT;if(G.rp){const e=G.rp.ev;while(G.ri<e.length&&e[G.ri]<=now){hit(e[G.ri+1],e[G.ri]);G.ri+=2}}
 while(G.fj<G.fq.length&&now>=G.fq[G.fj]){if(now-G.fq[G.fj]<1)drop();G.fj++}
-if(G.m.demo)while(G.sb<64&&G.t0+G.sb*B/G.r<ac.currentTime+1.5){sy(G.t0+G.sb*B/G.r,G.sb);G.sb++}
+if(G.m.demo)while(G.sb<(G.m.sbn||64)&&G.t0+G.sb*B/G.r<ac.currentTime+1.5){sy(G.t0+G.sb*B/G.r,G.m.sbn?G.sb%64:G.sb);G.sb++}
 if(!G.p&&G.md.ap&&S.hsm!=2&&HB){for(let j=G.i;j<nn.length;j++){const n=nn[j];if(n.t-now>.25*G.r)break;if(!n.s&&!n.hp&&n.t>now-.05*G.r){n.hp=1;hsp(G.t0+n.t/G.r,G.hg)}}} if(!G.p&&G.na){const hold=G.md.ap?null:Object.values(G.tk);for(let j=G.i;j<nn.length;j++){const n=nn[j];if(n.t>now)break;if(n.s||now-n.t>wd[2])continue;if(hold===null||hold.includes(n.k))jud(n,n.t)}}
 const Y=n=>jy-(n.t-now)*sp;
-for(let j=G.i;j<nn.length;j++){const n=nn[j];if(n.s>0){last=j+1;continue}if(!n.s&&now-n.t>wd[2])mis(n);if(Y(n)<top)break;last=j+1;if(!n.s){if(nxt==null)nxt=n.t;if(cue<0&&n.t-now<.45)cue=n.k}}
+for(let j=G.i;j<nn.length;j++){const n=nn[j];if(n.s>0){last=j+1;continue}if(!n.s&&now-n.t>wd[2])mis(n);if(Y(n)<top)break;last=j+1;if(!n.s){if(nxt==null)nxt=n.t;if(cue<0&&n.t-now<(G.m.tut?.9:.45))cue=n.k}}
 const al=(n,y)=>n.s<0?.25:Math.max(0,Math.min(1,(y-top)/(jy*.12)))*(G.md.hd?Math.max(0,Math.min(1,(jy*.6-y)/(jy*.15))):1);
 /* draw latest first so the earliest circle is always on top */
 for(let j=last-1;j>=G.i;j--){const n=nn[j];if(n.s>0)continue;const y=Y(n);if(y<=H+r)nt(n,y,al(n,y),n.s<0?'#d9545a':'#fff',r)}
@@ -562,8 +604,9 @@ $('#lo').oninput=e=>{if(!LM)return;LM.off=+e.target.value;$('#lov').textContent=
 $('#ld').oninput=e=>{if(!LM)return;LM.dim=+e.target.value;$('#ldv').textContent=Math.round(LM.dim*100)+'%'};
 $('#lf2').oninput=e=>{S.lf=+e.target.value;$('#lf2v').textContent=Math.round(S.lf*100)+'%'};
 /* menu + settings */
-function menu(){sta();ubg();mode='menu';show('#sM');rm();pv(sel);if(NP){NP=0;toast('Tap 📁 to reconnect your Mutap folder')}}
+function menu(){if(!S.tt&&!S.pf.n){S.tt=1;sv();sel=1;setTimeout(()=>toast('New here? Try the Tutorial first.'),1200)}sta();ubg();mode='menu';show('#sM');rm();pv(sel);if(NP){NP=0;toast('Tap 📁 to reconnect your Mutap folder')}}
 const fl=v=>{v=Math.round(v||0);return Math.floor(v/60)+':'+String(v%60).padStart(2,'0')},sta=()=>document.documentElement.style.setProperty('--sa',(.9*(1-(S.sa==null?40:S.sa)/100)).toFixed(3));
+let ET=1;function etab(n){ET=n;document.querySelectorAll('#edt .b').forEach((b,i)=>b.classList.toggle('on',i==n));document.querySelectorAll('.edp').forEach((p,i)=>p.classList.toggle('cur',i==n));const b=$('.edb');if(b)b.scrollTop=0}
 function rm(){const L=sets(),all=ml();sel=Math.max(0,Math.min(sel,all.length-1));const cur=all[sel];
 $('#ls').innerHTML=L.map(a=>{const on=a.includes(cur),h=a[0],lo=stars(a[0]),hi=stars(a[a.length-1]);return`<div class="sc${on?' sel':''}" onclick="${on?'':'pick('+all.indexOf(h)+')'}"><div class="st"><div class="tt">${esc(h.name)}</div><div class="su">${a.length} difficult${a.length>1?'ies':'y'} · ${fl(h.len)}</div></div><span class="sp" style="background:${scol(hi)}">★ ${a.length>1?lo.toFixed(1)+' – '+hi.toFixed(1):hi.toFixed(1)}</span></div>`}).join('');ri()}
 function pick(i){const o=ml()[sel],m=ml()[i];sel=i;dm=null;hv=1;rm();const e=$('#ls .sc.sel');if(e)e.scrollIntoView({block:'nearest',behavior:'smooth'});if(!o||sid(o)!=sid(m))pv(sel,1)}
@@ -799,7 +842,7 @@ X.globalAlpha=al;X.fillStyle=rem<3?'#ff6a70':'#fff';X.textAlign='right';X.font=`
 const bw=pw*.8,bh=Math.max(5,u*.018),bx=cx-bw/2,bY=y0+ph*.76,fw=bw*Math.max(0,Math.min(1,rem/tot));X.fillStyle='rgba(255,255,255,.2)';X.beginPath();(X.roundRect||X.rect).call(X,bx,bY,bw,bh,bh/2);X.fill();
 X.fillStyle='#d9545a';X.beginPath();(X.roundRect||X.rect).call(X,cx-fw/2,bY,fw,bh,bh/2);X.fill();
 X.fillStyle='#fff';X.textAlign='center';X.globalAlpha=al*.7;X.font=`600 ${u*.03}px system-ui`;X.fillText('get ready for the next note',cx,y0+ph*.92);X.restore();skd(q,now,jy,u,al)}
-async function edit(m){if(m.demo)return toast('Built-in map: tap New and import a song to make your own');await au();spv();stp();E={m,pos:0,pl:0,k:0,sn:1,dv:S.dv||4,ti:0,mq:0};$('#snb').classList.add('on');mode='edit';show('#sE');$('#nm').value=m.name;$('#dn').value=m.dn||'';$('#lyt').value=m.lyr||'';$('#dr').value=m.drop;$('#od').value=m.od;$('#dv').textContent=m.drop+'s';$('#ov').textContent=m.od;$('#cs').value=m.cs==null?5:m.cs;$('#csv').textContent=(+$('#cs').value).toFixed(1);$('#eac').classList.toggle('on',!!S.apc);$('#bd').value=m.dim==null?.45:m.dim;lbg(m);$('#ps').max=m.len||1;$('#ps').value=0;$('#fd').value=S.fd||0;$('#fdv').textContent=(S.fd||0)+' ms';shp();fields(m);m.tm=m.tm||[];$('#mv').value=S.mv==null?.6:S.mv;tmUI();E.sg=JSON.stringify(m);gb(m).then(b=>{if(b){const same=E.m===m&&JSON.stringify(m)===E.sg;$('#ps').max=m.len=b.duration;if(!m.dr)m.dr=dd(b);if(same)E.sg=JSON.stringify(m)}})}
+async function edit(m){if(m.demo)return toast('Built-in map: tap New and import a song to make your own');await au();spv();stp();E={m,pos:0,pl:0,k:0,sn:1,dv:S.dv||4,ti:0,mq:0};$('#snb').classList.add('on');mode='edit';show('#sE');etab(m.au?1:0);$('#nm').value=m.name;$('#dn').value=m.dn||'';$('#lyt').value=m.lyr||'';$('#dr').value=m.drop;$('#od').value=m.od;$('#dv').textContent=m.drop+'s';$('#ov').textContent=m.od;$('#cs').value=m.cs==null?5:m.cs;$('#csv').textContent=(+$('#cs').value).toFixed(1);$('#eac').classList.toggle('on',!!S.apc);$('#bd').value=m.dim==null?.45:m.dim;lbg(m);$('#ps').max=m.len||1;$('#ps').value=0;$('#fd').value=S.fd||0;$('#fdv').textContent=(S.fd||0)+' ms';shp();fields(m);m.tm=m.tm||[];$('#mv').value=S.mv==null?.6:S.mv;tmUI();E.sg=JSON.stringify(m);gb(m).then(b=>{if(b){const same=E.m===m&&JSON.stringify(m)===E.sg;$('#ps').max=m.len=b.duration;if(!m.dr)m.dr=dd(b);if(same)E.sg=JSON.stringify(m)}})}
 const shp=()=>$('#sh').innerHTML=['1','2','3','4','5'].map((t,i)=>`<button class="b${E.k==i?' on':''}" onclick="E.k=${i};shp()">${t}</button>`).join('')+'<span style="opacity:.6">tap above the red line = add / tap a number = remove / drag the field to move through the song</span>';
 $('#dr').oninput=e=>{E.m.drop=+e.target.value;$('#dv').textContent=E.m.drop+'s'};
 $('#bd').oninput=e=>{E.m.dim=+e.target.value};
@@ -870,4 +913,5 @@ function fr(t){requestAnimationFrame(fr);const dt=t-lt;if(S.cap&&dt<1000/S.cap-3
 if(S.fp){X.font='600 12px monospace';X.textAlign='right';X.fillStyle=fp>=50?'#7f7':fp>=30?'#fd5':'#f66';X.fillText(Math.round(fp)+' FPS · slowest '+Math.round(wv)+' ms · game '+jv.toFixed(1)+' ms',W-8,H-6)}
 ao(dt);const jd=performance.now()-j0;if(jd>jm)jm=jd}
 requestAnimationFrame(fr);
+{const w=$('#wn'),k=$('#wk');if(navigator.webdriver&&!/warn=1/.test(location.search))w.remove();else{let n=4;const tick=()=>{k.textContent=n>0?'Continue ('+n+')':'I understand, continue';if(n>0){n--;setTimeout(tick,1000)}else k.disabled=false};tick();k.onclick=()=>{k.disabled=true;w.style.opacity=0;setTimeout(()=>w.remove(),480)}}}
 </script></body></html>

@@ -29,6 +29,11 @@ jobs:
             found=$(find project -type f -name mutap-saga.html)
             for d in ${found:-$main/assets/mutap-saga.html}; do put mutap-saga.html "$d"; done
           else missing mutap-saga.html; fi
+          if [ -f intro.mp4 ]; then
+            ad=$(dirname "$(find project -type f -name mutap-saga.html | head -n 1)")
+            if [ -z "$ad" ] || [ "$ad" = "." ]; then ad=$main/assets; fi
+            put intro.mp4 "$ad/intro.mp4"
+          else echo "::warning::intro.mp4 is not on the main page of the repo, so the game starts without the intro video"; fi
           if [ -f AndroidManifest.xml ]; then put AndroidManifest.xml $main/AndroidManifest.xml; else missing AndroidManifest.xml; fi
           if [ -f MainActivity.kt ]; then
             d=$(find $main -type f -name MainActivity.kt | head -n 1)
@@ -52,6 +57,9 @@ jobs:
         run: |
           v=$(unzip -p project/app/build/outputs/apk/debug/app-debug.apk assets/mutap-saga.html | grep -o '>build [0-9][^<]*' | head -n 1 | cut -c2- || true)
           if [ -n "$v" ]; then echo "::notice::The APK contains: $v"; else echo "::warning::The APK still contains the OLD game"; fi
+      - name: Check the intro video is in the APK
+        run: |
+          if unzip -l project/app/build/outputs/apk/debug/app-debug.apk | grep -q 'assets/intro.mp4'; then echo "::notice::The APK contains the intro video (intro.mp4)"; else echo "::warning::The APK has no intro.mp4, the game will start without the intro"; fi
       - uses: actions/upload-artifact@v4
         with:
           name: MutapSaga-APK

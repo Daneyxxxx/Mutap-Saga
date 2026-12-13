@@ -123,15 +123,16 @@ html.short .sc{padding:8px 12px}html.short .ph{padding:10px 12px 8px}html.short 
 html.short .edh{padding:8px 12px 6px;gap:6px}html.short .edb{padding:8px 12px}html.short .edf{padding:8px 12px 10px}html.short .edg{padding:8px 10px;gap:6px}
 #iv{position:fixed;inset:0;z-index:90;background:#fff;transition:opacity .5s;touch-action:none}
 #ivb{position:absolute;left:50%;top:50%;width:100%;aspect-ratio:16/9;transform:translate(-50%,-50%);--u:4px}
-#ivv{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;pointer-events:none}
+#ivv{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;pointer-events:none;opacity:0}
+#ivv::-webkit-media-controls,#ivv::-webkit-media-controls-overlay-play-button,#ivv::-webkit-media-controls-start-playback-button,#ivv::-webkit-media-controls-panel{display:none!important;-webkit-appearance:none}
 #ivl{position:absolute;inset:0;opacity:0;transition:opacity .3s;pointer-events:none}
 #ivt{position:absolute;left:9.4%;top:91%;width:22.9%;height:calc(var(--u)*1.5);border:max(1.5px,calc(var(--u)*.3)) solid #111;border-radius:99px;background:#fff;overflow:hidden;box-shadow:0 calc(var(--u)*.3) calc(var(--u)*.6) rgba(0,0,0,.3)}
 #ivf{display:block;height:100%;background:#e60000;transform:scaleX(0);transform-origin:0 50%}
 #ivp{position:absolute;left:33.4%;top:calc(91% + var(--u)*.75);transform:translateY(-50%);font:800 calc(var(--u)*2.6)/1 system-ui,sans-serif;color:#111;text-shadow:0 0 calc(var(--u)*.5) #fff}
 #ivh{display:none;position:absolute;left:14px;top:14px;font:700 12px system-ui,sans-serif;color:#111;opacity:.7}
-</style></head><body><div id="iv"><div id="ivb"><video id="ivv" src="intro.mp4" preload="auto" playsinline webkit-playsinline disablepictureinpicture></video><div id="ivl"><div id="ivt"><i id="ivf"></i></div><div id="ivp">0%</div></div></div><div id="ivh">&#128263; tap for sound</div></div><div id="wn"><div class="wi">⚠</div><h2>WARNING</h2><p>This game has <b>flashing lights</b>, pulsing glows and fast-moving visuals. They can trigger <b>seizures</b> in people with photosensitive epilepsy, and may cause <b>eye strain, headaches, dizziness or eye twitching</b>.</p><p>If you have ever had a seizure, ask a doctor before playing. If you feel unwell at any point, stop playing right away. You can calm the effects down in Settings (Effect intensity).</p><button class="b" id="wk" disabled>Continue</button></div>
+</style></head><body><div id="iv"><div id="ivb"><video id="ivv" src="intro.mp4" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" preload="auto" playsinline webkit-playsinline disablepictureinpicture></video><div id="ivl"><div id="ivt"><i id="ivf"></i></div><div id="ivp">0%</div></div></div><div id="ivh">&#128263; tap for sound</div></div><div id="wn"><div class="wi">⚠</div><h2>WARNING</h2><p>This game has <b>flashing lights</b>, pulsing glows and fast-moving visuals. They can trigger <b>seizures</b> in people with photosensitive epilepsy, and may cause <b>eye strain, headaches, dizziness or eye twitching</b>.</p><p>If you have ever had a seizure, ask a doctor before playing. If you feel unwell at any point, stop playing right away. You can calm the effects down in Settings (Effect intensity).</p><button class="b" id="wk" disabled>Continue</button></div>
 <canvas id="c"></canvas><div id="mpb" onclick="mpc(0)"></div><div id="mp"></div>
-<div class="s" id="sI" style="justify-content:center;align-items:center;text-align:center"><h1 id="ti" style="font-size:min(calc(var(--h)*.13),64px);white-space:nowrap">MUTAP SAGA</h1><p style="opacity:.7;letter-spacing:.3em">TAP TO ENTER</p><small style="opacity:.45">build 15 · intro video, kawaii theme</small></div>
+<div class="s" id="sI" style="justify-content:center;align-items:center;text-align:center"><h1 id="ti" style="font-size:min(calc(var(--h)*.13),64px);white-space:nowrap">MUTAP SAGA</h1><p style="opacity:.7;letter-spacing:.3em">TAP TO ENTER</p><small style="opacity:.45">build 16 · resume countdown, clear line</small></div>
 <div class="s" id="sM"><div class="tb"><div class="wm">MUTAP SAGA</div><div id="md"></div><button class="b ib" onclick="prof()">👤</button><button class="b ib" onclick="$('#imf').click()">📥</button><button class="b ib" onclick="dirs()">📁</button><button class="b ib" onclick="rset();mode='set';show('#sS')">⚙</button></div>
 <div id="sb"><div id="lc"><div id="ls"></div><button class="b" onclick="edit({id:Date.now()+'',name:'New Mutap',dn:'Normal',od:5,cs:5,drop:1.4,len:0,v:2,notes:[]})">＋ New mutap</button></div><div id="ip"></div></div><input type="file" id="imf" multiple hidden></div>
 <div class="s" id="sS"><div class="r"><h1 style="font-size:22px;flex:1">SETTINGS</h1><button class="b" onclick="sv();menu()">Back</button></div><button class="b" onclick="sv();dirs()">📁 Directory settings</button><div>Hitsounds</div><div class="r" id="hsr"></div><div style="opacity:.6;font-size:12px">Sounds play only on circles you hit, never on a miss. Synced: a slightly early tap plays on the beat so it matches the music. Instant: plays the moment you tap.</div><div>Approach circles</div><div class="r" id="apx"></div><div>Optimizer presets</div><div class="r" id="pt"></div><div>Graphics intensity</div><div class="r" id="gg"></div><div>Resolution</div><div class="r" id="qq"></div><div>FPS limit</div><div class="r" id="cc"></div><div class="r" id="oo"></div><div>Fountain intensity</div><div class="r" id="fti"></div><div>Parallax strength</div><div class="r" id="pxi"></div><div>Button layout</div><div class="r" id="ll"></div><div>Button height</div><input type="range" id="hh" min=".14" max=".36" step=".01" oninput="S.h=+this.value"><div>Lyric faintness <span id="lfv"></span></div><input type="range" id="lf" min="0" max=".85" step=".05" oninput="S.lf=+this.value;$('#lfv').textContent=Math.round(S.lf*100)+'%'"><div>Effect intensity <span id="fev"></span></div><input type="range" id="fe" min="0" max="150" step="5" oninput="S.fe=+this.value;$('#fev').textContent=S.fe+'%'"><div style="opacity:.6;font-size:12px">How strong the beat pulse and glowing side lights are inside an effect range. 0% turns the effect off, 100% is the normal strength.</div><div>Hitsound delay <span id="hxv"></span></div><input type="range" id="hx" min="0" max="150" step="5" oninput="S.hx=+this.value;$('#hxv').textContent=S.hx+' ms'"><div style="opacity:.6;font-size:12px">A hitsound can never play before your tap, and the phone adds its own audio delay. If sounds feel early next to the picture, raise this a little.</div><div>Selection transparency <span id="sav"></span></div><input type="range" id="sa" min="0" max="100" step="5" oninput="S.sa=+this.value;$('#sav').textContent=S.sa+'%';sta()"><div class="sc" style="pointer-events:none"><div class="st"><div class="tt">Preview song</div><div class="su">1 difficulty · 2:30</div></div><span class="sp" style="background:hsl(120,80%,58%)">★ 2.3</span></div><div style="opacity:.6;font-size:12px">How see-through the song list and the song details are. 0% is solid, 100% shows only the outline.</div><div>Scoring</div><div class="r" id="scr"></div><div style="opacity:.6;font-size:12px">Default: no limit. The multiplier starts at 1x, gains +0.3x at a combo of 2 and +0.3x for every 4 combo, and resets on a miss. Gapped: every map is scored out of 500,000 (1,000,000 with a difficulty-increase mod) no matter how many notes it has, no combo multiplier.</div></div>
@@ -402,7 +403,10 @@ X.globalAlpha=1;nm(x,y,n.k,Math.max(11,r*1.15),col,a)}
 /* approach circle: shrinks and meets the note exactly on its hit time. The next note to hit is red and thicker */
 function apr(n,y,left,lead,r,a,next){if(!S.apc||left<0||left>lead||a<=0)return;const k=left/lead;X.globalAlpha=a*(next?Math.max(.65,1-k*.4):Math.min(.75,.15+(1-k)*.9));X.strokeStyle=next?'#ff6a70':'#fff';X.lineWidth=Math.max(1.5,r*(next?.14:.08));X.beginPath();X.arc(NX(n.x,r),y,r*(1+2*k),0,PI*2);X.stroke();X.globalAlpha=1}
 const bt=()=>{const[a,b]=[[8,W-8],[W*.2,W*.8],[8,W*.62],[W*.38,W-8]][S.l],w=(b-a-24)/5;return[0,1,2,3,4].map(i=>[a+i*(w+6),w])};
-function btns(jy,ck=-1){X.strokeStyle='#d9545a';X.fillStyle='#d9545a';X.lineWidth=3+bp*3+dp*3;X.beginPath();X.moveTo(0,jy);X.lineTo(W,jy);X.stroke();const bh=H-jy-24,u=Math.min(W,H);bt().forEach(([x,w],i)=>{pr[i]*=Math.pow(.85,dk);X.globalAlpha=.08+pr[i]*.5+(i==ck?.25:0);X.lineWidth=2;X.beginPath();(X.roundRect||X.rect).call(X,x,jy+12,w,bh,14);X.fill();X.globalAlpha=1;X.strokeStyle='#d9545a';X.stroke();nm(x+w/2,jy+12+bh/2,i,Math.min(w,bh)*.55,'#fff',.9)})}
+/* the hit line: white with a dark edge, a soft glow above it and a darker key area under it, so it reads on any background */
+function jln(jy,w){const k=3+bp*3+dp*3,g=X.createLinearGradient(0,jy-34,0,jy);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(255,255,255,.28)');X.fillStyle=g;X.fillRect(0,jy-34,w,34);X.fillStyle='rgba(18,4,40,.34)';X.fillRect(0,jy,w,Math.max(0,H-jy));
+X.lineCap='butt';X.strokeStyle='rgba(18,4,40,.78)';X.lineWidth=k+7;X.beginPath();X.moveTo(0,jy);X.lineTo(w,jy);X.stroke();X.strokeStyle='#fff';X.lineWidth=k+2;X.beginPath();X.moveTo(0,jy);X.lineTo(w,jy);X.stroke()}
+function btns(jy,ck=-1){jln(jy,W);X.strokeStyle='#d9545a';X.fillStyle='#d9545a';const bh=H-jy-24,u=Math.min(W,H);bt().forEach(([x,w],i)=>{pr[i]*=Math.pow(.85,dk);X.globalAlpha=.08+pr[i]*.5+(i==ck?.25:0);X.lineWidth=2;X.beginPath();(X.roundRect||X.rect).call(X,x,jy+12,w,bh,14);X.fill();X.globalAlpha=1;X.strokeStyle='#d9545a';X.stroke();nm(x+w/2,jy+12+bh/2,i,Math.min(w,bh)*.55,'#fff',.9)})}
 /* ===== mods ===== */
 const MODS=[['ap','Autoplay',0,'Plays a perfect game for you'],['sl','Slide',0,'Slide a finger onto a key and the game taps it for you'],
 ['hd','Hidden',1,'Notes fade out before they reach the line'],['dt','Double Time',1,'1.8× speed'],['ms','Master',1,'Blinds cover the field, notes only show near the line'],['nc','Nightcore',1,'1.8× speed with a higher pitch'],['on','On Note',1,'Only a perfect 300 counts, anything less is a miss'],['hr','Hard Rock',1,'Tighter timing, smaller circles, faster fall'],
@@ -515,10 +519,13 @@ X.textAlign='center';if(G.c>1&&!(G.bk>.02)){X.globalAlpha=.5;X.font=`800 ${u*.12
 if(G.tx){const age=wl-G.tx.w;if(age<700){X.globalAlpha=Math.min(1,(700-age)/250);X.fillStyle=G.tx.c;X.font=`800 ${u*.05*(1+.4*Math.exp(-age/60))}px system-ui`;X.fillText(G.tx.t,W/2,jy-22);X.globalAlpha=1}}
 X.fillStyle='#d9545a';X.fillRect(0,0,W*Math.max(0,Math.min(1,now/G.len)),3);
 {const bw=Math.min(W*.3,220),hp=G.hp;X.globalAlpha=.28;X.fillStyle='#fff';X.fillRect(14,10,bw,6);X.globalAlpha=.95;X.fillStyle=G.nof&&!G.rp?'#8cf':hp>.5?'#6c6':hp>.25?'#fd5':'#f66';X.fillRect(14,10,bw*hp,6);if(G.ml){X.globalAlpha=.85;X.fillStyle='#fff';X.font=`700 ${u*.03}px system-ui`;X.textAlign='left';X.fillText(G.ml,14,10+u*.05)}X.globalAlpha=1;X.textAlign='center'}
-if(G.p){X.fillStyle='#fff';X.font=`800 ${u*.07}px system-ui`;X.fillText('PAUSED',W/2,H/2)}
+if(G.p){X.fillStyle='#fff';X.font=`800 ${u*.07}px system-ui`;X.textAlign='center';X.textBaseline='middle';if(G.cd){const e=performance.now()-G.cd.s,L=G.cd.l,k=(L-e)/1000,rm=Math.max(1,Math.ceil(k)),fq=Math.max(0,Math.min(1,k-(rm-1))),cy=H*.3,R=u*.16;
+X.save();X.lineWidth=u*.016;X.strokeStyle='rgba(18,4,40,.55)';X.beginPath();X.arc(W/2,cy,R,0,Math.PI*2);X.stroke();X.strokeStyle='#fff';X.beginPath();X.arc(W/2,cy,R,-Math.PI/2,-Math.PI/2+Math.PI*2*fq);X.stroke();
+X.font=`800 ${u*.2}px system-ui`;X.lineWidth=u*.014;X.lineJoin='round';X.strokeStyle='rgba(18,4,40,.7)';X.strokeText(rm,W/2,cy);X.fillStyle='#fff';X.fillText(rm,W/2,cy);
+X.font=`800 ${u*.05}px system-ui`;X.lineWidth=u*.012;X.strokeText('GET READY',W/2,cy+R+u*.08);X.fillText('GET READY',W/2,cy+R+u*.08);X.restore();if(e>=L){G.cd=null;rsm(G)}}else X.fillText('PAUSED',W/2,H/2)}
 if(!G.fl&&(now>G.len+.3||(G.i>=nn.length&&now>nn[nn.length-1].t+1)))end()}
 const RT=a=>a>=98?'SS':a>=93?'S':a>=85?'A':a>=70?'B':a>=55?'C':a>=40?'D':'F';
-function stp(){if(G&&G.hg)G.hg.disconnect();if(G&&G.src)try{G.src.stop()}catch(e){}if(G&&G.p){G.p=0;ac.resume()}bus.disconnect();nb();mt0=0}
+function stp(){if(G){G.cd=null}$('#pz').textContent='II';if(G&&G.hg)G.hg.disconnect();if(G&&G.src)try{G.src.stop()}catch(e){}if(G&&G.p){G.p=0;ac.resume()}bus.disconnect();nb();mt0=0}
 function end(){stp();if(G.rp)return rend();const N=G.n.length,[a,b,c]=G.h,acc=(a*300+b*100+c*30)/(N*300)*100,r=RT(acc),k=G.m.id,na=G.na,mul=tmul(G.md),pt=tpp(G.sp,tst(G,0)),tp=na?0:tpt(pt)*mul,was=tpw();
 if(!na){if(!S.b[k]||tp>S.b[k].tp)S.b[k]={tp,r,nm:G.m.name,p:TPN.map(([,x])=>+(pt[x]*mul).toFixed(2)),mo:G.ml};S.pf.n++;S.pf.sc+=G.sc;S.pf.sg=(S.pf.sg||0)+gsc(G);S.pf.ac+=acc}const gain=tpw()-was;sv();try{if(!na)saveRep(acc,tp,r)}catch(e){}mode='res';show('#sR');
 const bars=na?'<p style="opacity:.7">Assisted play: no TP</p>':TPN.map(([n,x])=>{const v=pt[x]*mul,m=G.sp[x]*mul||1;return`<div class="pb"><span>${n}</span><i><b style="width:${Math.max(2,Math.min(100,v/m*100)).toFixed(0)}%"></b></i><em>${v.toFixed(1)}</em></div>`}).join('');
@@ -553,7 +560,15 @@ tpl=g=>tpt(tpp(g.sp,tst(g,g.n.length-g.hits-g.ms)))*tmul(g.md),
 tpr=()=>Object.entries(S.b).sort((a,b)=>(b[1].tp||0)-(a[1].tp||0)),
 tpw=()=>{const a=tpr();return a.reduce((s,[,b],i)=>s+(b.tp||0)*Math.pow(.95,i),0)+(a.length?25*(1-Math.pow(.92,a.length)):0)};
 function quit(){if(mode=='free')return fend(0);if(mode=='lyr')return lye(0);stp();menu()}
-$('#pz').onclick=async()=>{if(mode!='play')return;const g=G;if(!g.p){g.pn=gnow();g.p=true;ac.suspend()}else{await au();g.ck={};g.p=false}if(BG&&BG.vid)g.p?BG.el.pause():BG.el.play().catch(()=>0)};
+/* Pause / resume. Resuming never moves the circles: the game time is picked up again from the audio clock only once that clock is really running again.
+   If a circle is on screen, play waits 3 s with a countdown (6 s when a circle is close to the line). Nothing on screen = resumes at once. */
+function rsl(g){const now=g.pn,nn=g.n;let any=0;for(let j=g.i;j<nn.length;j++){const n=nn[j],d=n.t-now;if(d>g.dr)break;if(n.s||d<-g.w[2])continue;any=1;if(d<=Math.min(.5*g.r,g.dr*.35))return 6}return any?3:0}
+async function rsm(g){if(g.rz)return;g.rz=1;try{await g.spr;await au();const a0=ac.currentTime;for(let k=0;k<50&&ac.currentTime<=a0;k++)await new Promise(r=>setTimeout(r,10));
+if(G!==g||mode!='play'||!g.p)return;const A=ac.currentTime,n=performance.now(),x=n-(g.pn/g.r+(A-(g.pa||A))+(S.fd||0)/1000)*1000;g.ck={q:Array(45).fill(x),z:x,u:n};g.p=false;$('#pz').textContent='II';if(BG&&BG.vid)BG.el.play().catch(()=>0)}finally{g.rz=0}}
+$('#pz').onclick=async()=>{if(mode!='play')return;const g=G;
+if(g.cd){g.cd=null;$('#pz').textContent='▶';return}
+if(!g.p){const a1=ac.currentTime;g.pn=gnow();g.p=true;g.pa=0;$('#pz').textContent='▶';if(BG&&BG.vid)BG.el.pause();g.spr=Promise.race([ac.suspend(),new Promise(r=>setTimeout(r,800))]);try{await g.spr}catch(e){}if(G===g&&g.p){g.pa=ac.currentTime;g.pn+=(g.pa-a1)*g.r}}
+else if(!g.rz){const L=rsl(g);if(L){g.cd={s:performance.now(),l:L*1000};$('#pz').textContent='II'}else rsm(g)}};
 document.onvisibilitychange=()=>{if(document.hidden&&mode=='play'&&!G.p)$('#pz').click()};
 /* song select preview: plays the song, fountains fire at their times */
 function spv(){PT++;if(PV){try{PV.s.stop()}catch(e){}PV=null}}
@@ -630,7 +645,7 @@ if(dn){if(L.h||L.p>=L.U.length||now<L.a-.15)return;const q=L.U[L.p++];q[1]=Math.
 else if(L.h){if(now-L.h[1]>=.3)L.h[2]=Math.round(now*100)/100;L.h=null}}
 C.addEventListener('pointerup',e=>{if(mode=='lyr')lyk(e,0)});C.addEventListener('pointercancel',e=>{if(mode=='lyr')lyk(e,0)});
 function lym(){const L=LY,jy=H*(1-S.h),u=Math.min(W,H),now=lyn(),q=L.U[L.p],bh=H-jy-24,tx=q?q[0].trim():'';
-X.strokeStyle='#d9545a';X.fillStyle='#d9545a';X.lineWidth=3+bp*3;X.beginPath();X.moveTo(0,jy);X.lineTo(W,jy);X.stroke();
+jln(jy,W);X.strokeStyle='#d9545a';X.fillStyle='#d9545a';
 L.pr*=Math.pow(.85,dk);X.globalAlpha=.1+L.pr*.5;X.beginPath();(X.roundRect||X.rect).call(X,W*.06,jy+12,W*.88,bh,18);X.fill();X.globalAlpha=1;X.lineWidth=2;X.stroke();
 X.textAlign='center';X.fillStyle='#fff';X.font=`800 ${u*.07}px system-ui`;X.fillText(L.h?'HOLD…':'TAP',W/2,jy+12+bh/2+u*.025);
 X.font=`600 ${u*.035}px system-ui`;X.globalAlpha=.7;X.fillText(now<L.a-.05?'GET READY':q?'NEXT SYLLABLE · '+(L.p+1)+' / '+L.U.length:'ALL TIMED · tap ✔ to save',W/2,H*.26);X.globalAlpha=1;
@@ -932,7 +947,7 @@ wfDraw(jy,sp);tmLines(jy,sp,u);fxLines(jy,sp,u);const r=CR(m.cs),Y=n=>jy-(n.t-E.
 for(let j=V.length-1;j>=0;j--)nt(V[j],Y(V[j]),1,'#fff',r);
 for(let j=V.length-1;j>=0;j--){const n=V[j];apr(n,Y(n),n.t-E.pos,m.drop,r,1,first&&n.t-first.t<.005)}
 if(performance.now()-E.csw<1500){nt({x:.5,k:0},jy*.5,1,'#8cf',r);X.fillStyle='#8cf';X.textAlign='center';X.font=`700 ${u*.035}px system-ui`;X.fillText('CS '+m.cs.toFixed(1)+' preview',VW/2,jy*.5+r+u*.05)}
-X.strokeStyle='#d9545a';X.lineWidth=3+bp*3+dp*3;X.beginPath();X.moveTo(0,jy);X.lineTo(VW,jy);X.stroke();X.fillStyle='#fff';X.font=`600 ${u*.04}px system-ui`;X.textAlign='left';X.fillText(E.pos.toFixed(2)+'s · '+m.notes.length+' notes',14,44);{const q=E.pos.toFixed(1)+'s';if(q!=E.tl){E.tl=q;$('#tt').textContent=q}}tmDraw()}
+jln(jy,VW);X.strokeStyle='#d9545a';X.fillStyle='#fff';X.font=`600 ${u*.04}px system-ui`;X.textAlign='left';X.fillText(E.pos.toFixed(2)+'s · '+m.notes.length+' notes',14,44);{const q=E.pos.toFixed(1)+'s';if(q!=E.tl){E.tl=q;$('#tt').textContent=q}}tmDraw()}
 C.onpointerdown=e=>{const[x,y]=XY(e);if(mode=='play'){const k=G.sk;if(k&&x>=k.x&&x<=k.x+k.w&&y>=k.y&&y<=k.y+k.h){skp();return}const i=kyAt(x,y);if(i>=0)hit(i);if(G.md.sl)G.tk[e.pointerId]=i}
 else if(mode=='free'){if(y>H*(1-S.h)){const i=bt().findIndex(([a,w])=>x<a+w+3);ftap(i<0?4:i,e)}}
 else if(mode=='lyr'){if(y>H*(1-S.h))lyk(e,1)}
@@ -985,7 +1000,7 @@ const tick=()=>{if(done)return;requestAnimationFrame(tick);const now=performance
  else if(!started&&now-t00>10000)fin(1);
  else if(started&&!v.paused&&!v.ended&&now-lastAt>6000)fin(1)};
 fit();
-v.addEventListener('playing',()=>{started=1;lastAt=performance.now()});
+v.addEventListener('playing',()=>{started=1;lastAt=performance.now();v.style.opacity=1});
 v.addEventListener('error',()=>fin(1));
 if(v.error)return fin(1);
 box.addEventListener('pointerdown',()=>{if(v.muted){v.muted=false;hint.style.display='none'}});

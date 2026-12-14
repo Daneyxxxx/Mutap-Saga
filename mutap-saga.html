@@ -122,13 +122,13 @@ html.short .sc{padding:8px 12px}html.short .ph{padding:10px 12px 8px}html.short 
 .edf{flex:none;display:flex;gap:8px;padding:10px 14px 12px;border-top:1px solid rgba(255,255,255,.1)}.edf .b{flex:1;padding:11px 8px}
 html.short .edh{padding:8px 12px 6px;gap:6px}html.short .edb{padding:8px 12px}html.short .edf{padding:8px 12px 10px}html.short .edg{padding:8px 10px;gap:6px}
 #iv{position:fixed;inset:0;z-index:90;background:#fff;transition:opacity .5s;touch-action:none}
-#ivb{position:absolute;left:50%;top:50%;width:100%;aspect-ratio:16/9;transform:translate(-50%,-50%);--u:4px}
+#ivb{position:absolute;left:50%;top:50%;width:100%;aspect-ratio:20/9;transform:translate(-50%,-50%);--u:4px}
 #ivv{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;pointer-events:none;opacity:0}
 #ivv::-webkit-media-controls,#ivv::-webkit-media-controls-overlay-play-button,#ivv::-webkit-media-controls-start-playback-button,#ivv::-webkit-media-controls-panel{display:none!important;-webkit-appearance:none}
 #ivl{position:absolute;inset:0;opacity:0;transition:opacity .3s;pointer-events:none}
-#ivt{position:absolute;left:9.4%;top:91%;width:22.9%;height:calc(var(--u)*1.5);border:max(1.5px,calc(var(--u)*.3)) solid #111;border-radius:99px;background:#fff;overflow:hidden;box-shadow:0 calc(var(--u)*.3) calc(var(--u)*.6) rgba(0,0,0,.3)}
+#ivt{position:absolute;left:7.2%;top:88.2%;width:17.3%;height:calc(var(--u)*1.3);border:max(1.5px,calc(var(--u)*.25)) solid #111;border-radius:99px;background:#fff;overflow:hidden;box-shadow:0 calc(var(--u)*.3) calc(var(--u)*.6) rgba(0,0,0,.3)}
 #ivf{display:block;height:100%;background:#e60000;transform:scaleX(0);transform-origin:0 50%}
-#ivp{position:absolute;left:33.4%;top:calc(91% + var(--u)*.75);transform:translateY(-50%);font:800 calc(var(--u)*2.6)/1 system-ui,sans-serif;color:#111;text-shadow:0 0 calc(var(--u)*.5) #fff}
+#ivp{position:absolute;left:25.9%;top:calc(88.2% + var(--u)*.65);transform:translateY(-50%);font:800 calc(var(--u)*2)/1 system-ui,sans-serif;color:#111;text-shadow:0 0 calc(var(--u)*.5) #fff}
 #ivh{display:none;position:absolute;left:14px;top:14px;font:700 12px system-ui,sans-serif;color:#111;opacity:.7}
 #ls{position:relative}
 .sc{transition:background-color .3s,border-color .3s,box-shadow .45s,transform .45s cubic-bezier(.22,1,.36,1)}
@@ -141,11 +141,18 @@ html.short .edh{padding:8px 12px 6px;gap:6px}html.short .edb{padding:8px 12px}ht
 #ip.sw>*:nth-child(3){animation-delay:.1s}
 #ip.sw>*:nth-child(4){animation-delay:.15s}
 #ip.sw>*:nth-child(n+5){animation-delay:.2s}
-#mlg{width:54px;height:54px;display:block;margin:2px 0 0 4px;letter-spacing:0}
+#mlg{width:54px;height:54px;display:block;margin:2px 0 0 4px;letter-spacing:0;cursor:pointer}
+#vzo{position:fixed;inset:0;z-index:45;display:none;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#vzo.vz{display:flex}
+#vzc{position:static;inset:auto;display:block;transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .45s;will-change:transform}
+#vzh{position:absolute;left:0;right:0;bottom:max(12px,4%);text-align:center;font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.5;pointer-events:none}
+#sM{transition:opacity .45s}
+body.vzm #sM{opacity:0;pointer-events:none}
 </style></head><body><div id="iv"><div id="ivb"><video id="ivv" src="intro.mp4" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" preload="auto" playsinline webkit-playsinline disablepictureinpicture></video><div id="ivl"><div id="ivt"><i id="ivf"></i></div><div id="ivp">0%</div></div></div><div id="ivh">&#128263; tap for sound</div></div><div id="wn"><div class="wi">⚠</div><h2>WARNING</h2><p>This game has <b>flashing lights</b>, pulsing glows and fast-moving visuals. They can trigger <b>seizures</b> in people with photosensitive epilepsy, and may cause <b>eye strain, headaches, dizziness or eye twitching</b>.</p><p>If you have ever had a seizure, ask a doctor before playing. If you feel unwell at any point, stop playing right away. You can calm the effects down in Settings (Effect intensity).</p><button class="b" id="wk" disabled>Continue</button></div>
 <canvas id="c"></canvas><div id="mpb" onclick="mpc(0)"></div><div id="mp"></div>
-<div class="s" id="sI" style="justify-content:center;align-items:center;text-align:center"><h1 id="ti" style="font-size:min(calc(var(--h)*.13),64px);white-space:nowrap">MUTAP SAGA</h1><p style="opacity:.7;letter-spacing:.3em">TAP TO ENTER</p><small style="opacity:.45">build 21 · stronger two-colour spectrum</small></div>
-<div class="s" id="sM"><div class="tb"><div class="wm"><canvas id="mlg"></canvas></div><div id="md"></div><button class="b ib" onclick="prof()">👤</button><button class="b ib" onclick="$('#imf').click()">📥</button><button class="b ib" onclick="dirs()">📁</button><button class="b ib" onclick="rset();mode='set';show('#sS')">⚙</button></div>
+<div class="s" id="sI" style="justify-content:center;align-items:center;text-align:center"><h1 id="ti" style="font-size:min(calc(var(--h)*.13),64px);white-space:nowrap">MUTAP SAGA</h1><p style="opacity:.7;letter-spacing:.3em">TAP TO ENTER</p><small style="opacity:.45">build 22 · new intro, maximize circle</small></div>
+<div id="vzo" onclick="vzClose()"><canvas id="vzc"></canvas><div id="vzh">tap anywhere to go back</div></div>
+<div class="s" id="sM"><div class="tb"><div class="wm"><canvas id="mlg" onclick="vzOpen()"></canvas></div><div id="md"></div><button class="b ib" onclick="prof()">👤</button><button class="b ib" onclick="$('#imf').click()">📥</button><button class="b ib" onclick="dirs()">📁</button><button class="b ib" onclick="rset();mode='set';show('#sS')">⚙</button></div>
 <div id="sb"><div id="lc"><div id="ls"></div><button class="b" onclick="edit({id:Date.now()+'',name:'New Mutap',dn:'Normal',od:5,cs:5,drop:1.4,len:0,v:2,notes:[]})">＋ New mutap</button></div><div id="ip"></div></div><input type="file" id="imf" multiple hidden></div>
 <div class="s" id="sS"><div class="r"><h1 style="font-size:22px;flex:1">SETTINGS</h1><button class="b" onclick="sv();menu()">Back</button></div><button class="b" onclick="sv();dirs()">📁 Directory settings</button><div>Hitsounds</div><div class="r" id="hsr"></div><div style="opacity:.6;font-size:12px">Sounds play only on circles you hit, never on a miss. Synced: a slightly early tap plays on the beat so it matches the music. Instant: plays the moment you tap.</div><div>Approach circles</div><div class="r" id="apx"></div><div>Optimizer presets</div><div class="r" id="pt"></div><div>Graphics intensity</div><div class="r" id="gg"></div><div>Resolution</div><div class="r" id="qq"></div><div>FPS limit</div><div class="r" id="cc"></div><div class="r" id="oo"></div><div>Fountain intensity</div><div class="r" id="fti"></div><div>Parallax strength</div><div class="r" id="pxi"></div><div>Button layout</div><div class="r" id="ll"></div><div>Button height</div><input type="range" id="hh" min=".14" max=".36" step=".01" oninput="S.h=+this.value"><div>Lyric faintness <span id="lfv"></span></div><input type="range" id="lf" min="0" max=".85" step=".05" oninput="S.lf=+this.value;$('#lfv').textContent=Math.round(S.lf*100)+'%'"><div>Effect intensity <span id="fev"></span></div><input type="range" id="fe" min="0" max="150" step="5" oninput="S.fe=+this.value;$('#fev').textContent=S.fe+'%'"><div style="opacity:.6;font-size:12px">How strong the beat pulse and glowing side lights are inside an effect range. 0% turns the effect off, 100% is the normal strength.</div><div>Hitsound delay <span id="hxv"></span></div><input type="range" id="hx" min="0" max="150" step="5" oninput="S.hx=+this.value;$('#hxv').textContent=S.hx+' ms'"><div style="opacity:.6;font-size:12px">A hitsound can never play before your tap, and the phone adds its own audio delay. If sounds feel early next to the picture, raise this a little.</div><div>Selection transparency <span id="sav"></span></div><input type="range" id="sa" min="0" max="100" step="5" oninput="S.sa=+this.value;$('#sav').textContent=S.sa+'%';sta()"><div class="sc" style="pointer-events:none"><div class="st"><div class="tt">Preview song</div><div class="su">1 difficulty · 2:30</div></div><span class="sp" style="background:hsl(120,80%,58%)">★ 2.3</span></div><div style="opacity:.6;font-size:12px">How see-through the song list and the song details are. 0% is solid, 100% shows only the outline.</div><div>Scoring</div><div class="r" id="scr"></div><div style="opacity:.6;font-size:12px">Default: no limit. The multiplier starts at 1x, gains +0.3x at a combo of 2 and +0.3x for every 4 combo, and resets on a miss. Gapped: every map is scored out of 500,000 (1,000,000 with a difficulty-increase mod) no matter how many notes it has, no combo multiplier.</div></div>
 <div class="s" id="sD"></div><div class="s" id="sR"></div><div class="s" id="sP"></div>
@@ -470,6 +477,28 @@ const c1=lift(p),c2=k2>=0?lift(bc[k2].map(x=>x/bw[k2]),0,.66):lift(p,45,.76);ret
 function vcol(){const t=performance.now();let T=VD,T2=VD2;
 if(S.bm){const b=BG||BGO;if(b){if(!b.cl||(b.vid&&t-b.ct>1500)){const c=bcol(b);if(c){b.cl=c[0];b.c2=c[1];b.ct=t}}if(b.cl){T=b.cl;T2=b.c2}}}
 const k=ek(260);for(let i=0;i<3;i++){VC[i]+=(T[i]-VC[i])*k;VC2[i]+=(T2[i]-VC2[i])*k}VCS=`rgb(${VC[0]|0},${VC[1]|0},${VC[2]|0})`;VCS2=`rgb(${VC2[0]|0},${VC2[1]|0},${VC2[2]|0})`}
+/* the spectrum circle at the top left: tap it, or leave song select alone for 40 s, and it grows to the middle of the screen (tap anywhere to go back) */
+let IDL=performance.now(),VZ=0,VZc=null,VZs='',VZT=0,VZv=0,VZd=0;const VZI=40000;
+['pointerdown','pointermove','keydown','wheel','touchstart'].forEach(k=>addEventListener(k,()=>{IDL=performance.now()},true));
+const vzSide=()=>Math.round(Math.min(W,H)*.74);
+function vzOpen(){if(VZ||mode!='menu')return;VZ=1;const o=$('#vzo'),c=$('#vzc'),sd=vzSide(),m=document.getElementById('mlg');c.style.width=c.style.height=sd+'px';VZd=sd;
+let e=m,x=0,y=0;while(e&&e!==document.body){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}
+VZs=`translate(${x+27-W/2}px,${y+27-H/2}px) scale(${54/sd})`;clearTimeout(VZT);
+c.style.transition='none';c.style.transform=VZs;c.style.opacity='0';o.classList.add('vz');void c.offsetWidth;
+c.style.transition='';c.style.transform='none';c.style.opacity='1';document.body.classList.add('vzm');IDL=performance.now()}
+function vzClose(){if(!VZ)return;VZ=0;const c=$('#vzc');c.style.transform=VZs;c.style.opacity='0';document.body.classList.remove('vzm');IDL=performance.now();VZv=performance.now()+600;
+clearTimeout(VZT);VZT=setTimeout(()=>{if(!VZ)$('#vzo').classList.remove('vz')},620)}
+function vzd(){const t=performance.now();
+if(!VZ&&mode=='menu'&&t-IDL>VZI&&document.visibilityState=='visible'&&!document.querySelector('#mp.open')&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))vzOpen();
+if(VZ&&mode!='menu'){vzClose();VZv=0;$('#vzo').classList.remove('vz')}
+if(!VZ&&t>VZv)return;
+const c=VZc||(VZc=document.getElementById('vzc')),sd=vzSide(),d=Math.min(devicePixelRatio||1,3);if(sd!=VZd){VZd=sd;c.style.width=c.style.height=sd+'px'}if(c.width!=Math.round(sd*d))c.width=c.height=Math.round(sd*d);
+const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,sd,sd);const cx=sd/2,R=sd*.29*(1+bp*.07),n=NB*2,bw=Math.max(2,R*PI/n*1.15),r0=R+sd*.025,mxL=sd*.17;g.lineCap='round';
+const gl=g.createRadialGradient(cx,cx,R*.6,cx,cx,R*1.9);gl.addColorStop(0,VCS);gl.addColorStop(1,'rgba(0,0,0,0)');g.globalAlpha=.14+bp*.22;g.fillStyle=gl;g.beginPath();g.arc(cx,cx,R*1.9,0,PI*2);g.fill();
+for(let p=0;p<3;p++){g.beginPath();for(let j=0;j<n;j++){const v=VB[j<NB?j:n-1-j],a=(j+.5)/n*PI*2-PI/2,co=Math.cos(a),si=Math.sin(a),L=2+v*mxL,s0=p==2?L*.5:0;g.moveTo(cx+co*(r0+s0),cx+si*(r0+s0));g.lineTo(cx+co*(r0+L),cx+si*(r0+L))}
+g.strokeStyle=p==2?VCS2:VCS;g.lineWidth=p==0?bw*2.6:bw;g.globalAlpha=p==0?.22:.95;g.stroke()}
+g.globalAlpha=1;g.shadowColor=VCS;g.shadowBlur=10+bp*28;g.fillStyle='rgba(20,8,14,.88)';g.beginPath();g.arc(cx,cx,R,0,PI*2);g.fill();g.shadowBlur=0;g.strokeStyle=VCS;g.lineWidth=Math.max(2,sd*.008);g.stroke();
+g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.letterSpacing='0px';g.font=`800 ${R*.36}px system-ui`;g.fillText('MUTAP',cx,cx-R*.14);g.fillStyle=VCS2;g.fillText('SAGA',cx,cx+R*.26)}
 /* the little spectrum circle at the top left of song select: ring of bars around the Mutap Saga disc, beats with the music */
 let MLC=null;
 function mlg(){if(mode!='menu')return;const c=MLC||(MLC=document.getElementById('mlg'));if(!c)return;const sz=54,d=Math.min(devicePixelRatio||1,3);if(c.width!=sz*d){c.width=c.height=sz*d}
@@ -477,7 +506,7 @@ const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,sz,sz);co
 if(S.vis&&SA){g.lineCap='round';g.strokeStyle=VCS;g.lineWidth=2.1;g.globalAlpha=.9;g.beginPath();const n=48;for(let j=0;j<n;j++){const v=VB[(j<24?j:n-1-j)*2],a=(j+.5)/n*PI*2-PI/2,co=Math.cos(a),si=Math.sin(a),r0=R+2.2,L=1.2+v*sz*.19;g.moveTo(cx+co*r0,cx+si*r0);g.lineTo(cx+co*(r0+L),cx+si*(r0+L))}g.stroke();g.strokeStyle=VCS2;g.beginPath();for(let j=0;j<n;j++){const v=VB[(j<24?j:n-1-j)*2],a=(j+.5)/n*PI*2-PI/2,co=Math.cos(a),si=Math.sin(a),r0=R+2.2,L=1.2+v*sz*.19;g.moveTo(cx+co*(r0+L*.55),cx+si*(r0+L*.55));g.lineTo(cx+co*(r0+L),cx+si*(r0+L))}g.stroke()}
 g.globalAlpha=1;g.shadowColor=VCS;g.shadowBlur=3+bp*9;g.fillStyle='rgba(22,9,14,.82)';g.beginPath();g.arc(cx,cx,R,0,PI*2);g.fill();g.shadowBlur=0;g.strokeStyle=VCS;g.lineWidth=1.4;g.stroke();
 g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.font='800 6.4px system-ui';g.letterSpacing='0px';g.fillText('MUTAP',cx,cx-3.6);g.fillStyle=VCS;g.fillText('SAGA',cx,cx+4.2)}
-function dvis(){vcol();mlg();if(!S.vis||!SA)return;const u=Math.min(W,H),intro=mode[0]=='i',game=mode=='play'||mode=='free'||mode=='lyr'||mode=='edit';X.save();X.lineCap='round';X.strokeStyle=VCS;X.beginPath();
+function dvis(){vcol();mlg();vzd();if(!S.vis||!SA)return;const u=Math.min(W,H),intro=mode[0]=='i',game=mode=='play'||mode=='free'||mode=='lyr'||mode=='edit';X.save();X.lineCap='round';X.strokeStyle=VCS;X.beginPath();
 if(intro){const R=u*.36*(1+bp*.04),n=NB*2;X.lineWidth=Math.max(2,R*PI/n*1.1);for(let j=0;j<n;j++){const v=VB[j<NB?j:n-1-j],a=(j+.5)/n*PI*2-PI/2,c=Math.cos(a),s=Math.sin(a),L=2+v*u*.13;X.moveTo(W/2+c*R,H/2+s*R);X.lineTo(W/2+c*(R+L),H/2+s*(R+L))}X.globalAlpha=.8}
 else{const base=mode=='edit'?EJ():game?H*(1-S.h):H,top=H*(game?.18:.2),st=VW/(NB*2),gr=X.createLinearGradient(0,base,0,base-top);gr.addColorStop(0,VCS);gr.addColorStop(1,VCS2);X.strokeStyle=gr;X.lineWidth=Math.max(2,st*.62);for(let i=0;i<NB;i++){const L=1+VB[i]*top;for(const d of[-1,1]){const x=VW/2+d*(i+.5)*st;X.moveTo(x,base);X.lineTo(x,base-L)}}X.globalAlpha=.2;X.lineWidth*=2.6;X.stroke();X.lineWidth/=2.6;X.globalAlpha=game?.72:.84}
 X.stroke();X.restore()}
@@ -758,7 +787,7 @@ $('#lo').oninput=e=>{if(!LM)return;LM.off=+e.target.value;$('#lov').textContent=
 $('#ld').oninput=e=>{if(!LM)return;LM.dim=+e.target.value;$('#ldv').textContent=Math.round(LM.dim*100)+'%'};
 $('#lf2').oninput=e=>{S.lf=+e.target.value;$('#lf2v').textContent=Math.round(S.lf*100)+'%'};
 /* menu + settings */
-function menu(){if(!S.tt&&!S.pf.n){S.tt=1;sv();sel=1;setTimeout(()=>toast('New here? Try the Tutorial first.'),1200)}sta();mode='menu';show('#sM');rm();mbg();ctr(0);pv(sel);if(NP){NP=0;toast('Tap 📁 to reconnect your Mutap folder')}}
+function menu(){if(!S.tt&&!S.pf.n){S.tt=1;sv();sel=1;setTimeout(()=>toast('New here? Try the Tutorial first.'),1200)}sta();mode='menu';show('#sM');IDL=performance.now();rm();mbg();ctr(0);pv(sel);if(NP){NP=0;toast('Tap 📁 to reconnect your Mutap folder')}}
 const fl=v=>{v=Math.round(v||0);return Math.floor(v/60)+':'+String(v%60).padStart(2,'0')},sta=()=>document.documentElement.style.setProperty('--sa',(.9*(1-(S.sa==null?40:S.sa)/100)).toFixed(3));
 let ET=1;function etab(n){ET=n;document.querySelectorAll('#edt .b').forEach((b,i)=>b.classList.toggle('on',i==n));document.querySelectorAll('.edp').forEach((p,i)=>p.classList.toggle('cur',i==n));const b=$('.edb');if(b)b.scrollTop=0}
 let LSH='';
@@ -1074,20 +1103,20 @@ if(S.fp){X.font='600 12px monospace';X.textAlign='right';X.fillStyle=fp>=50?'#7f
 ao(dt);const jd=performance.now()-j0;if(jd>jm)jm=jd}
 requestAnimationFrame(fr);
 /* ===== start-up: intro.mp4 (next to this file) with a loading bar -> warning -> title =====
-   The bar appears when the video shows 'Entering The Game' (IVT = 24.1 s) and follows the video to its last frame, never runs ahead of the real start-up work (storage, graphics) and waits at the end if the game is not ready.
+   The bar appears when the video shows 'Entering The Game' (IVT = 30 s), fills until that text is cut (IVE = 38.6 s; the video goes on to its title), never runs ahead of the real start-up work (storage, graphics) and waits at the end if the game is not ready.
    No video, or one that cannot play: the intro is skipped and nothing hangs. */
 let IV=null;
 function wnShow(){const w=$('#wn'),k=$('#wk');if(!w)return;if(navigator.webdriver&&!/warn=1/.test(location.search)){w.remove();return}let n=4;const tick=()=>{k.textContent=n>0?'Continue ('+n+')':'I understand, continue';if(n>0){n--;setTimeout(tick,1000)}else k.disabled=false};tick();k.onclick=()=>{k.disabled=true;w.style.opacity=0;setTimeout(()=>w.remove(),480)}}
 const RP={a:0,b:0,c:0,d:0},rpv=()=>(RP.a+RP.b+RP.c+RP.d)/4;
 (function(){const box=$('#iv'),v=$('#ivv');
 if(!box||!v||(navigator.webdriver&&!/intro=1/.test(location.search))){if(box)box.remove();wnShow();return}
-IV=1;const bar=$('#ivf'),pc=$('#ivp'),ly=$('#ivl'),IVT=24.1,hint=$('#ivh'),vb=$('#ivb'),t00=performance.now();
+IV=1;const bar=$('#ivf'),pc=$('#ivp'),ly=$('#ivl'),IVT=30,IVE=38.6,hint=$('#ivh'),vb=$('#ivb'),t00=performance.now();
 let done=0,ton=0,shown=0,fw=0,fh=0,lastT=-1,lastAt=t00,endedAt=0,started=0;
-const fit=()=>{fw=W;fh=H;const w=Math.min(W||innerWidth,(H||innerHeight)*16/9);vb.style.width=w+'px';vb.style.height=w*9/16+'px';vb.style.setProperty('--u',w*9/1600+'px')};
+const fit=()=>{fw=W;fh=H;const w=Math.min(W||innerWidth,(H||innerHeight)*20/9);vb.style.width=w+'px';vb.style.height=w*9/20+'px';vb.style.setProperty('--u',w/128+'px')};
 const fin=quick=>{if(done)return;done=1;IV=null;box.style.opacity=0;setTimeout(()=>{try{v.pause();v.removeAttribute('src');v.load()}catch(e){}box.remove();wnShow()},quick?0:520)};
 const tick=()=>{if(done)return;requestAnimationFrame(tick);const now=performance.now();if(fw!=W||fh!=H)fit();
  const d=v.duration>0?v.duration:0,ct=v.currentTime;if(ct>lastT+.01){lastT=ct;lastAt=now}
- const ts=d?Math.min(IVT,d-3):IVT,f=d?Math.max(0,Math.min(1,(ct-ts)/Math.max(.5,d-.3-ts))):0,on=d>0&&ct>=ts,tg=Math.min(rpv(),f);if(on!==ton){ton=on;ly.style.opacity=on?1:0}shown+=(tg-shown)*.2;if(tg>=1&&1-shown<.003)shown=1;
+ const ts=d?Math.min(IVT,d-3):IVT,te=d?Math.max(ts+.5,Math.min(IVE,d-.3)):IVE,f=d?Math.max(0,Math.min(1,(ct-ts)/(te-ts))):0,on=d>0&&ct>=ts&&!(te<d-1&&shown>=.999&&ct>=te),tg=Math.min(rpv(),f);if(on!==ton){ton=on;ly.style.opacity=on?1:0}shown+=(tg-shown)*.2;if(tg>=1&&1-shown<.003)shown=1;
  bar.style.transform='scaleX('+shown+')';pc.textContent=Math.round(shown*100)+'%';
  const over=v.ended||(d&&ct>=d-.05);if(over&&!endedAt)endedAt=now;
  if(over&&shown>=1||(endedAt&&now-endedAt>12000))fin();

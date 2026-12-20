@@ -58,6 +58,8 @@ This is a project that continues to grow, improve, and expand with new features 
 
 One game. Countless rhythms. Your own saga.
 
+Icon Artist: gingeruh
+
 ---
 
 <p align="center">🎵 MUTAP SAGA

@@ -212,5 +212,34 @@ class MainActivity : Activity() {
         } catch (e: Exception) { false }
 
         @JavascriptInterface fun remove(p: String): Boolean = try { f(p)?.delete() == true } catch (e: Exception) { false }
+
+        // update: downloads the new APK with Android's download manager (it shows a notification, the player taps it to install)
+        @JavascriptInterface
+        fun downloadUpdate(url: String, name: String): Boolean {
+            if (!(url.startsWith("http://") || url.startsWith("https://"))) return false
+            return try {
+                val safe = name.replace(Regex("[^A-Za-z0-9._-]"), "_").ifEmpty { "MutapSaga-update.apk" }
+                val req = android.app.DownloadManager.Request(Uri.parse(url))
+                req.setTitle(safe)
+                req.setMimeType("application/vnd.android.package-archive")
+                req.setNotificationVisibility(android.app.DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+                req.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, safe)
+                val dm = getSystemService(android.content.Context.DOWNLOAD_SERVICE) as android.app.DownloadManager
+                dm.enqueue(req)
+                true
+            } catch (e: Exception) { false }
+        }
+
+        // update: opens a web link (the GitHub page) in the phone's browser
+        @JavascriptInterface
+        fun openUrl(url: String): Boolean {
+            if (!(url.startsWith("http://") || url.startsWith("https://"))) return false
+            return try {
+                runOnUiThread {
+                    try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } catch (e: Exception) { }
+                }
+                true
+            } catch (e: Exception) { false }
+        }
     }
 }

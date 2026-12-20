@@ -197,6 +197,60 @@ html.short .oc{padding:8px 10px;gap:6px}html.short .oav{width:48px;height:48px;f
 .updb{flex:none;flex-wrap:nowrap}
 @media(prefers-reduced-motion:reduce){.updp,.updc{transition:none}}
 .pa{font-size:13px;font-weight:600;opacity:.75;margin:-4px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* multiplayer: mod picker */
+.mmo{position:fixed;inset:0;z-index:8500;display:flex;background:rgba(8,2,20,0);transition:background .25s}.mmo.in{background:rgba(8,2,20,.78)}
+.mmw{margin:auto;width:min(96vw,980px);max-height:94vh;overflow:auto;background:linear-gradient(160deg,#2c1252,#150a2e 70%);border-radius:20px;box-shadow:0 0 0 2px rgba(255,107,181,.5);padding:14px 16px;display:flex;flex-direction:column;gap:10px;opacity:0;transform:translateY(14px) scale(.97);transition:opacity .25s,transform .25s}.mmo.in .mmw{opacity:1;transform:none}
+.mmpr{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.mmpr input{width:130px;flex:none}
+.mmch{display:inline-flex;gap:6px;align-items:center;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.1);font-size:13px;font-weight:700;cursor:pointer}.mmch small{opacity:.65;font-weight:600}.mmch i{font-style:normal;opacity:.6;padding:0 2px}
+.mmg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media(max-width:700px){.mmg{grid-template-columns:1fr}}
+.mgp{display:flex;flex-direction:column;gap:6px;min-width:0}.mgp .mh{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.12em;font-weight:800;opacity:.7}
+.mmc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:inherit;border-radius:12px;padding:8px 10px;font:inherit;cursor:pointer}.mmc small{opacity:.65;font-size:11px;line-height:1.25}.mmc.m1{background:rgba(255,107,181,.28);border-color:#ff8fc8;box-shadow:0 0 14px rgba(255,107,181,.3)}.mmc.sp{cursor:default}.mmc.sp input{flex:1}
+.mmk{display:inline-block;padding:1px 7px;border-radius:8px;background:rgba(255,107,181,.25);border:1px solid rgba(255,143,200,.5);font-size:11px;font-weight:800;margin:0 3px 0 0}.mmk.no{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);font-weight:600;opacity:.8}
+/* round results: balls become panels */
+#sRs{position:relative}
+.rsh{flex-wrap:nowrap;gap:8px;align-items:center}.rsh .rst{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rsg{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:10px;height:min(58vh,330px);margin:6px 0}
+.rsc{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}
+.rsp{width:64px;height:64px;border-radius:50%;flex:none;position:relative;overflow:hidden;background:radial-gradient(circle at 32% 28%,#fff 0,#ffc0e0 16%,#ff5fae 55%,#8a4bff 100%);box-shadow:0 0 38px rgba(255,107,181,.8),inset -6px -8px 14px rgba(60,10,90,.4);transition:width .62s cubic-bezier(.2,1.25,.35,1),height .62s cubic-bezier(.2,1.25,.35,1),border-radius .5s ease,box-shadow .5s}
+.rsp.drop{animation:updDrop 1.5s linear both;transform-origin:50% 100%}
+.rsp.big{width:min(100%,470px);height:100%;border-radius:22px;background:linear-gradient(160deg,#2c1252,#150a2e 70%);box-shadow:0 0 0 2px rgba(255,107,181,.55),0 0 40px rgba(255,107,181,.2)}
+.rsp.big.lead{box-shadow:0 0 0 2px #ffd34d,0 0 46px rgba(255,211,77,.35)}
+.rpi{position:absolute;inset:0;padding:clamp(8px,2vh,16px) clamp(10px,2.2vw,18px);display:flex;gap:clamp(6px,1.6vw,16px);opacity:0;transition:opacity .5s}.rsshow .rpi{opacity:1}
+.rsp.R .rpi{flex-direction:row-reverse;text-align:right}
+.rpr{flex:1.35;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(4px,1.1vh,9px)}.rsp.R .rpr{align-items:flex-end}
+.rpf{display:flex;align-items:center;gap:10px;position:relative}.rsp.R .rpf{flex-direction:row-reverse}
+.rav{width:clamp(34px,11vh,54px);height:clamp(34px,11vh,54px);border-radius:50%;object-fit:cover;flex:none;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;background:linear-gradient(135deg,#ff6bb5,#9b6bff);border:2px solid rgba(255,255,255,.55)}
+.rpn{min-width:0;line-height:1.2}.rpn b{font-size:clamp(14px,3.6vh,19px);word-break:break-word}.rrk{font-size:11px;opacity:.7;font-weight:700}
+.rcw{position:absolute;top:-26px;left:6px;width:34px;height:26px;opacity:0;transform:translateY(-30px) rotate(-25deg) scale(.4);pointer-events:none}.rsp.R .rcw{left:auto;right:6px}
+.rcw.on{animation:rsCrown .9s cubic-bezier(.3,1.5,.5,1) forwards,rsSway 2.4s ease-in-out .9s infinite}
+@keyframes rsCrown{0%{opacity:0;transform:translateY(-34px) rotate(-30deg) scale(.4)}60%{opacity:1;transform:translateY(3px) rotate(8deg) scale(1.15)}100%{opacity:1;transform:translateY(0) rotate(0) scale(1)}}
+@keyframes rsSway{0%,100%{transform:rotate(-5deg) translateY(0);filter:drop-shadow(0 0 4px rgba(255,211,77,.5))}50%{transform:rotate(5deg) translateY(-2px);filter:drop-shadow(0 0 10px rgba(255,211,77,.95))}}
+.rs4{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:100%;max-width:210px}.rs4 span{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.04em;background:rgba(255,255,255,.08)}.rs4 b{font-size:clamp(12px,2.8vh,15px)}
+.k3{color:#7fd0ff}.k1{color:#8dff9f}.k0{color:#ffc27a}.km{color:#ff7d8c}
+.rac{line-height:1.1}.rac b{font-size:clamp(18px,5.2vh,28px)}.rac small{display:block;font-size:10px;letter-spacing:.1em;opacity:.65;font-weight:700}
+.rmd{min-height:18px}
+.rbr{flex:.75;min-width:0;display:flex;padding-top:clamp(20px,5vh,30px)}
+.rbt{flex:1;position:relative;border-radius:14px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.rbf{position:absolute;left:0;right:0;bottom:0;height:0;border-radius:14px;background:linear-gradient(0deg,#8a4bff,#ff5fae 70%,#ffb3da);box-shadow:0 0 22px rgba(255,107,181,.55);transition:height 1.9s cubic-bezier(.22,1,.36,1);overflow:hidden}
+.rbf::after{content:'';position:absolute;left:0;right:0;top:-60%;height:60%;background:linear-gradient(0deg,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0));animation:rsShine 1.6s linear infinite}
+@keyframes rsShine{0%{transform:translateY(260%)}100%{transform:translateY(-60%)}}
+.rsp.lead .rbf{background:linear-gradient(0deg,#d98a00,#ffc83d 70%,#fff2a8);box-shadow:0 0 26px rgba(255,211,77,.65)}
+.rbl{position:absolute;left:50%;bottom:0;transform:translate(-50%,-6px);font-weight:900;font-size:clamp(13px,3.6vh,20px);white-space:nowrap;text-shadow:0 2px 6px rgba(0,0,0,.5);transition:bottom 1.9s cubic-bezier(.22,1,.36,1)}
+.rsp.lead .rbl{color:#ffe27a}
+.rsd{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,30px);margin:0 auto;padding:7px 18px;width:fit-content;max-width:100%;border-radius:14px;background:rgba(24,10,48,.95);box-shadow:0 0 0 1px rgba(255,255,255,.2),0 6px 22px rgba(0,0,0,.45);position:relative;z-index:3;opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s cubic-bezier(.2,1.3,.4,1)}.rsd.on{opacity:1;transform:none}
+.rdx{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;min-width:0}.rdx.r{align-items:flex-end}.rdx span{font-size:11px;opacity:.7;font-weight:700;max-width:26vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rdx b{font-size:clamp(15px,4vh,22px)}
+.rdm{display:flex;flex-direction:column;align-items:center;line-height:1.1;padding:0 4px}.rdm small{font-size:10px;letter-spacing:.14em;opacity:.7;font-weight:800}.rdm b{font-size:clamp(18px,5vh,28px);color:#ffe27a}
+.rss{position:absolute;inset:0;z-index:5;background:rgba(8,2,20,.88);display:flex}.rsw{margin:auto;width:min(96%,640px);max-height:96%;overflow:auto;padding:12px}
+.mcp{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;margin:4px 0;border-radius:99px;background:rgba(255,255,255,.07)}.mcp.self{background:rgba(255,107,181,.25);box-shadow:0 0 0 1px #ff8fc8}.mcp .pl{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-weight:900;flex:none}.mcp .mn{flex:1;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mcp .ma{font-size:12px;opacity:.75}.mcp .ms{min-width:78px;text-align:right}
+@media(max-height:360px){.rs4 span{padding:2px 7px}.rpf{gap:6px}}
+@media(max-height:420px){.rsg{height:min(56vh,330px)}}
+.rsg.n3 .rpi,.rsg.n4 .rpi{padding:8px 8px;gap:6px}
+.rsg.n3 .rpr,.rsg.n4 .rpr{flex:1.7;gap:3px}.rsg.n3 .rbr,.rsg.n4 .rbr{flex:.5}
+.rsg.n3 .rs4,.rsg.n4 .rs4{max-width:100%;gap:3px}.rsg.n3 .rs4 span,.rsg.n4 .rs4 span{padding:2px 6px;font-size:9px;gap:3px}.rsg.n3 .rs4 b,.rsg.n4 .rs4 b{font-size:11px}
+.rsg.n3 .rav,.rsg.n4 .rav{width:clamp(28px,9vh,40px);height:clamp(28px,9vh,40px);font-size:16px}
+.rsg.n3 .rac b,.rsg.n4 .rac b{font-size:clamp(15px,4.4vh,22px)}.rsg.n3 .rac small,.rsg.n4 .rac small{font-size:8px;letter-spacing:.04em}
+.rsg.n3 .rpf,.rsg.n4 .rpf{gap:6px}.rsg.n3 .rpn b,.rsg.n4 .rpn b{font-size:clamp(12px,3.2vh,16px)}
+.rsg.n4 .rbl{font-size:clamp(11px,3vh,15px)}
 </style></head><body><div id="iv"><div id="ivb"><video id="ivv" src="intro.mp4" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" preload="auto" playsinline webkit-playsinline disablepictureinpicture></video><div id="ivl"><div id="ivt"><i id="ivf"></i></div><div id="ivp">0%</div></div></div><div id="ivh">&#128263; tap for sound</div></div><div id="wn"><div class="wi">⚠</div><h2>WARNING</h2><p>This game has <b>flashing lights</b>, pulsing glows and fast-moving visuals. They can trigger <b>seizures</b> in people with photosensitive epilepsy, and may cause <b>eye strain, headaches, dizziness or eye twitching</b>.</p><p>If you have ever had a seizure, ask a doctor before playing. If you feel unwell at any point, stop playing right away. You can calm the effects down in Settings (Effect intensity).</p><button class="b" id="wk" disabled>Continue</button></div>
 <canvas id="c"></canvas><div id="mpb" onclick="mpc(0)"></div><div id="mp"></div><div id="vq"><div class="r"><b style="letter-spacing:.2em;flex:1">VOLUME</b><button class="b" onclick="vqClose()">Done</button></div><div>Music <span class="vmv"></span></div><input type="range" class="vmr" min="0" max="100" step="1" oninput="volIn('m',this.value)" onchange="volEnd('m')"><div>Effects <span class="vev"></span></div><input type="range" class="ver" min="0" max="100" step="1" oninput="volIn('e',this.value)" onchange="volEnd('e')"></div>
 <div class="s" id="sI" style="justify-content:center;align-items:center;text-align:center"><h1 id="ti" style="font-size:min(calc(var(--h)*.13),64px);white-space:nowrap">MUTAP SAGA</h1><p style="opacity:.7;letter-spacing:.3em">TAP TO ENTER</p><small style="opacity:.45">build 28 · auto connect, update spreader</small></div>
@@ -612,7 +666,7 @@ return out}
 async function stch(m,bf,r){const k=aK(m)+'|'+r;if(STR.k==k)return STR.b;STR.k='';STR.b=null;toast('Preparing audio…');try{const o=await wsola(bf,r,p=>{const e=$('#lb');if(e)e.style.width=Math.round(p*100)+'%'});STR.k=k;STR.b=o;return o}catch(e){return null}}
 const kyAt=(x,y)=>{if(y<=H*(1-S.h))return-1;const i=bt().findIndex(([a,w])=>x<a+w+3);return i<0?4:i};
 /* gameplay */
-async function play(m,rp){const mpg=MU.on&&MU.go;if(MU.on&&!MU.go&&!rp)return;MU.go=0;const md=rp?rp.mods:mpg?mdZ():mdM();if(!m.notes.length)return toast('Add some notes first');await au();spv();let bf=null;if(!m.demo){bf=await gb(m);if(!bf)return toast('Import music in the editor first');if(!m.dr){m.dr=dd(bf);sv()}}
+async function play(m,rp){const mpg=MU.on&&MU.go;if(MU.on&&!MU.go&&!rp)return;MU.go=0;const md=rp?rp.mods:mpg?muMd():mdM();if(!m.notes.length)return toast('Add some notes first');await au();spv();let bf=null;if(!m.demo){bf=await gb(m);if(!bf)return toast('Import music in the editor first');if(!m.dr){m.dr=dd(bf);sv()}}
 mpc(0);if(bf&&m.fxr&&m.fxr.length)await beBuild(bf,aK(m));const r=rt(md);let sb=bf,pq=1;if(bf&&Math.abs(r-1)>.001){if(md.nc||md.dc)pq=r;else{sb=await stch(m,bf,r)||bf;if(sb===bf)pq=r}}
 await lbg(m);bus.disconnect();nb();mt0=0;tstop();const o=mfx(m,md),t0=ac.currentTime+(mpg?muDelay():1.6);
 G={ck:{},m,n:m.notes.map(n=>({...n,t:n.t-(rp?rp.off:(m.off||0))/1000*r,s:0})),fx:[],ds:0,dtp:0,cw:-1e4,sc:0,c:0,mx:0,h:[0,0,0],ms:0,hits:0,r,t0,len:m.demo?m.len:bf.duration,w:o.w,dr:o.dr,mm:o.mm,cs:o.cs,tx:null,p:0,i:0,ln:-9,pn:0,sb:0,fq:(m.dr||[]).slice(),fj:0,he:[],rec:[],rp:rp||null,ri:0,md,off:rp?rp.off:(m.off||0),fr:m.fxr||[],be:bf?BE[aK(m)]||null:null,nw:-2,nT:0,hp:1,hd:md.ez?.6:md.ve?.3:md.hr?1.2:1,nof:!!(md.nf||md.ap||rp),fl:0,tk:{},es:0,e2:0,en:0,na:!!(md.ap||md.sl),ml:mlb(md)};G.ur=olRk(m)!='ranked';if(mpg){G.mp=1;G.nof=true}
@@ -1399,7 +1453,7 @@ function muFx(){const o=$('#mpx'),c=$('#mpxc');let res;MU.fxp=new Promise(r=>res
 function muEnter(){clearInterval(MU.rp);muFx();setTimeout(()=>{if(!MU.room)return;mode='mrm';show('#sRm');MU.slots.clear();muRoomScaffold();muRoomRender()},820)}
 function muShowRoom(){if(!MU.room)return muLobby();mode='mrm';show('#sRm');muRoomScaffold();muRoomRender();muChat('rcl',MU.rl)}
 function muRoomScaffold(){$('#sRm').innerHTML=`<div class="r"><div id="rmh" style="flex:1;min-width:0"></div><button class="b" onclick="muLeave()">← Leave</button></div>
-<div class="cols"><div class="lf"><div id="rmp" class="pgrid"></div><div id="rmm" class="oc"></div><div id="rmb" class="r"></div></div>
+<div class="cols"><div class="lf"><div id="rmp" class="pgrid"></div><div id="rmm" class="oc"></div><div id="rmd" class="oc"></div><div id="rmb" class="r"></div></div>
 <div class="rt"><div class="olh">ROOM CHAT</div><div class="cht"><div class="cl" id="rcl"></div><div class="cr"><input type="text" id="rci" maxlength="140" placeholder="Message the room…" onkeydown="if(event.key=='Enter')muSay('r')"><button class="b" onclick="muSay('r')">Send</button></div></div></div></div>`;muChat('rcl',MU.rl)}
 const muLocal=mp=>mp&&maps.find(m=>olNh(m)==mp.nh);
 function muCard(id,p){if(!MU.cards[id])MU.cards[id]=olApi('/api/users/'+id+'?brief=1',{ms:8000}).catch(()=>({name:p.n,country:p.cc,tp:0,rank:{},id}));return MU.cards[id]}
@@ -1408,9 +1462,10 @@ function muSlot(p){const el=document.createElement('div');el.className='ps scan'
 function muRoomRender(){const r=MU.room;if(!r)return;const me=MU.id,host=r.host==me,mp=r.map,mine=r.p.find(p=>p.u==me)||{},seen=new Set();
  $('#rmh').innerHTML=`<b style="font-size:18px">${esc(r.name)}</b> <span class="idb">CODE ${esc(r.code)}</span> ${r.pw?'🔒':''} <span class="olm">${r.p.length}/${r.max}${r.state=='play'?' · match in progress':''}</span>`;
  for(const p of r.p){seen.add(p.u);let s=MU.slots.get(p.u);if(!s){s=muSlot(p);MU.slots.set(p.u,s);$('#rmp').appendChild(s.el)}else if(!s.el.isConnected)$('#rmp').appendChild(s.el);
-  s.el.querySelector('.pst').innerHTML=`${p.h?'<span class="rkb">👑 HOST</span>':p.rd?'<span class="rkb">✔ READY</span>':'<span class="rkb pd">not ready</span>'}${mp&&!p.hs?' <span class="rkb pd">no mutap</span>':''}${host&&p.u!=me&&r.state!='play'?` <button class="b sm" onclick="muSend({t:'host',u:'${p.u}'})">Make host</button> <button class="b sm" onclick="muSend({t:'kick',u:'${p.u}'})">Kick</button>`:''}`}
+  s.el.querySelector('.pst').innerHTML=`${p.h?'<span class="rkb">👑 HOST</span>':p.rd?'<span class="rkb">✔ READY</span>':'<span class="rkb pd">not ready</span>'}${mp&&!p.hs?' <span class="rkb pd">no mutap</span>':''}${r.free&&p.mo&&p.mo.k.length?' '+muChips(p.mo):''}${host&&p.u!=me&&r.state!='play'?` <button class="b sm" onclick="muSend({t:'host',u:'${p.u}'})">Make host</button> <button class="b sm" onclick="muSend({t:'kick',u:'${p.u}'})">Kick</button>`:''}`}
  for(const[k,s]of MU.slots)if(!seen.has(k)){s.el.remove();MU.slots.delete(k)}
  const lm=mp&&muLocal(mp);
+ {const mo=r.free?mine.mo||{k:[],sp:1}:r.mods,pr=S.mpre||[];$('#rmd').innerHTML=`<div class="r" style="flex-wrap:nowrap;align-items:center;gap:8px"><div style="flex:1;min-width:0"><div class="olh" style="margin:0 0 4px">${r.free?'FREE MODS · EVERYONE PICKS THEIR OWN':'ROOM MODS · SAME FOR EVERYONE'}</div><div>${muChips(mo)}</div></div>${host&&r.state!='play'?`<button class="b${r.free?' on':''}" onclick="muSend({t:'rmods',free:${!r.free}})">🎛 Free Mods ${r.free?'ON':'OFF'}</button>`:''}${r.state!='play'&&(r.free||host)?`<button class="b pr" onclick="mmOpen('${r.free?'me':'room'}')">${r.free?'My mods':'Room mods'}</button>`:''}</div>${r.free&&r.state!='play'?`<div class="mmpr" style="margin-top:6px"><span class="olm">Quick:</span><span class="mmch" onclick="mmQuick(-1)">No mods</span>${pr.map((q,i)=>`<span class="mmch" onclick="mmQuick(${i})">${esc(q.n)}</span>`).join('')}</div>`:''}`}
  $('#rmm').innerHTML=!mp?(host?'<div>No mutap picked yet.</div><button class="b pr" onclick="olBrowse(1)">🎵 Choose a mutap</button>':'<div class="olm">Waiting for the host to pick a mutap…</div>'):`<div><b>${esc(mp.name)}</b> <span class="idb">#${mp.id}</span> [${esc(mp.dn)}] <span style="color:${fcol(mp.sr)}">★${mp.sr}</span></div><div class="olm">${mp.art?'🎤 '+esc(mp.art)+' · ':''}by ${esc(mp.by)} · ${fl(mp.len)} · ${mp.n} notes${mp.status=='pending'?' · pending':''}</div>${lm?'<div style="color:#7bffb2">✔ You have this mutap</div>':`<button class="b pr" onclick="olDl('${mp.id}',this)">⬇ Download this mutap (#${mp.id})</button>`}${host&&r.state!='play'?'<button class="b" onclick="olBrowse(1)">Change mutap</button>':''}`;
  $('#rmb').innerHTML=r.state=='play'?'<div class="olm">A match is in progress…</div>':host?`<button class="b pr" style="flex:1" ${mp&&lm?'':'disabled'} onclick="muSend({t:'start'})">▶ Start match</button>`:`<button class="b${mine.rd?' on':''}" style="flex:1" ${lm?'':'disabled'} onclick="muSend({t:'ready',v:${!mine.rd}})">${mine.rd?'✔ Ready (tap to cancel)':'Ready'}</button>`}
 function muHas(){const r=MU.room;if(!r)return;const k=r.map?r.map.nh+':'+(muLocal(r.map)?1:0):'';if(k==MU.hs)return;MU.hs=k;if(r.map)muSend({t:'has',v:!!muLocal(r.map)})}
@@ -1420,15 +1475,22 @@ function muLeave(){muSend({t:'leave'});MU.room=null;MU.on=0;MU.pl=0;muLobby()}
 /* ---------- multiplayer: the match ---------- */
 const mdZ=()=>{const o={};for(const[k]of MODS)o[k]=0;o.sp=1;o.r=1;return o};
 const muDelay=()=>Math.max(.5,(MU.at-svNow())/1000);
-async function muStart(m){MU.at=m.at;MU.map=m.map;const lm=muLocal(m.map);if(!lm){toast('You do not have this mutap, download it first');muSend({t:'quit'});return}
+async function muStart(m){MU.at=m.at;MU.map=m.map;MU.smods=m.mods||{};const lm=muLocal(m.map);if(!lm){toast('You do not have this mutap, download it first');muSend({t:'quit'});return}
  MU.sc=[];MU.lu=0;MU.pl=1;MU.res=null;MU.go=1;try{await play(lm)}catch(e){MU.go=0;MU.pl=0;toast('Could not start: '+(e&&e.message||'error'),5000);muSend({t:'quit'});muShowRoom()}}
+const muAvImg=u=>{MU.avi=MU.avi||{};if(!(u in MU.avi)){MU.avi[u]=null;const p=(MU.room&&MU.room.p.find(q=>q.u==u))||{n:'',cc:''};muCard(u,p).then(c=>{if(c&&c.avatar){const im=new Image();im.onload=()=>{MU.avi[u]=im};im.src=c.avatar}}).catch(()=>{})}return MU.avi[u]};
 function muHud(now,u){const g=G,t=performance.now();
  if(t-MU.lu>220&&now>-.5){MU.lu=t;const tot=g.hits+g.ms,acc=tot?(g.h[0]*300+g.h[1]*100+g.h[2]*30)/(tot*300)*100:100;muSend({t:'up',sc:gsc(g),acc,c:g.c,p:Math.max(0,Math.min(1,now/g.len)),h:g.h,ms:g.ms,mx:g.mx})}
  const my=gsc(g);let L=(MU.sc||[]).map(x=>({...x}));if(!L.length&&MU.room)L=MU.room.p.map(p=>({u:p.u,n:p.n,cc:p.cc,sc:0}));const me=L.find(x=>x.u==MU.id);if(me)me.sc=Math.max(me.sc||0,my);L.sort((a,b)=>b.sc-a.sc);
- const fs=Math.max(11,u*.032),rw=Math.min(W*.34,u*.66),x0=W-rw-10,y0=56,rh=fs*1.55;X.save();X.textBaseline='middle';X.textAlign='left';
- X.fillStyle='rgba(16,6,34,.62)';X.fillRect(x0-6,y0,rw+12,rh*Math.min(L.length,8)+8);
- L.slice(0,8).forEach((p,i)=>{const y=y0+4+i*rh+rh/2,self=p.u==MU.id;if(self){X.fillStyle='rgba(255,255,255,.16)';X.fillRect(x0-4,y-rh/2,rw+8,rh)}
-  X.fillStyle=p.d?'#888':self?'#fff':'#e7dcff';X.font=`${self?800:600} ${fs}px system-ui`;X.textAlign='left';X.fillText((i+1)+'  '+(p.cc||'')+'  '+String(p.n||'').slice(0,12),x0,y);X.textAlign='right';X.fillText(Math.floor(p.sc||0).toLocaleString(),x0+rw,y)});
+ const N=Math.min(L.length,8),fs=Math.max(11,u*.03),rh=fs*2.15,gp=rh*.16,rw=Math.min(W*.31,u*.66),x0=W-rw-10,y0=56,tn=performance.now(),dt=Math.min(.1,(tn-(MU.hl||tn))/1000);MU.hl=tn;MU.hy=MU.hy||{};
+ X.save();X.textBaseline='middle';
+ const cap=(x,y,w,h)=>{X.beginPath();X.arc(x+h/2,y+h/2,h/2,Math.PI/2,Math.PI*1.5);X.arc(x+w-h/2,y+h/2,h/2,-Math.PI/2,Math.PI/2);X.closePath()},PC=['#ffd34d','#d8dde8','#e0955a'];
+ L.slice(0,N).forEach((p,i)=>{const ty=y0+i*(rh+gp);let cy=MU.hy[p.u];cy=cy==null?ty:cy+(ty-cy)*Math.min(1,dt*12);MU.hy[p.u]=cy;const self=p.u==MU.id,dead=!!p.d;
+  cap(x0,cy,rw,rh);X.fillStyle=self?'rgba(150,40,110,.72)':'rgba(16,6,34,.7)';X.fill();X.lineWidth=self?2:1;X.strokeStyle=self?'#ff8fc8':'rgba(255,255,255,.18)';X.stroke();
+  const pr=rh*.36,pcx=x0+rh*.5,cyy=cy+rh/2;X.beginPath();X.arc(pcx,cyy,pr,0,7);X.fillStyle=i<3?PC[i]:'rgba(255,255,255,.16)';X.fill();X.fillStyle=i<3?'#2a1038':'#fff';X.font=`900 ${fs*.95}px system-ui`;X.textAlign='center';X.fillText(i+1,pcx,cyy+.5);
+  const ar=rh*.4,acx=x0+rh*1.45,im=muAvImg(p.u);X.save();X.beginPath();X.arc(acx,cyy,ar,0,7);X.clip();if(im){X.drawImage(im,acx-ar,cyy-ar,ar*2,ar*2)}else{const g=X.createLinearGradient(acx-ar,cyy-ar,acx+ar,cyy+ar);g.addColorStop(0,'#ff6bb5');g.addColorStop(1,'#9b6bff');X.fillStyle=g;X.fillRect(acx-ar,cyy-ar,ar*2,ar*2);X.fillStyle='#fff';X.font=`900 ${fs}px system-ui`;X.fillText(String(p.n||'?').charAt(0).toUpperCase(),acx,cyy+.5)}X.restore();
+  X.beginPath();X.arc(acx,cyy,ar,0,7);X.lineWidth=1.5;X.strokeStyle=dead?'#777':'rgba(255,255,255,.7)';X.stroke();
+  const sc=Math.floor(p.sc||0).toLocaleString(),nx=x0+rh*2.05;X.textAlign='right';X.font=`800 ${fs}px system-ui`;X.fillStyle=dead?'#888':'#fff';X.fillText(sc,x0+rw-rh*.5,cyy+.5);const sw=X.measureText(sc).width;
+  X.textAlign='left';X.font=`${self?800:600} ${fs}px system-ui`;let nm=String(p.n||'');const mw=x0+rw-rh*.5-sw-nx-6;while(nm.length>1&&X.measureText(nm).width>mw)nm=nm.slice(0,-1);X.fillStyle=dead?'#888':self?'#fff':'#e7dcff';X.fillText(nm,nx,cyy+.5)});
  X.restore();
  if(now<-.05){X.save();X.textAlign='center';X.textBaseline='middle';X.fillStyle='#fff';X.strokeStyle='rgba(18,4,40,.7)';X.lineWidth=u*.014;X.font=`800 ${u*.2}px system-ui`;const n=Math.ceil(-now);X.strokeText(n,W/2,H*.32);X.fillText(n,W/2,H*.32);X.font=`800 ${u*.045}px system-ui`;X.fillText(MU.map?MU.map.name:'',W/2,H*.32+u*.17);X.restore()}}
 function muFin(){const g=G,tot=g.h[0]+g.h[1]+g.h[2]+g.ms,acc=tot?(g.h[0]*300+g.h[1]*100+g.h[2]*30)/(tot*300)*100:100;MU.my={sc:gsc(g),acc,mx:g.mx,h:g.h.slice(),ms:g.ms};muSend({t:'fin',...MU.my});MU.pl=0;mode='mrs';show('#sRs');muResHtml(null)}
@@ -1436,11 +1498,69 @@ function muQuit(){muSend({t:'quit'});stp();MU.pl=0;MU.go=0;muShowRoom()}
 function muResults(m){MU.res=m;MU.pl=0;if(mode=='play'&&G&&G.mp){stp()}if(!MU.room)return;mode='mrs';show('#sRs');muResHtml(m)}
 function muResHtml(m){const el=$('#sRs'),my=MU.my;
  if(!m){el.innerHTML=`<div class="r"><h1 style="font-size:20px;flex:1">FINISHED</h1></div><div class="oc" style="text-align:center"><div style="font-size:40px;font-weight:900">${Math.floor(my.sc).toLocaleString()}</div><div class="olm">${my.acc.toFixed(2)}% · max combo ${my.mx} · 300×${my.h[0]} · 100×${my.h[1]} · 30×${my.h[2]} · miss ${my.ms}</div><div class="olm" style="margin-top:10px">Waiting for the other players to finish…</div></div>`;return}
- el.innerHTML=`<div class="r"><h1 style="font-size:20px;flex:1">RESULTS</h1><button class="b" onclick="muShowRoom()">← Back to room</button></div><div class="olm">${esc((m.map&&m.map.name)||'')} ${m.map?'['+esc(m.map.dn)+']':''} · scores are out of 500,000 (gapped) so every device compares fairly</div><div class="olist">${m.r.map(x=>`<div class="oc mr${x.u==MU.id?' selfrow':''}"><div style="font-size:22px;font-weight:900;width:40px">${x.dnf?'—':x.rank==1?'🥇':x.rank==2?'🥈':x.rank==3?'🥉':'#'+x.rank}</div><div class="mt"><b>${esc(x.n)}</b> ${olFl(x.cc)}<div class="su">${x.dnf?'left the match':x.acc.toFixed(2)+'% · max combo '+x.mx+' · miss '+x.ms}</div></div><div style="font-size:20px;font-weight:900">${x.sc.toLocaleString()}</div></div>`).join('')}</div>`}
+ muRes2(m)}
 
 /* the little online card on the profile screen */
 function olProf(){if(!olIn()||!S.on.me)return`<div class="oc"><div class="olm">${olU()?'Log in on the 🌐 Online screen to rank your TP on the website.':'Tap 🌐 Online to log in and rank your TP on the website.'}</div></div>`;const m=S.on.me,rk=m.rank||{};
  return`<div class="oc"><div class="r" style="flex-wrap:nowrap;gap:12px">${olAv(m)}<div style="flex:1;min-width:0"><b>${esc(m.name)}</b> ${olFl(m.country)} <span class="idb">UID #${esc(m.id)}</span><div class="olm" style="white-space:pre-wrap">${esc(m.bio||'')}</div><div class="olm">Ranked TP ${(m.tp||0).toFixed(2)} · global ${rk.tp?'#'+rk.tp:'—'} · country ${rk.cc?'#'+rk.cc:'—'}</div></div></div></div>`}
+
+/* ===================== MULTIPLAYER: mods, Free Mods, mod presets, round results ===================== */
+const muMk=e=>{const md={};for(const k of(e&&e.k)||[])md[k]=1;md.sp=+(e&&e.sp)||1;md.r=md.dt||md.nc?1.8:md.dc?.75:md.cv?md.sp:1;return md};
+/* the mods this player uses in the match that just started (the server decided: room mods, or the player's own when Free Mods is on) */
+const muMd=()=>{const o=mdZ(),m=muMk((MU.smods||{})[MU.id]);for(const[k]of MODS)if(m[k])o[k]=1;o.sp=m.sp;o.r=m.r;return o};
+const muModTxt=e=>mlb(muMk(e))||'No mods';
+const muChips=e=>{const t=mlb(muMk(e));return t?t.split(' ').map(x=>`<span class="mmk">${esc(x)}</span>`).join(''):'<span class="mmk no">No mods</span>'};
+
+/* ---- mod picker (room mods for the host, own mods when Free Mods is on) + custom presets ---- */
+const MM={s:'me',k:[],sp:1};
+function mmOpen(sc){const r=MU.room;if(!r||r.state=='play')return;MM.s=sc;const e=sc=='room'?r.mods:((r.p.find(p=>p.u==MU.id)||{}).mo)||{k:[],sp:1};MM.k=[...(e.k||[])];MM.sp=e.sp||1;
+ const old=$('#mmp');if(old)old.remove();const el=document.createElement('div');el.id='mmp';el.className='mmo';
+ const H3=[['DIFFICULTY INCREASE','harder, bigger score cap',1],['DIFFICULTY DECREASE','easier',2],['CONVERSION','speed',3]];
+ el.innerHTML=`<div class="mmw"><div class="r" style="flex-wrap:nowrap;align-items:center"><b style="letter-spacing:.18em;flex:1">${sc=='room'?'ROOM MODS':'MY MODS'}</b><span id="mmm" class="olm"></span><button class="b" onclick="mmReset()">Reset</button><button class="b pr" onclick="mmDone()">Done</button></div><div class="mmpr" id="mmpr"></div><div class="mmg">${H3.map(([h,t,g])=>`<div class="mgp"><div class="mh"><span>${h}</span><span>${t}</span></div>${MODS.filter(q=>q[2]==g).map(([k,n,,d])=>`<button class="mmc" data-k="${k}" onclick="mmTg('${k}')"><b>${n}</b><small>${d}</small></button>`).join('')}${g==3?`<div class="mmc sp"><div class="r" style="flex-wrap:nowrap"><input type="range" min="0.5" max="2" step="0.05" value="${MM.sp}" oninput="mmSp(this.value)"><b id="mmsp"></b></div></div>`:''}</div>`).join('')}</div></div>`;
+ document.body.appendChild(el);mmPre();mmUp();requestAnimationFrame(()=>el.classList.add('in'))}
+function mmTg(k){const i=MM.k.indexOf(k);if(i>=0)MM.k.splice(i,1);else{MM.k=MM.k.filter(o=>!mcf(k,o));MM.k.push(k)}mmUp()}
+function mmSp(v){MM.sp=+v;if(!MM.k.includes('cv'))mmTg('cv');else mmUp()}
+function mmReset(){MM.k=[];MM.sp=1;const s=document.querySelector('#mmp input[type=range]');if(s)s.value=1;mmUp()}
+function mmUp(){document.querySelectorAll('#mmp .mmc[data-k]').forEach(e=>e.classList.toggle('m1',MM.k.includes(e.dataset.k)));const md=muMk(MM),z=$('#mmm'),v=$('#mmsp');if(v)v.textContent=(+MM.sp).toFixed(2)+'×';if(z)z.textContent=(mlb(md)||'No mods')+' · max score '+(ginc(md)?'1,000,000':'500,000')+(rt(md)!=1?' · speed ×'+rt(md).toFixed(2):'')}
+function mmDone(){muSend({t:MM.s=='room'?'rmods':'pmods',mods:{k:MM.k,sp:MM.sp}});mmClose()}
+function mmClose(){const e=$('#mmp');if(!e)return;e.classList.remove('in');setTimeout(()=>e.remove(),250)}
+function mmPre(){const e=$('#mmpr');if(!e)return;S.mpre=S.mpre||[];e.innerHTML=`<span class="olh" style="margin:0">PRESETS</span>${S.mpre.map((p,i)=>`<span class="mmch" onclick="mmApply(${i})">${esc(p.n)} <small>${esc(muModTxt(p))}</small> <i onclick="event.stopPropagation();mmDel(${i})">✕</i></span>`).join('')||'<span class="olm">none yet: pick mods, name them, press Save</span>'}<input id="mmn" type="text" maxlength="14" placeholder="Preset name"><button class="b" onclick="mmSave()">💾 Save</button>`}
+function mmSave(){const n=(($('#mmn')||{}).value||'').trim().slice(0,14);if(!n)return toast('Type a name for the preset');if(!MM.k.length)return toast('Pick some mods first');S.mpre=S.mpre||[];const i=S.mpre.findIndex(p=>p.n.toLowerCase()==n.toLowerCase()),o={n,k:[...MM.k],sp:MM.sp};if(i>=0)S.mpre[i]=o;else{if(S.mpre.length>=12)return toast('Up to 12 presets. Delete one first');S.mpre.push(o)}sv();mmPre();toast('Saved preset '+n)}
+const mmOk=p=>{const k=[];for(const x of p.k||[])if(MODS.some(q=>q[0]==x&&q[2]>0)&&!k.some(o=>mcf(x,o)))k.push(x);return{k,sp:k.includes('cv')?+p.sp||1:1}};
+function mmApply(i){const p=(S.mpre||[])[i];if(!p)return;const o=mmOk(p);MM.k=o.k;MM.sp=o.sp;const s=document.querySelector('#mmp input[type=range]');if(s)s.value=MM.sp;mmUp();toast('Preset '+p.n)}
+function mmDel(i){(S.mpre||[]).splice(i,1);sv();mmPre()}
+/* one tap in the room: use a preset as my mods (Free Mods) */
+function mmQuick(i){const p=i<0?{k:[],sp:1}:(S.mpre||[])[i];if(!p)return;muSend({t:'pmods',mods:mmOk(p)})}
+
+/* ---- the round results ---- */
+const RS_CROWN='<svg viewBox="0 0 48 36"><defs><linearGradient id="rcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2a8"/><stop offset="1" stop-color="#ffb11f"/></linearGradient></defs><path d="M5 30 L2 9 L14 18 L24 4 L34 18 L46 9 L43 30 Z" fill="url(#rcg)" stroke="#a86400" stroke-width="2" stroke-linejoin="round"/><circle cx="2" cy="9" r="3" fill="#fff2a8"/><circle cx="24" cy="4" r="3" fill="#fff2a8"/><circle cx="46" cy="9" r="3" fill="#fff2a8"/></svg>';
+const rsN=n=>Math.floor(n).toLocaleString();
+function muRes2(m){const el=$('#sRs'),key=MU.rsk=(MU.rsk||0)+1,all=m.r.slice();let sh=all.slice(0,4);
+ if(all.length>4){const me=all.find(x=>x.u==MU.id);if(me&&!sh.includes(me))sh[3]=me}
+ const mi=sh.findIndex(x=>x.u==MU.id);if(mi>0)sh.unshift(sh.splice(mi,1)[0]);
+ const mx=Math.max(1,...sh.map(x=>x.sc)),lead=all.length>1&&!all[0].dnf&&all[0].sc>all[1].sc?all[0]:null,n=sh.length;
+ const half=n/2,pan=(x,i)=>{const side=i<half?'L':'R',isL=lead&&x.u==lead.u,md=x.mods||{k:[],sp:1};
+  return`<div class="rsc"><div class="rsp ${side}${isL?' lead':''}" data-u="${esc(x.u)}"><div class="rpi"><div class="rpr"><div class="rpf"><div class="rcw">${isL?RS_CROWN:''}</div><div class="rav" id="rav${esc(x.u)}">${esc(String(x.n||'?').charAt(0).toUpperCase())}</div><div class="rpn"><b>${esc(x.n)}</b> ${olFl(x.cc)}<div class="rrk">${x.dnf?'left the match':'#'+x.rank}${x.u==MU.id?' · YOU':''}</div></div></div>
+<div class="rs4"><span class="k3">300<b data-cu="${x.h[0]}">0</b></span><span class="k1">100<b data-cu="${x.h[1]}">0</b></span><span class="k0">30<b data-cu="${x.h[2]}">0</b></span><span class="km">Miss<b data-cu="${x.ms}">0</b></span></div>
+<div class="rac"><b data-cu="${x.acc}" data-f="a">0.00%</b><small>ACCURACY · MAX COMBO ${x.mx}</small></div><div class="rmd">${muChips(md)}</div></div>
+<div class="rbr"><div class="rbt"><div class="rbf"></div><div class="rbl"><span data-cu="${x.sc}">0</span></div></div></div></div></div></div>`};
+ const A=sh.filter(x=>x.rank<=2),dif=all.length>1?Math.abs(all[0].sc-all[1].sc):0;
+ el.className=el.className.replace(/\brsshow\b/g,'').trim();
+ el.innerHTML=`<div class="r rsh"><div class="rst"><b>RESULTS</b> <span class="olm">${esc((m.map&&m.map.name)||'')} ${m.map?'['+esc(m.map.dn)+']':''}</span></div>${all.length>2?'<button class="b" onclick="muStands()">Standings</button>':''}<button class="b" onclick="muShowRoom()">← Back to room</button></div>
+<div class="rsg n${n}" id="rsg" style="--n:${n}">${sh.map(pan).join('')}</div>
+${A.length==2?`<div class="rsd" id="rsd"><div class="rdx"><span>${esc(A[0].n)}</span><b>${rsN(A[0].sc)}</b></div><div class="rdm"><small>${dif?'DIFFERENCE':'TIE'}</small><b id="rdv" data-v="${dif}">${dif?'0':'0'}</b>${dif?`<small>${esc(all[0].n)} leads</small>`:''}</div><div class="rdx r"><span>${esc(A[1].n)}</span><b>${rsN(A[1].sc)}</b></div></div>`:''}`;
+ sh.forEach(x=>{muCard(x.u,x).then(c=>{const e=document.getElementById('rav'+x.u);if(e&&MU.rsk==key&&c&&c.avatar)e.outerHTML=olAv(c,'rav')})});
+ const ok=()=>MU.rsk==key&&mode=='mrs'&&document.getElementById('rsg'),ps=[...el.querySelectorAll('.rsp')],RMO=matchMedia('(prefers-reduced-motion: reduce)').matches,T0=RMO?0:1560+(n-1)*140;
+ if(!RMO)ps.forEach((p,i)=>{p.style.animationDelay=(i*.14)+'s';p.classList.add('drop')});
+ const fin=()=>{if(!ok())return;el.querySelectorAll('[data-cu]').forEach(c=>{const v=+c.dataset.cu;c.textContent=c.dataset.f=='a'?v.toFixed(2)+'%':rsN(v)});const dv=$('#rdv');if(dv)dv.textContent=rsN(+dv.dataset.v);
+  const d=$('#rsd');if(d)d.classList.add('on');const cw=el.querySelector('.rsp.lead .rcw');if(cw)setTimeout(()=>cw.classList.add('on'),RMO?0:350);MU.rsDone=key};
+ const bars=()=>{if(!ok())return;el.classList.add('rsshow');ps.forEach((p,i)=>{const r=sh[i].sc/mx;p.querySelector('.rbf').style.height=(r*100)+'%';p.querySelector('.rbl').style.bottom=(r*100)+'%'});
+  if(RMO)return fin();const t0=performance.now(),D=1900,cu=[...el.querySelectorAll('[data-cu]')];
+  const tick=t=>{if(!ok())return;const q=Math.min(1,(t-t0)/D),e=1-Math.pow(1-q,3);cu.forEach(c=>{const v=+c.dataset.cu;c.textContent=c.dataset.f=='a'?(v*e).toFixed(2)+'%':rsN(v*e)});if(q<1)requestAnimationFrame(tick);else fin()};requestAnimationFrame(tick)};
+ setTimeout(()=>{if(!ok())return;ps.forEach(p=>{p.classList.remove('drop');p.classList.add('big')})},T0);
+ setTimeout(bars,T0+520)}
+function muStands(){const m=MU.res,el=$('#sRs');if(!m)return;const old=$('#rss');if(old)return old.remove();const d=document.createElement('div');d.id='rss';d.className='rss';
+ d.innerHTML=`<div class="rsw"><div class="r"><b style="flex:1;letter-spacing:.16em">STANDINGS</b><button class="b" onclick="muStands()">Close</button></div><div class="olist">${m.r.map(x=>`<div class="mcp${x.u==MU.id?' self':''}"><span class="pl">${x.dnf?'—':x.rank}</span><span class="mn">${esc(x.n)} ${olFl(x.cc)}</span><span class="mmd">${muChips(x.mods||{k:[]})}</span><span class="ma">${x.dnf?'left':x.acc.toFixed(2)+'%'}</span><b class="ms">${rsN(x.sc)}</b></div>`).join('')}</div></div>`;el.appendChild(d)}
 
 /* ===================== UPDATES: Update Available popup, Find Update ===================== */
 const BUILD=28,UPD_REPO='https://github.com/Daneyxxxx/Mutap-Saga',UPD={later:0,pend:null,busy:0,open:0,dl:0,last:0,repo:''};

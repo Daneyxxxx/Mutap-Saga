@@ -97,7 +97,8 @@ Your Music. Your Rhythm. Your Saga.
 - **Publisher / Project Label:** MiyukaDaneyz Project Entertainment
 - **Lead Creator:** Daneyxxxx
 - **Icon Artist:** gingeruh
-- **Default Hitsounds:** *[Add credit or source link for your custom/CC0 hitsounds here]*
+- **Default Hitsounds:** *[MiyukaDaneyz]*
+- **Community Manager:** natsuki-osk
 
 ---
 

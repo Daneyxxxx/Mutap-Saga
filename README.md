@@ -111,3 +111,10 @@ Your Music. Your Rhythm. Your Saga.
 
 🌐 **Website:** [Mutap](https://mutapsagamstk.freesrv.com)
 
+---
+
+<img width="2048" height="2048" alt="69106" src="https://github.com/user-attachments/assets/228611dc-ef1c-461a-a5e2-a5a08897adac" />
+
+Made with Love by MSTK. Gaming Development
+- **Logo Artist:** gingeruh
+

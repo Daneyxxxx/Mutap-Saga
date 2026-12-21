@@ -69,3 +69,44 @@ Create. Play. Compete. Connect.
 Your Music. Your Rhythm. Your Saga.
 
 </p>
+
+
+# 🎵 Mutap Saga
+
+**Your Music. Your Rhythm. Your Saga.**
+
+**Mutap Saga** is a cross-platform rhythm game developed by **MSTK Gaming Development** under **MiyukaDaneyz Project Entertainment**. Tap circles in sync with the beat, map your own songs (**Mutaps**), save replays, and compete with friends in live multiplayer rooms.
+
+---
+
+## ✨ Core Features
+
+- **🎮 Rhythm Gameplay:** Hit circles on time with the music to build accuracy and high scores.
+- **🎼 Custom Songs (Mutaps):** Import, export, search, and organize your personal song library.
+- **🛠️ Built-In Map Editor:** Place notes and configure BPM and timing points directly in-game.
+- **📝 Lyrics Support:** Follow along with dedicated lyrics mode while playing.
+- **🔄 Replays:** Record, save, and rewatch your past gameplay runs.
+- **🌐 Online Multiplayer:** Join rooms, chat globally or in lobbies, and compare match results.
+- **💻 Multi-Platform:** Built for Android, Windows, and macOS with automatic update checks.
+
+---
+
+## 🎨 Credits
+
+- **Developer:** MSTK Gaming Development
+- **Publisher / Project Label:** MiyukaDaneyz Project Entertainment
+- **Lead Creator:** Daneyxxxx
+- **Icon Artist:** gingeruh
+- **Default Hitsounds:** *[Add credit or source link for your custom/CC0 hitsounds here]*
+
+---
+
+## 📄 License & Asset Notice
+
+- **Source Code:** Licensed under the [MIT License](LICENSE) — © 2026 **MSTK Gaming Development** / **MiyukaDaneyz Project Entertainment**.
+- **Art, Video & Audio Assets:** The MIT License applies **only to the original source code**. Game icons (by `gingeruh`), video media (`intro.mp4`), custom hitsounds, and user-created Mutaps/songs remain the property of their respective creators and may not be redistributed without permission.
+
+---
+
+🌐 **Website:** [https://freesrv.com](https://mutapsagamstk.freesrv.com)
+

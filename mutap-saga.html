@@ -251,20 +251,102 @@ html.short .oc{padding:8px 10px;gap:6px}html.short .oav{width:48px;height:48px;f
 .rsg.n3 .rac b,.rsg.n4 .rac b{font-size:clamp(15px,4.4vh,22px)}.rsg.n3 .rac small,.rsg.n4 .rac small{font-size:8px;letter-spacing:.04em}
 .rsg.n3 .rpf,.rsg.n4 .rpf{gap:6px}.rsg.n3 .rpn b,.rsg.n4 .rpn b{font-size:clamp(12px,3.2vh,16px)}
 .rsg.n4 .rbl{font-size:clamp(11px,3vh,15px)}
+/* ===== build 30: song loading screen ===== */
+#lxs{position:fixed;inset:0;z-index:79}
+#lxk{position:fixed;z-index:80;box-sizing:border-box;background:rgba(217,84,90,.34);border:1px solid #d9545a;border-left:4px solid #d9545a;border-radius:16px;overflow:hidden;box-shadow:0 10px 44px rgba(0,0,0,.55);
+ transition:left .56s cubic-bezier(.7,0,.2,1),top .56s cubic-bezier(.7,0,.2,1),width .56s cubic-bezier(.7,0,.2,1),height .56s cubic-bezier(.7,0,.2,1),border-radius .56s,background-color .56s,border-color .4s,opacity .4s}
+#lxk .lxi{position:absolute;left:0;top:0;right:0;display:flex;align-items:center;gap:10px;padding:11px 14px;transition:opacity .22s;color:#fff}
+#lxk .lxi .st{flex:1;min-width:0}#lxk .lxi .tt{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#lxk .lxi .su{font-size:12px;opacity:.7;margin-top:2px}
+#lxk.ex{border-radius:0;background:#2a1148;border-color:transparent}#lxk.ex .lxi{opacity:0}
+#lxk.fo{opacity:0}
+#sL{padding:0!important;overflow:hidden;background:linear-gradient(135deg,#2a1148,#6a2a86 55%,#b04a8a);--cd:min(calc(var(--h)*.2),84px);--lbr:.6}
+#sL.on{animation:none}
+#lbx{position:absolute;inset:-30px;background:center/cover no-repeat;filter:blur(16px) brightness(var(--lbr));opacity:0;transition:opacity .8s,filter .25s;transform:scale(1.05)}
+#lbx.rd{opacity:1}
+#lbv{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 42% 46%,rgba(8,2,18,0) 22%,rgba(8,2,18,.55) 100%),linear-gradient(0deg,rgba(8,2,18,.62),rgba(8,2,18,0) 40%)}
+#lmt,#lst,#lbt,#lbk{opacity:0}
+#sL.in #lmt,#sL.in #lst,#sL.in #lbt,#sL.in #lbk{opacity:1}
+#lmt{position:absolute;left:5%;top:35%;right:calc(4% + min(38%,300px) + 18px);transform:translateY(16px);transition:opacity .6s .12s,transform .7s .12s cubic-bezier(.22,1,.36,1)}
+#sL.in #lmt{transform:none}
+#lt{font-size:min(calc(var(--h)*.058),24px);letter-spacing:.05em;font-weight:800;margin:0;line-height:1.18;text-shadow:0 2px 14px rgba(0,0,0,.65);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+#lar{font-size:min(calc(var(--h)*.04),16px);opacity:.88;margin-top:6px;text-shadow:0 1px 10px rgba(0,0,0,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lst{position:absolute;right:4%;top:50%;width:min(38%,300px);box-sizing:border-box;padding:12px 14px;border-radius:18px;background:rgba(14,8,26,.58);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+ display:flex;flex-direction:column;gap:7px;font-size:13px;transform:translateY(-46%);transition:opacity .6s .28s,transform .7s .28s cubic-bezier(.22,1,.36,1)}
+#sL.in #lst{transform:translateY(-50%)}
+#lst .lsh{font-size:11px;letter-spacing:.24em;opacity:.6;font-weight:700}
+#lst .r{gap:8px}#lst input[type=range]{min-width:0}
+#lst .lhn{opacity:.55;font-size:11px;line-height:1.3}
+#lbt{position:absolute;left:calc(5% + var(--cd) + 16px);bottom:9%;height:var(--cd);display:flex;flex-direction:column;justify-content:center;gap:5px;transition:opacity .6s .45s;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+#lbt .lbr{display:flex;align-items:baseline;gap:7px;font-size:min(calc(var(--h)*.036),14px)}
+#ldu{font-weight:800;font-size:min(calc(var(--h)*.05),20px);letter-spacing:.04em}#lbt .lbs{opacity:.5}#ldn{opacity:.85}
+#lbt .lbk2{opacity:.6;font-size:.82em;letter-spacing:.12em;text-transform:uppercase}#lbt b{font-weight:700}
+#ls2{font-size:11px;opacity:.55;min-height:13px}
+#lbk{position:absolute;right:4%;top:max(14px,env(safe-area-inset-top));padding:8px 14px;background:rgba(14,8,26,.5);transition:opacity .5s .3s}
+#lbw,#lg{display:none}
+#lci{position:absolute;left:5%;top:9%;width:var(--cd);height:var(--cd);pointer-events:none;opacity:1!important;transition:top .9s cubic-bezier(.65,0,.35,1)}
+#lci.dn{top:calc(100% - var(--cd) - 9%)}
+#lcr{--g:0;width:100%;height:100%;box-sizing:border-box;border-radius:50%;border:max(3px,calc(var(--cd)*.06)) solid rgba(255,255,255,.95);background:radial-gradient(circle at 50% 50%,rgba(255,130,200,.22),rgba(255,90,170,.08) 70%,transparent);
+ box-shadow:0 0 calc(14px + var(--g)*26px) rgba(255,110,190,calc(.45 + var(--g)*.5)),inset 0 0 calc(10px + var(--g)*14px) rgba(255,140,220,.6);opacity:0;transform:scale(.25)}
+#lci.a #lcr{opacity:1;transform:scale(1);transition:transform .65s cubic-bezier(.34,1.56,.64,1),opacity .3s}
+#lci.a #lcr[style*="transform"]{transition:none}
+@media(prefers-reduced-motion:reduce){#lxk,#lbx,#lmt,#lst,#lbt,#lci{transition:none}}
+
+/* ===== build 30: results screen ===== */
+#sR .rzw{position:absolute;inset:0;overflow:hidden;color:#fff}
+.rzb{position:absolute;inset:-30px;background:linear-gradient(135deg,#2a1148,#6a2a86 55%,#b04a8a) center/cover no-repeat;filter:blur(18px) brightness(.5);opacity:0;transition:opacity .6s;transform:scale(1.05)}
+.rzw.s1 .rzb{opacity:1}
+.rzv{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 40% 45%,rgba(8,2,18,0) 25%,rgba(8,2,18,.6) 100%)}
+.rzc{position:absolute;left:4%;top:7%;bottom:19%;width:min(56%,480px);box-sizing:border-box;padding:12px 16px;border-radius:20px;background:rgba(18,9,34,.7);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 10px 40px rgba(0,0,0,.45);
+ display:flex;flex-direction:column;justify-content:space-between;gap:6px;opacity:0;transform:translateX(-46px) scale(.94);transition:opacity .55s .1s,transform .7s .1s cubic-bezier(.22,1,.36,1)}
+.rzw.s1 .rzc{opacity:1;transform:none}
+.rzh{display:flex;align-items:center;gap:10px;min-width:0}
+.rzav{width:min(calc(var(--h)*.125),50px);height:min(calc(var(--h)*.125),50px);border-radius:50%;object-fit:cover;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;background:#d9545a;border:2px solid rgba(255,255,255,.85);box-sizing:border-box}
+.rzn{min-width:0;flex:1}.rzn b{display:block;font-size:min(calc(var(--h)*.046),17px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rzn small{opacity:.65;font-size:11px}
+.rzmd{flex:none;padding:3px 9px;border-radius:99px;background:rgba(217,84,90,.35);border:1px solid rgba(217,84,90,.8);font-size:11px;font-weight:800;letter-spacing:.08em}
+.rzm{min-width:0}.rzm b{display:block;font-size:min(calc(var(--h)*.04),15px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rzm span{opacity:.62;font-size:11px;white-space:nowrap}
+.rzs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.rzk{border-radius:12px;padding:6px 4px;background:rgba(255,255,255,.08);text-align:center;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .5s cubic-bezier(.22,1,.36,1)}
+.rzw.s1 .rzk{opacity:1;transform:none}.rzw.s1 .rzk:nth-child(1){transition-delay:.3s}.rzw.s1 .rzk:nth-child(2){transition-delay:.38s}.rzw.s1 .rzk:nth-child(3){transition-delay:.46s}.rzw.s1 .rzk:nth-child(4){transition-delay:.54s}.rzw.s1 .rzk:nth-child(5){transition-delay:.62s}
+.rzk small{display:block;font-size:10px;letter-spacing:.14em;opacity:.7;font-weight:700}.rzk b{font-size:min(calc(var(--h)*.05),19px);font-variant-numeric:tabular-nums}
+.rzk.k3 b{color:#fff}.rzk.k1 b{color:#8cf}.rzk.k0 b{color:#fa6}.rzk.km b{color:#ff6a70}.rzk.kt b{color:#ffd34d}.rzk.kt b.no{font-size:12px;opacity:.6;color:#fff}
+.rzf{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.rzsc small,.rzpl small{display:block;font-size:10px;letter-spacing:.18em;opacity:.65;font-weight:700}
+.rzsc b{font-size:min(calc(var(--h)*.105),42px);font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}.rzcap{font-size:12px;opacity:.55}
+.rzpl{text-align:right;padding:6px 14px;border-radius:14px;background:rgba(255,255,255,.08);transition:background .5s,box-shadow .5s}.rzpl b{font-size:min(calc(var(--h)*.07),27px);font-weight:900}
+.rzpl.on{background:rgba(255,211,77,.18);box-shadow:0 0 0 1px rgba(255,211,77,.6),0 0 22px rgba(255,211,77,.3)}.rzpl.on b{color:#ffd34d}
+.rzr{position:absolute;right:5%;top:7%;bottom:19%;width:min(33%,250px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.rzrg{position:relative;width:min(100%,calc(var(--h)*.5),210px);aspect-ratio:1;opacity:0;transform:scale(.5);transition:opacity .45s,transform .7s cubic-bezier(.34,1.56,.64,1)}
+.rzw.s2 .rzrg{opacity:1;transform:none}
+.rzrg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rzt{fill:rgba(18,9,34,.55);stroke:rgba(255,255,255,.16);stroke-width:7}
+.rzg{fill:none;stroke-width:7;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1.7s cubic-bezier(.3,.75,.2,1);filter:drop-shadow(0 0 5px currentColor)}
+.rzcn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.rzpc{text-align:center;transition:opacity .3s,transform .3s}.rzpc b{display:block;font-size:min(calc(var(--h)*.075),30px);font-variant-numeric:tabular-nums}.rzpc small{font-size:10px;letter-spacing:.2em;opacity:.65}
+.rzrk{position:absolute;font-size:min(calc(var(--h)*.22),96px);font-weight:900;line-height:1;opacity:0;transform:scale(2.4);transition:opacity .35s,transform .55s cubic-bezier(.34,1.56,.64,1)}
+.rzw.s4 .rzpc{opacity:0;transform:scale(.7)}.rzw.s4 .rzrk{opacity:1;transform:none}
+.rzac{font-size:12px;opacity:0;transition:opacity .5s}.rzw.s4 .rzac{opacity:.75}
+.rzbt{position:absolute;left:4%;right:4%;bottom:5%;display:flex;align-items:center;justify-content:flex-end;gap:8px;opacity:0;transform:translateY(10px);transition:opacity .5s .6s,transform .5s .6s}
+.rzw.s1 .rzbt{opacity:1;transform:none}
+.rzbt #rkr{flex:1;min-width:0;font-size:11px;opacity:.85;line-height:1.3;text-align:left}.rzbt .b{padding:10px 16px}
+.rzd{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(8,2,18,.7);z-index:5}.rzd.on{display:flex}
+.rzdb{width:min(86%,380px);max-height:90%;overflow:auto;padding:14px 16px;border-radius:18px;background:rgba(24,12,44,.96);border:1px solid rgba(255,255,255,.2);text-align:left;display:flex;flex-direction:column;gap:6px}
+.rzdb h3{margin:0;font-size:12px;letter-spacing:.22em;opacity:.7}.rzdb p{margin:2px 0;font-size:12px;opacity:.85}
+@media(prefers-reduced-motion:reduce){.rzb,.rzc,.rzk,.rzrg,.rzrk,.rzbt,.rzg{transition:none}}
 </style></head><body><div id="iv"><div id="ivb"><video id="ivv" src="intro.mp4" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" preload="auto" playsinline webkit-playsinline disablepictureinpicture></video><div id="ivl"><div id="ivt"><i id="ivf"></i></div><div id="ivp">0%</div></div></div><div id="ivh">&#128263; tap for sound</div></div><div id="wn"><div class="wi">⚠</div><h2>WARNING</h2><p>This game has <b>flashing lights</b>, pulsing glows and fast-moving visuals. They can trigger <b>seizures</b> in people with photosensitive epilepsy, and may cause <b>eye strain, headaches, dizziness or eye twitching</b>.</p><p>If you have ever had a seizure, ask a doctor before playing. If you feel unwell at any point, stop playing right away. You can calm the effects down in Settings (Effect intensity).</p><button class="b" id="wk" disabled>Continue</button></div>
 <canvas id="c"></canvas><div id="mpb" onclick="mpc(0)"></div><div id="mp"></div><div id="vq"><div class="r"><b style="letter-spacing:.2em;flex:1">VOLUME</b><button class="b" onclick="vqClose()">Done</button></div><div>Music <span class="vmv"></span></div><input type="range" class="vmr" min="0" max="100" step="1" oninput="volIn('m',this.value)" onchange="volEnd('m')"><div>Effects <span class="vev"></span></div><input type="range" class="ver" min="0" max="100" step="1" oninput="volIn('e',this.value)" onchange="volEnd('e')"></div>
-<div class="s" id="sI" style="justify-content:center;align-items:center;text-align:center"><h1 id="ti" style="font-size:min(calc(var(--h)*.13),64px);white-space:nowrap">MUTAP SAGA</h1><p style="opacity:.7;letter-spacing:.3em">TAP TO ENTER</p><small style="opacity:.45">build 29 · round results, multiplayer mods</small></div>
+<div class="s" id="sI" style="justify-content:center;align-items:center;text-align:center"><h1 id="ti" style="font-size:min(calc(var(--h)*.13),64px);white-space:nowrap">MUTAP SAGA</h1><p style="opacity:.7;letter-spacing:.3em">TAP TO ENTER</p><small style="opacity:.45">build 30 · song loading, results, multiplayer scores</small></div>
 <div id="vzo" onclick="vzClose()"><canvas id="vzc"></canvas><div id="vzh">tap anywhere to go back</div></div>
 <div class="s" id="sM"><div class="tb"><div class="wm"><canvas id="mlg" onclick="vzOpen()"></canvas></div><div id="md"></div><button class="b ib" onclick="prof()">👤</button><button class="b ib" onclick="olOpen()">🌐</button><button class="b ib" onclick="$('#imf').click()">📥</button><button class="b ib" onclick="dirs()">📁</button><button class="b ib" onclick="rset();mode='set';show('#sS')">⚙</button></div>
 <div id="sb"><div id="lc"><div id="ls"></div><button class="b" onclick="edit({id:Date.now()+'',name:'New Mutap',dn:'Normal',od:5,cs:5,drop:1.4,len:0,v:2,notes:[]})">＋ New mutap</button></div><div id="ip"></div></div><input type="file" id="imf" multiple hidden></div>
 <div class="s" id="sS"><div class="r"><h1 style="font-size:22px;flex:1">SETTINGS</h1><button class="b" onclick="sv();menu()">Back</button></div><div class="r" id="fur" style="flex-wrap:nowrap;align-items:center"><button class="b" onclick="updCheck(1)">🔄 Find Update</button><span id="fus" style="opacity:.7;font-size:12px">Build 28</span></div><button class="b" onclick="sv();dirs()">📁 Directory settings</button><div>Music volume <span class="vmv"></span></div><input type="range" class="vmr" min="0" max="100" step="1" oninput="volIn('m',this.value)" onchange="volEnd('m')"><div>Effects volume <span class="vev"></span></div><input type="range" class="ver" min="0" max="100" step="1" oninput="volIn('e',this.value)" onchange="volEnd('e')"><div style="opacity:.6;font-size:12px">Music is the song and the menu theme. Effects are hitsounds and button sounds. 100% is the normal loudness.</div><div>Hitsounds</div><div class="r" id="hsr"></div><div style="opacity:.6;font-size:12px">Sounds play only on circles you hit, never on a miss. Synced: a slightly early tap plays on the beat so it matches the music. Instant: plays the moment you tap.</div><div>Approach circles</div><div class="r" id="apx"></div><div>Optimizer presets</div><div class="r" id="pt"></div><div>Graphics intensity</div><div class="r" id="gg"></div><div>Resolution</div><div class="r" id="qq"></div><div>FPS limit</div><div class="r" id="cc"></div><div class="r" id="oo"></div><div>Fountain intensity</div><div class="r" id="fti"></div><div>Parallax strength</div><div class="r" id="pxi"></div><div>Button layout</div><div class="r" id="ll"></div><div>Button height</div><input type="range" id="hh" min=".14" max=".36" step=".01" oninput="S.h=+this.value"><div>Lyric faintness <span id="lfv"></span></div><input type="range" id="lf" min="0" max=".85" step=".05" oninput="S.lf=+this.value;$('#lfv').textContent=Math.round(S.lf*100)+'%'"><div>Effect intensity <span id="fev"></span></div><input type="range" id="fe" min="0" max="150" step="5" oninput="S.fe=+this.value;$('#fev').textContent=S.fe+'%'"><div style="opacity:.6;font-size:12px">How strong the beat pulse and glowing side lights are inside an effect range. 0% turns the effect off, 100% is the normal strength.</div><div>Hitsound delay <span id="hxv"></span></div><input type="range" id="hx" min="0" max="150" step="5" oninput="S.hx=+this.value;$('#hxv').textContent=S.hx+' ms'"><div style="opacity:.6;font-size:12px">A hitsound can never play before your tap, and the phone adds its own audio delay. If sounds feel early next to the picture, raise this a little.</div><div>Selection transparency <span id="sav"></span></div><input type="range" id="sa" min="0" max="100" step="5" oninput="S.sa=+this.value;$('#sav').textContent=S.sa+'%';sta()"><div class="sc" style="pointer-events:none"><div class="st"><div class="tt">Preview song</div><div class="su">1 difficulty · 2:30</div></div><span class="sp" style="background:hsl(120,80%,58%)">★ 2.3</span></div><div style="opacity:.6;font-size:12px">How see-through the song list and the song details are. 0% is solid, 100% shows only the outline.</div><div>Scoring</div><div class="r" id="scr"></div><div style="opacity:.6;font-size:12px">Default: no limit. The multiplier starts at 1x, gains +0.3x at a combo of 2 and +0.3x for every 4 combo, and resets on a miss. Gapped: every map is scored out of 500,000 (1,000,000 with a difficulty-increase mod) no matter how many notes it has, no combo multiplier.</div></div>
 <div class="s" id="sD"></div><div class="s" id="sR"></div><div class="s" id="sP"></div><div class="s" id="sOn"></div><div class="s" id="sBr"></div><div class="s" id="sLb"></div><div class="s" id="sRm"></div><div class="s" id="sRs"></div><div id="mpx"><canvas id="mpxc"></canvas></div>
-<div class="s" id="sL"><div style="margin:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px"><h1 id="lt" style="font-size:min(calc(var(--h)*.09),40px);margin:0"></h1><div id="ls2" style="opacity:.7"></div><div style="width:min(calc(var(--w)*.7),360px);height:6px;border-radius:3px;background:rgba(255,255,255,.15);overflow:hidden"><div id="lb" style="height:100%;width:0;background:#d9545a;transition:width .3s"></div></div></div>
-<div class="r"><span style="flex:1">Offset</span><input type="range" id="lo" min="-300" max="300" step="5" style="flex:2"><span id="lov" style="min-width:70px;text-align:right"></span></div>
-<div style="opacity:.6;font-size:12px">Notes arrive late? Move toward +. Notes arrive early? Move toward −.</div>
-<div class="r" id="lfr"><span style="flex:1">Lyric faintness</span><input type="range" id="lf2" min="0" max=".85" step=".05" style="flex:2"><span id="lf2v" style="min-width:70px;text-align:right"></span></div>
-<div class="r" id="ldr"><span style="flex:1">Background dim</span><input type="range" id="ld" min="0" max=".9" step=".05" style="flex:2"><span id="ldv" style="min-width:70px;text-align:right"></span></div>
-<div class="r"><button class="b" onclick="lback()">Back</button><button class="b" id="lg" style="flex:2" disabled onclick="lgo()">▶ Start</button></div></div>
+<div class="s" id="sL"><div id="lbx"></div><div id="lbv"></div><div id="lci"><div id="lcr"></div></div><div id="lmt"><h1 id="lt"></h1><div id="lar"></div></div><div id="lst"><div class="lsh">SETTINGS</div>
+<div class="r"><span style="flex:1">Offset</span><input type="range" id="lo" min="-300" max="300" step="5" style="flex:2"><span id="lov" style="min-width:62px;text-align:right"></span></div>
+<div class="lhn">Notes arrive late? Move toward +. Notes arrive early? Move toward −.</div>
+<div class="r" id="lfr"><span style="flex:1">Lyric faintness</span><input type="range" id="lf2" min="0" max=".85" step=".05" style="flex:2"><span id="lf2v" style="min-width:62px;text-align:right"></span></div>
+<div class="r" id="ldr"><span style="flex:1">Background dim</span><input type="range" id="ld" min="0" max=".9" step=".05" style="flex:2"><span id="ldv" style="min-width:62px;text-align:right"></span></div></div>
+<div id="lbt"><div class="lbr"><span id="ldu"></span><span class="lbs">·</span><span id="ldn"></span></div><div class="lbr"><span class="lbk2">Map maker</span><b id="lmb"></b></div><div id="ls2"></div></div>
+<button class="b" id="lbk" onclick="lback()">← Back</button><div id="lbw"><div id="lb"></div></div><button class="b" id="lg" disabled onclick="lgo()">▶ Start</button></div>
 <div class="pn" id="sE"><div class="edh"><div class="r"><input type="text" id="nm" style="flex:1"><button class="b" onclick="pl(0);svm();menu()">✕ Exit</button></div>
 <div class="r"><button class="b" id="pp" onclick="pl(!E.pl)">▶</button><button class="b" onclick="bstp(-1)">‹</button><button class="b" onclick="bstp(1)">›</button><input type="range" id="ps" min="0" max="1" step=".01"><span id="tt"></span></div>
 <div class="edt" id="edt"><button class="b" onclick="etab(0)">Song</button><button class="b" onclick="etab(1)">Notes</button><button class="b" onclick="etab(2)">Timing</button><button class="b" onclick="etab(3)">Effects</button><button class="b" onclick="etab(4)">Lyrics</button></div></div>
@@ -798,7 +880,7 @@ let z=0;for(let i=0;i<G.fx.length;i++){const f=G.fx[i],q=(wl-f.w)/280;if(q<1){co
 sparks();
 const tot=G.hits+G.ms,acc=tot?(G.h[0]*300+G.h[1]*100+G.h[2]*30)/(tot*300)*100:100,mu=cmu(G.c)*G.mm;
 G.ds+=(scv(G)-G.ds)*ek(90);G.dtp+=(tpl(G)-G.dtp)*ek(140);
-X.fillStyle='#fff';X.textAlign='left';X.font=`800 ${u*.06}px system-ui`;X.fillText(fmn(Math.round(G.ds)),14,56);X.font=`600 ${u*.035}px system-ui`;X.fillText(acc.toFixed(2)+'%  ·  '+(S.sg||G.mp?'out of '+fmn(gmax(G.md)):'x'+mu.toFixed(1)),14,56+u*.05);X.fillText(G.mp?'Multiplayer · no TP':G.na?'No TP (assisted)':G.ur?'Unranked · no TP':'TP '+G.dtp.toFixed(1)+'  /  SS '+G.ss.toFixed(1),14,56+u*.1);heb(G.he,wd[2],[wd[0],wd[1]],30);lyd(G.ly,now,56+u*.19);if(G.mp)muHud(now,u);
+X.fillStyle='#fff';X.textAlign='left';X.font=`800 ${u*.06}px system-ui`;X.fillText(fmn(Math.round(G.ds)),14,56);X.font=`600 ${u*.035}px system-ui`;X.fillText(acc.toFixed(2)+'%  ·  '+(S.sg||G.mp?'out of '+fmn(gmax(G.md)):'x'+mu.toFixed(1)),14,56+u*.05);X.fillText(G.na?'No TP (assisted)':G.ur?'Unranked · no TP':'TP '+G.dtp.toFixed(1)+'  /  SS '+G.ss.toFixed(1),14,56+u*.1);heb(G.he,wd[2],[wd[0],wd[1]],30);lyd(G.ly,now,56+u*.19);if(G.mp)muHud(now,u);
 X.textAlign='center';if(G.c>1&&!(G.bk>.02)){X.globalAlpha=.5;X.font=`800 ${u*.12*(1+.2*Math.exp(-(wl-G.cw)/80))}px system-ui`;X.fillText(G.c,W/2,jy*.5);X.globalAlpha=1}
 if(G.tx){const age=wl-G.tx.w;if(age<700){X.globalAlpha=Math.min(1,(700-age)/250);X.fillStyle=G.tx.c;X.font=`800 ${u*.05*(1+.4*Math.exp(-age/60))}px system-ui`;X.fillText(G.tx.t,W/2,jy-22);X.globalAlpha=1}}
 X.fillStyle='#d9545a';X.fillRect(0,0,W*Math.max(0,Math.min(1,now/G.len)),3);
@@ -810,10 +892,10 @@ X.font=`800 ${u*.05}px system-ui`;X.lineWidth=u*.012;X.strokeText('GET READY',W/
 if(!G.fl&&(now>G.len+.3||(G.i>=nn.length&&now>nn[nn.length-1].t+1)))end()}
 const RT=a=>a>=98?'SS':a>=93?'S':a>=85?'A':a>=70?'B':a>=55?'C':a>=40?'D':'F';
 function stp(){vqClose();if(G&&G.tb){tend(G.tb);G.tb=null}if(G){G.cd=null}$('#pz').textContent='II';if(G&&G.hg)G.hg.disconnect();if(G&&G.src)try{G.src.stop()}catch(e){}if(G&&G.p){G.p=0;ac.resume()}bus.disconnect();nb();mt0=0}
-function end(){stp();if(G.rp)return rend();if(G.mp)return muFin();const ORK=olRk(G.m)=='ranked'&&!G.na,OPL=ORK?olPay(G):null,OMID=G.m.id;if(ORK)setTimeout(()=>olSub(OPL,OMID),80);const N=G.n.length,[a,b,c]=G.h,acc=(a*300+b*100+c*30)/(N*300)*100,r=RT(acc),k=G.m.id,na=G.na,mul=tmul(G.md),pt=tpp(G.sp,tst(G,0)),tp=na||!ORK?0:tpt(pt)*mul,was=tpw();
-if(!na){if(ORK&&(!S.b[k]||!S.b[k].rk||tp>S.b[k].tp))S.b[k]={rk:1,tp,r,nm:G.m.name,p:TPN.map(([,x])=>+(pt[x]*mul).toFixed(2)),mo:G.ml};S.pf.n++;S.pf.sc+=G.sc;S.pf.sg=(S.pf.sg||0)+gsc(G);S.pf.ac+=acc}const gain=tpw()-was;sv();try{if(!na)saveRep(acc,tp,r)}catch(e){}mode='res';show('#sR');
+function end(){stp();if(G.rp)return rend();if(G.mp&&!(G.hp>0||G.md.nf))return muFin();const ORK=olRk(G.m)=='ranked'&&!G.na,OPL=ORK?olPay(G):null,OMID=G.m.id;if(ORK)setTimeout(()=>olSub(OPL,OMID),80);const N=G.n.length,[a,b,c]=G.h,acc=(a*300+b*100+c*30)/(N*300)*100,r=RT(acc),k=G.m.id,na=G.na,mul=tmul(G.md),pt=tpp(G.sp,tst(G,0)),tp=na||!ORK?0:tpt(pt)*mul,was=tpw();
+if(!na){if(ORK&&(!S.b[k]||!S.b[k].rk||tp>S.b[k].tp))S.b[k]={rk:1,tp,r,nm:G.m.name,p:TPN.map(([,x])=>+(pt[x]*mul).toFixed(2)),mo:G.ml};S.pf.n++;S.pf.sc+=G.sc;S.pf.sg=(S.pf.sg||0)+gsc(G);S.pf.ac+=acc}const gain=tpw()-was;sv();try{if(!na)saveRep(acc,tp,r)}catch(e){}if(G.mp)return muFin();mode='res';show('#sR');
 const bars=na?'<p style="opacity:.7">Assisted play: no TP</p>':!ORK?'<p style="opacity:.7">Unranked mutap: no TP. Upload it from the Online screen and get it ranked.</p>':TPN.map(([n,x])=>{const v=pt[x]*mul,m=G.sp[x]*mul||1;return`<div class="pb"><span>${n}</span><i><b style="width:${Math.max(2,Math.min(100,v/m*100)).toFixed(0)}%"></b></i><em>${v.toFixed(1)}</em></div>`}).join('');
-$('#sR').innerHTML=`<div style="text-align:center;margin:auto;display:flex;flex-direction:column;gap:6px"><div style="font-size:min(calc(var(--h)*.2),100px);font-weight:900;color:#d9545a;line-height:1">${r}</div><h2 style="margin:0">${Math.floor(scv(G)).toLocaleString()}${S.sg?'<span style="font-size:13px;opacity:.65"> / '+gmax(G.md).toLocaleString()+'</span>':''}</h2>${G.ml?`<div style="opacity:.75;font-size:13px">${G.ml}</div>`:''}<p style="margin:2px 0">${na?'':ORK?'TP '+tp.toFixed(2)+' <span style="opacity:.7">/ SS '+G.ss.toFixed(2)+'</span> · ':'Unranked · '}Accuracy ${acc.toFixed(2)}%</p>${bars}${na||!ORK?'':`<p id="rkr" style="margin:2px 0;font-size:13px">Sending to the ranking…</p><p style="margin:2px 0">Profile TP ${tpw().toFixed(2)}${gain>.005?' (+'+gain.toFixed(2)+')':''}</p>`}<p style="opacity:.8;margin:2px 0;font-size:13px">Max combo ${G.mx} · 300×${a} · 100×${b} · 30×${c} · Miss×${G.ms}</p><div class="r" style="justify-content:center"><button class="b" onclick="play(G.m)">Retry</button><button class="b" onclick="menu()">Menu</button></div></div>`}
+rsNew({g:G,acc,r,tp,ork:ORK,na,h:[a,b,c],bars,gain});return;$('#sR').innerHTML=`<div style="text-align:center;margin:auto;display:flex;flex-direction:column;gap:6px"><div style="font-size:min(calc(var(--h)*.2),100px);font-weight:900;color:#d9545a;line-height:1">${r}</div><h2 style="margin:0">${Math.floor(scv(G)).toLocaleString()}${S.sg?'<span style="font-size:13px;opacity:.65"> / '+gmax(G.md).toLocaleString()+'</span>':''}</h2>${G.ml?`<div style="opacity:.75;font-size:13px">${G.ml}</div>`:''}<p style="margin:2px 0">${na?'':ORK?'TP '+tp.toFixed(2)+' <span style="opacity:.7">/ SS '+G.ss.toFixed(2)+'</span> · ':'Unranked · '}Accuracy ${acc.toFixed(2)}%</p>${bars}${na||!ORK?'':`<p id="rkr" style="margin:2px 0;font-size:13px">Sending to the ranking…</p><p style="margin:2px 0">Profile TP ${tpw().toFixed(2)}${gain>.005?' (+'+gain.toFixed(2)+')':''}</p>`}<p style="opacity:.8;margin:2px 0;font-size:13px">Max combo ${G.mx} · 300×${a} · 100×${b} · 30×${c} · Miss×${G.ms}</p><div class="r" style="justify-content:center"><button class="b" onclick="play(G.m)">Retry</button><button class="b" onclick="menu()">Menu</button></div></div>`}
 /* TP = five parts (Accuracy, Timing, Tapping, Speed, Judgement), added with a power sum so one very strong part cannot hide a weak one.
    tpm: what each part is worth for a perfect play of the map. tpp: how much of it a real play earns. tpt: the total. */
 var TPC={a:1.84,t:.111,k:.0161,s:.0282,j:.295,e:2.5};
@@ -943,13 +1025,6 @@ $('#sP').innerHTML=`<div class="r"><h1 style="font-size:22px;flex:1">PLAYER PROF
 /* loading screen: offset + background dim */
 let LM=null;
 const lsv=(t,p)=>{$('#ls2').textContent=t;$('#lb').style.width=p*100+'%'},lov=v=>(v>0?'+':'')+v+' ms';
-async function load(m){if(!m||!m.notes.length)return toast('Add some notes first');LM=m;mode='load';show('#sL');$('#lt').textContent=m.name;$('#lg').disabled=true;
-$('#lo').value=m.off||0;$('#lov').textContent=lov(m.off||0);const dv=m.dim==null?.45:m.dim;$('#ld').value=dv;$('#ldv').textContent=Math.round(dv*100)+'%';$('#ldr').style.display=m.bg?'':'none';$('#lfr').style.display=m.ly&&m.ly.length?'':'none';$('#lf2').value=S.lf||0;$('#lf2v').textContent=Math.round((S.lf||0)*100)+'%';lsv('Loading audio…',.15);
-try{await au();if(!m.demo){const bf=await gb(m);if(LM!=m)return;if(!bf){toast('Import music in the editor first');return lback()}
-lsv('Finding fountains…',.5);await new Promise(r=>setTimeout(r,40));if(!m.dr){m.dr=dd(bf);sv()}}
-lsv('Loading background…',.8);await lbg(m);if(LM!=m)return;lsv('Ready',1);$('#lg').disabled=false}catch(e){toast('Could not load this song');lback()}}
-function lback(){LM=null;sv();menu()}
-function lgo(){const m=LM;if(!m)return;LM=null;sv();play(m)}
 $('#lo').oninput=e=>{if(!LM)return;LM.off=+e.target.value;$('#lov').textContent=lov(LM.off)};
 $('#ld').oninput=e=>{if(!LM)return;LM.dim=+e.target.value;$('#ldv').textContent=Math.round(LM.dim*100)+'%'};
 $('#lf2').oninput=e=>{S.lf=+e.target.value;$('#lf2v').textContent=Math.round(S.lf*100)+'%'};
@@ -985,7 +1060,7 @@ $('#sI').classList.add('on');
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),cid=x=>String(x==null?'':x).replace(/[^\w-]/g,'').slice(0,40),num=(v,d,a,b)=>Number.isFinite(+v)?Math.max(a,Math.min(b,+v)):d,safe=x=>String(x||'Untitled').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_').trim().slice(0,60)||'Untitled';
 const stars=m=>Math.sqrt(sst(m))*.5,scol=v=>`hsl(${Math.max(0,200-v*30)},80%,58%)`;
 function sets(){const g=new Map();for(const m of ml()){const k=sid(m);if(!g.has(k))g.set(k,[]);g.get(k).push(m)}return[...g.values()].map(a=>{const q=new Map(a.map(m=>[m,stars(m)]));return a.sort((x,y)=>q.get(x)-q.get(y))})}
-function syncSet(m){for(const t of sib(m))if(t!==m){for(const k of['name','art','lyr','bg','au','len','dim'])t[k]=m[k];t.ly=m.ly?JSON.parse(JSON.stringify(m.ly)):m.ly;t.dr=m.dr?m.dr.slice():m.dr;t.tm=m.tm?m.tm.map(p=>({...p})):m.tm;t.fxr=m.fxr?m.fxr.map(p=>p.slice()):m.fxr}}
+function syncSet(m){for(const t of sib(m))if(t!==m){for(const k of['name','art','mk','lyr','bg','au','len','dim'])t[k]=m[k];t.ly=m.ly?JSON.parse(JSON.stringify(m.ly)):m.ly;t.dr=m.dr?m.dr.slice():m.dr;t.tm=m.tm?m.tm.map(p=>({...p})):m.tm;t.fxr=m.fxr?m.fxr.map(p=>p.slice()):m.fxr}}
 const mck=m=>{let h=m.notes.length*31+Math.round(m.od*10)*7+Math.round((m.cs==null?5:m.cs)*10)*13+Math.round(m.drop*100)*17|0;for(const n of m.notes)h=Math.imul(h,31)+Math.round(n.t*1000)*7+n.k|0;return h};
 const dl=(b,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast('Downloaded '+n)};
 /* export = write into the game's own folders (.mts into Songs, .msr into Replays). "Saved" is only shown once the file is there */
@@ -1013,7 +1088,7 @@ if(m!=0&&m!=8)throw 0;const ds=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,t
 /* ===== .mts export / import ===== */
 async function packSet(set){const m=set[0],k=aK(m),en=new TextEncoder(),a=await ida('a'+k);if(!a)throw new Error('Import music first');let bg=null,bm='';
 if(m.bg){const b=await ida('b'+k);if(b){bg=new Uint8Array(await b.arrayBuffer());bm=b.type||''}}
-const j={f:'mts',v:1,sid:k,name:m.name,art:m.art||'',lyr:m.lyr||'',ly:m.ly||null,dr:m.dr||[],tm:(m.tm||[]).map(p=>[Math.round(p.t*1000)/1000,p.bpm,p.sig]),fx:(m.fxr||[]).map(p=>[Math.round(p[0]*1000)/1000,Math.round(p[1]*1000)/1000]),len:m.len||0,dim:m.dim==null?.45:m.dim,bg:bg?m.bg:0,am:a.type||'',bm,diffs:set.map(d=>({id:d.id,dn:d.dn||'Normal',od:d.od,cs:d.cs==null?5:d.cs,drop:d.drop,off:d.off||0,notes:d.notes.map(n=>[Math.round(n.t*1000)/1000,Math.round(n.x*1000)/1000,n.k])}))};
+const j={f:'mts',v:1,sid:k,name:m.name,art:m.art||'',mk:m.mk||'',lyr:m.lyr||'',ly:m.ly||null,dr:m.dr||[],tm:(m.tm||[]).map(p=>[Math.round(p.t*1000)/1000,p.bpm,p.sig]),fx:(m.fxr||[]).map(p=>[Math.round(p[0]*1000)/1000,Math.round(p[1]*1000)/1000]),len:m.len||0,dim:m.dim==null?.45:m.dim,bg:bg?m.bg:0,am:a.type||'',bm,diffs:set.map(d=>({id:d.id,dn:d.dn||'Normal',od:d.od,cs:d.cs==null?5:d.cs,drop:d.drop,off:d.off||0,notes:d.notes.map(n=>[Math.round(n.t*1000)/1000,Math.round(n.x*1000)/1000,n.k])}))};
 const f=[['set.json',en.encode(JSON.stringify(j))],['audio',new Uint8Array(await a.arrayBuffer())]];if(bg)f.push(['bg',bg]);return zipW(f)}
 async function exs(){try{svm();const a=sib(E.m);if(!await ida('a'+aK(E.m)))return toast('NOT saved. Import music first');
 if(!toFolder('songs'))return dl(await packSet(a),safe(E.m.name)+'.mts');
@@ -1021,7 +1096,7 @@ if(!await ready('songs'))return;toast('Saving…');const n=await queued(()=>stSe
 async function ndf(){const m=E.m;if(!m.au&&!bufs[aK(m)])return toast('Import music first');svm();pl(0);const k=aK(m);m.sid=k;const n=JSON.parse(JSON.stringify(m));n.id=uid();n.sid=k;n.notes=[];n.off=0;n.dn='Difficulty '+(sib(m).length+1);maps.push(n);mark(k);toast('New difficulty');await edit(n)}
 async function impM(file,fn){const z=await zipR(await file.arrayBuffer());if(!z['set.json']||!z.audio)throw 0;const j=JSON.parse(new TextDecoder().decode(z['set.json']));if(j.f!='mts'||!Array.isArray(j.diffs)||!j.diffs.length)throw 0;
 const k=cid(j.sid)||uid();if(fn&&S.ud&&S.ud[k]&&maps.some(x=>sid(x)==k)){S.sf[k]=fn;sv();return null}await au();await ac.decodeAudioData(z.audio.slice().buffer);
-const nm=j.diffs.slice(0,40).map(d=>{let id=cid(d.id)||uid();if(id=='demo'||maps.some(x=>x.id==id&&sid(x)!=k))id=uid();return{id,sid:k,v:2,name:String(j.name||'Untitled').slice(0,80),art:String(j.art||'').slice(0,60),dn:String(d.dn||'Normal').slice(0,40),od:num(d.od,5,0,10),cs:num(d.cs,5,1,10),drop:num(d.drop,1.4,.6,2.5),off:num(d.off,0,-300,300),len:num(j.len,0,0,36000),au:1,bg:z.bg&&(j.bg==1||j.bg==2)?j.bg:0,dim:num(j.dim,.45,0,.9),dr:(Array.isArray(j.dr)?j.dr:[]).filter(Number.isFinite),tm:tmRead(j.tm),fxr:fxRead(j.fx),ly:Array.isArray(j.ly)?j.ly:null,lyr:String(j.lyr||''),notes:(Array.isArray(d.notes)?d.notes:[]).slice(0,20000).map(n=>({t:num(n[0],0,0,36000),x:num(n[1],.5,0,1),k:num(n[2],0,0,4)|0})).sort((a,b)=>a.t-b.t)}});
+const nm=j.diffs.slice(0,40).map(d=>{let id=cid(d.id)||uid();if(id=='demo'||maps.some(x=>x.id==id&&sid(x)!=k))id=uid();return{id,sid:k,v:2,name:String(j.name||'Untitled').slice(0,80),art:String(j.art||'').slice(0,60),mk:String(j.mk||'').slice(0,30),dn:String(d.dn||'Normal').slice(0,40),od:num(d.od,5,0,10),cs:num(d.cs,5,1,10),drop:num(d.drop,1.4,.6,2.5),off:num(d.off,0,-300,300),len:num(j.len,0,0,36000),au:1,bg:z.bg&&(j.bg==1||j.bg==2)?j.bg:0,dim:num(j.dim,.45,0,.9),dr:(Array.isArray(j.dr)?j.dr:[]).filter(Number.isFinite),tm:tmRead(j.tm),fxr:fxRead(j.fx),ly:Array.isArray(j.ly)?j.ly:null,lyr:String(j.lyr||''),notes:(Array.isArray(d.notes)?d.notes:[]).slice(0,20000).map(n=>({t:num(n[0],0,0,36000),x:num(n[1],.5,0,1),k:num(n[2],0,0,4)|0})).sort((a,b)=>a.t-b.t)}});
 await ida('a'+k,new Blob([z.audio],{type:String(j.am||'')}));if(nm[0].bg)await ida('b'+k,new Blob([z.bg],{type:String(j.bm||'')}));else ida('b'+k,0,1);
 delete bufs[k];ubg();maps=maps.filter(x=>sid(x)!=k).concat(nm);if(fn)S.sf[k]=fn;else{S.ud=S.ud||{};S.ud[k]=(S.ud[k]||0)+1}sv();if(!fn){const a=sib(nm[0]);qq(()=>stSet(a))}return nm}
 /* ===== replays (.msr): every finished play is kept; events = [time, button, time, button, ...] ===== */
@@ -1218,7 +1293,7 @@ function mark(k){S.ud=S.ud||{};S.ud[k]=(S.ud[k]||0)+1;sv();later()}
 function later(ms){clearTimeout(later.h);later.h=setTimeout(flush,ms==null?4000:ms)}
 function flush(){if(mode=='play'||mode=='free'||mode=='lyr'||mode=='load'||(mode=='edit'&&E.pl))return later();
 for(const k in S.ud||{})qq(async()=>{const a=maps.filter(x=>sid(x)==k);if(a.length)await stSet(a);else{delete S.ud[k];sv()}})}
-const fields=m=>{m.name=$('#nm').value||'Untitled';m.art=($('#art').value||'').trim().slice(0,60);m.dn=$('#dn').value||m.dn||'Normal';m.lyr=$('#lyt').value};
+const fields=m=>{m.name=$('#nm').value||'Untitled';m.art=($('#art').value||'').trim().slice(0,60);if(!m.mk)m.mk=(S.nm||'').slice(0,30);m.dn=$('#dn').value||m.dn||'Normal';m.lyr=$('#lyt').value};
 function commit(){if(mode!='edit')return;const m=E.m;fields(m);if(JSON.stringify(m)===E.sg)return;if(!maps.includes(m))maps.push(m);syncSet(m);E.sg=JSON.stringify(m);mark(aK(m))}
 setInterval(commit,700);
 /* leaving the app: keep what was tapped in free mode / lyric timing, then save */
@@ -1383,12 +1458,12 @@ async function olDl(id,btn){try{if(btn){btn.disabled=true;btn.textContent='Downl
 
 /* ---------- ranked plays: send the result, the server works out TP ---------- */
 function olPay(g){return{nh:olNh(g.m),mods:mdc(g.md),h:g.h.slice(),ms:g.ms,mx:g.mx,en:g.en,es:g.es,e2:g.e2,sc:Math.floor(g.sc)}}
-async function olSub(pl,mid){const e=()=>$('#rkr');if(!olIn()){if(e())e().innerHTML='Ranked mutap, but you are not logged in. <button class="b" onclick="olOpen()">🌐 Log in</button> to save your TP.';return}
+const RKD=document.createElement('div');async function olSub(pl,mid){const e=()=>$('#rkr')||RKD;if(!olIn()){if(e())e().innerHTML='Ranked mutap, but you are not logged in. <button class="b" onclick="olOpen()">🌐 Log in</button> to save your TP.';return}
  if(e())e().textContent='Sending to the ranking…';
- try{const r=await olApi('/api/scores',{body:pl,ms:20000});if(!r.ranked){S.rk[pl.nh]={s:r.status=='pending'?'pending':'none',t:Date.now()};sv();if(e())e().textContent='This mutap is not ranked on the server (any more), so no TP.';return}
+ try{const r=await olApi('/api/scores',{body:pl,ms:20000});if(!r.ranked){S.rk[pl.nh]={s:r.status=='pending'?'pending':'none',t:Date.now()};sv();try{rsPlace(null)}catch(x){}if(e())e().textContent='This mutap is not ranked on the server (any more), so no TP.';return}
   const b=S.b[mid];if(b&&b.rk&&r.pb)b.tp=r.tp;S.on.me&&Object.assign(S.on.me,{tp:r.total,rank:Object.assign(S.on.me.rank||{},{tp:r.rank})});sv();
-  if(e())e().innerHTML=`<b style="color:#7bffb2">✔ Ranked</b> · TP ${r.tp.toFixed(2)}${r.pb?' · new best':' · not your best'} · profile ${r.total.toFixed(2)} TP${r.gain>.005?' (+'+r.gain.toFixed(2)+')':''} · global #${r.rank} · map #${r.mapRank}`}
- catch(x){if(e())e().innerHTML=`${esc(x.message)} <button class="b" onclick="olRetry()">↻ Try again</button>`;MU.rpl=[pl,mid]}}
+  try{rsPlace(r)}catch(x){}if(e())e().innerHTML=`<b style="color:#7bffb2">✔ Ranked</b> · TP ${r.tp.toFixed(2)}${r.pb?' · new best':' · not your best'} · profile ${r.total.toFixed(2)} TP${r.gain>.005?' (+'+r.gain.toFixed(2)+')':''} · global #${r.rank} · map #${r.mapRank}`}
+ catch(x){try{rsPlace(null)}catch(y){}if(e())e().innerHTML=`${esc(x.message)} <button class="b" onclick="olRetry()">↻ Try again</button>`;MU.rpl=[pl,mid]}}
 function olRetry(){if(MU.rpl)olSub(MU.rpl[0],MU.rpl[1])}
 
 /* ---------- multiplayer: connection ---------- */
@@ -1538,7 +1613,7 @@ const rsN=n=>Math.floor(n).toLocaleString();
 function muRes2(m){const el=$('#sRs'),key=MU.rsk=(MU.rsk||0)+1,all=m.r.slice();let sh=all.slice(0,4);
  if(all.length>4){const me=all.find(x=>x.u==MU.id);if(me&&!sh.includes(me))sh[3]=me}
  const mi=sh.findIndex(x=>x.u==MU.id);if(mi>0)sh.unshift(sh.splice(mi,1)[0]);
- const mx=Math.max(1,...sh.map(x=>x.sc)),lead=all.length>1&&!all[0].dnf&&all[0].sc>all[1].sc?all[0]:null,n=sh.length;
+ const cap=x=>((x.mods&&x.mods.k)||[]).some(k=>['hd','dt','ms','nc','on','hr'].includes(k))?1e6:5e5,mx=Math.max(1,...sh.map(cap),...sh.map(x=>x.sc)),lead=all.length>1&&!all[0].dnf&&all[0].sc>all[1].sc?all[0]:null,n=sh.length;
  const half=n/2,pan=(x,i)=>{const side=i<half?'L':'R',isL=lead&&x.u==lead.u,md=x.mods||{k:[],sp:1};
   return`<div class="rsc"><div class="rsp ${side}${isL?' lead':''}" data-u="${esc(x.u)}"><div class="rpi"><div class="rpr"><div class="rpf"><div class="rcw">${isL?RS_CROWN:''}</div><div class="rav" id="rav${esc(x.u)}">${esc(String(x.n||'?').charAt(0).toUpperCase())}</div><div class="rpn"><b>${esc(x.n)}</b> ${olFl(x.cc)}<div class="rrk">${x.dnf?'left the match':'#'+x.rank}${x.u==MU.id?' · YOU':''}</div></div></div>
 <div class="rs4"><span class="k3">300<b data-cu="${x.h[0]}">0</b></span><span class="k1">100<b data-cu="${x.h[1]}">0</b></span><span class="k0">30<b data-cu="${x.h[2]}">0</b></span><span class="km">Miss<b data-cu="${x.ms}">0</b></span></div>
@@ -1554,7 +1629,7 @@ ${A.length==2?`<div class="rsd" id="rsd"><div class="rdx"><span>${esc(A[0].n)}</
  if(!RMO)ps.forEach((p,i)=>{p.style.animationDelay=(i*.14)+'s';p.classList.add('drop')});
  const fin=()=>{if(!ok())return;el.querySelectorAll('[data-cu]').forEach(c=>{const v=+c.dataset.cu;c.textContent=c.dataset.f=='a'?v.toFixed(2)+'%':rsN(v)});const dv=$('#rdv');if(dv)dv.textContent=rsN(+dv.dataset.v);
   const d=$('#rsd');if(d)d.classList.add('on');const cw=el.querySelector('.rsp.lead .rcw');if(cw)setTimeout(()=>cw.classList.add('on'),RMO?0:350);MU.rsDone=key};
- const bars=()=>{if(!ok())return;el.classList.add('rsshow');ps.forEach((p,i)=>{const r=sh[i].sc/mx;p.querySelector('.rbf').style.height=(r*100)+'%';p.querySelector('.rbl').style.bottom=(r*100)+'%'});
+ const bars=()=>{if(!ok())return;el.classList.add('rsshow');ps.forEach((p,i)=>{const r=Math.max(.012,sh[i].sc/mx);p.querySelector('.rbf').style.height=(r*100)+'%';p.querySelector('.rbl').style.bottom=(r*100)+'%'});
   if(RMO)return fin();const t0=performance.now(),D=1900,cu=[...el.querySelectorAll('[data-cu]')];
   const tick=t=>{if(!ok())return;const q=Math.min(1,(t-t0)/D),e=1-Math.pow(1-q,3);cu.forEach(c=>{const v=+c.dataset.cu;c.textContent=c.dataset.f=='a'?(v*e).toFixed(2)+'%':rsN(v*e)});if(q<1)requestAnimationFrame(tick);else fin()};requestAnimationFrame(tick)};
  setTimeout(()=>{if(!ok())return;ps.forEach(p=>{p.classList.remove('drop');p.classList.add('big')})},T0);
@@ -1563,7 +1638,7 @@ function muStands(){const m=MU.res,el=$('#sRs');if(!m)return;const old=$('#rss')
  d.innerHTML=`<div class="rsw"><div class="r"><b style="flex:1;letter-spacing:.16em">STANDINGS</b><button class="b" onclick="muStands()">Close</button></div><div class="olist">${m.r.map(x=>`<div class="mcp${x.u==MU.id?' self':''}"><span class="pl">${x.dnf?'—':x.rank}</span><span class="mn">${esc(x.n)} ${olFl(x.cc)}</span><span class="mmd">${muChips(x.mods||{k:[]})}</span><span class="ma">${x.dnf?'left':x.acc.toFixed(2)+'%'}</span><b class="ms">${rsN(x.sc)}</b></div>`).join('')}</div></div>`;el.appendChild(d)}
 
 /* ===================== UPDATES: Update Available popup, Find Update ===================== */
-const BUILD=29,UPD_REPO='https://github.com/Daneyxxxx/Mutap-Saga',UPD={later:0,pend:null,busy:0,open:0,dl:0,last:0,repo:''};
+const BUILD=30,UPD_REPO='https://github.com/Daneyxxxx/Mutap-Saga',UPD={later:0,pend:null,busy:0,open:0,dl:0,last:0,repo:''};
 /* which app is this: android, windows, mac, or '' for a plain browser (no updates there) */
 const olPf=()=>{try{const q=new URLSearchParams(location.search).get('pf');if(q=='android'||q=='windows'||q=='mac')return q}catch(e){}const D=window.MutapDesktop;if(D)return D.platform=='win32'?'windows':D.platform=='darwin'?'mac':'';return window.MutapNative||/Android/i.test(navigator.userAgent||'')?'android':''};
 const updMb=n=>(n/1048576).toFixed(n<10485760?2:1)+' MB',updName={android:'Android',windows:'Windows',mac:'macOS'};
@@ -1606,5 +1681,111 @@ setInterval(updTick,2500);setInterval(()=>{if(!document.hidden&&olPf())updCheck(
 addEventListener('visibilitychange',()=>{if(!document.hidden&&olPf()&&Date.now()-UPD.last>30000)updCheck(0)});
 setTimeout(()=>{if(olPf())updCheck(0);else{const e=$('#fur');if(e)e.style.display='none'}},1800);
 {const e=$('#fur');if(e&&!olPf())e.style.display='none'}
+
+/* ===== build 30: muffled music, the new song loading screen and the new results screen ===== */
+
+/* ---- muffled music: a low-pass filter sits in front of the music volume only while it is wanted ---- */
+let mfF=null,mfOn=0,mfT=0,mfW=0;
+function mfSet(on,sec){
+ if(!ac||!an||!MG)return;clearTimeout(mfT);const t=ac.currentTime;
+ if(on){
+  if(!mfF){mfF=ac.createBiquadFilter();mfF.type='lowpass';mfF.Q.value=.6;mfF.frequency.value=22000}
+  if(!mfOn){try{an.disconnect(MG)}catch(e){}an.connect(mfF);mfF.connect(MG);mfOn=1;mfF.frequency.setValueAtTime(22000,t)}
+  mfF.frequency.cancelScheduledValues(t);mfF.frequency.setValueAtTime(Math.max(300,mfF.frequency.value),t);mfF.frequency.exponentialRampToValueAtTime(620,t+(sec==null?.45:sec))
+ }else if(mfOn){
+  const d=sec==null?.6:sec;mfF.frequency.cancelScheduledValues(t);mfF.frequency.setValueAtTime(Math.max(300,mfF.frequency.value),t);mfF.frequency.exponentialRampToValueAtTime(22000,t+d);
+  mfT=setTimeout(()=>{if(!mfOn||mfW)return;try{an.disconnect(mfF);mfF.disconnect()}catch(e){}try{an.connect(MG)}catch(e){}mfOn=0},d*1000+150)
+ }}
+const mfNow=s=>{mfW=1;mfSet(1,s==null?.5:s)};
+/* muffled while a song loads and on the results screen, open again everywhere else */
+setInterval(()=>{if(!ac)return;const w=(mode=='load'&&!LX.go)||mode=='res';if(w&&!mfW)mfNow();else if(!w&&mfW){mfW=0;mfSet(0,.6)}},120);
+
+/* ---- the song loading screen ---- */
+const LX={t0:0,rdy:0,hd:0,dn:0,go:0,beat:0,raf:0,iv:0,tm:[]};
+const lxT=(f,ms)=>{LX.tm.push(setTimeout(f,ms))},lxMk=m=>m.mk||m.by||S.nm||'Unknown';
+function lxClr(){LX.tm.forEach(clearTimeout);LX.tm=[];clearInterval(LX.iv);cancelAnimationFrame(LX.raf);LX.raf=0;LX.rdy=0;LX.go=0;LX.beat=0;
+ for(const i of['#lxk','#lxs']){const e=$(i);if(e)e.remove()}
+ const s=$('#sL');if(s)s.classList.remove('in','go');const c=$('#lci');if(c)c.className='';const r=$('#lcr');if(r)r.style.transform=''}
+/* where a screen element is inside the game, also when the phone is held upright and the whole game is turned sideways */
+function lxRect(e){const r=e.getBoundingClientRect();if(!document.documentElement.classList.contains('rot'))return{x:r.left,y:r.top,w:r.width,h:r.height};
+ const H0=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--h'))||innerWidth;return{x:r.top,y:H0-r.right,w:r.height,h:r.width}}
+/* the map background as a tiny picture (it gets blurred on the loading and results screens) */
+function lxSnap(){try{const b=BG;if(!b||!b.el)return'';const e=b.el,w=b.vid?e.videoWidth:e.naturalWidth,h=b.vid?e.videoHeight:e.naturalHeight;if(!w||!h)return'';
+ const c=document.createElement('canvas');c.width=192;c.height=108;const x=c.getContext('2d'),s=Math.max(192/w,108/h);x.drawImage(e,(192-w*s)/2,(108-h*s)/2,w*s,h*s);return c.toDataURL('image/jpeg',.8)}catch(e){return''}}
+const lxBrt=d=>{const s=$('#sL');if(s)s.style.setProperty('--lbr',Math.max(.16,1-d*.95).toFixed(2))};
+function lxBg(m){if(!m.bg)return;const u=lxSnap(),b=$('#lbx');if(u&&b){b.style.backgroundImage='url('+u+')';b.classList.add('rd')}}
+function lxLoop(){LX.raf=requestAnimationFrame(lxLoop);const r=$('#lcr');if(!r||!LX.beat)return;const k=Math.min(1,Math.max(0,bp))+.05*Math.sin(performance.now()/380);
+ r.style.transform='scale('+(1+k*.24).toFixed(3)+')';r.style.setProperty('--g',Math.max(0,Math.min(1,k)).toFixed(2))}
+async function load(m){
+ if(!m||!m.notes.length)return toast('Add some notes first');
+ if(LM&&mode=='load')return;
+ lxClr();LM=m;mode='load';
+ const sc=$('#sL');$('#lt').textContent=m.name;const ar=$('#lar');ar.textContent=m.art||'';ar.style.display=m.art?'':'none';
+ $('#ldu').textContent=fl(m.len||0);$('#ldn').textContent=m.dn||'Normal';$('#lmb').textContent=lxMk(m);
+ $('#lo').value=m.off||0;$('#lov').textContent=lov(m.off||0);const dv=m.dim==null?.45:m.dim;$('#ld').value=dv;$('#ldv').textContent=Math.round(dv*100)+'%';lxBrt(dv);
+ $('#ldr').style.display=m.bg?'':'none';$('#lfr').style.display=m.ly&&m.ly.length?'':'none';$('#lf2').value=S.lf||0;$('#lf2v').textContent=Math.round((S.lf||0)*100)+'%';
+ const bx=$('#lbx');bx.classList.remove('rd');bx.style.backgroundImage='';$('#lg').disabled=true;lsv('Loading audio…',.15);
+ mfNow(.5);
+ /* the song capsule grows until it fills the screen */
+ const cp=document.querySelector('#ls .sc.sel'),RMO=matchMedia('(prefers-reduced-motion: reduce)').matches,BW=document.body.clientWidth,BH=document.body.clientHeight;
+ const sh=document.createElement('div');sh.id='lxs';document.body.appendChild(sh);
+ const k=document.createElement('div');k.id='lxk';const r0=cp?lxRect(cp):{x:BW*.05,y:BH*.4,w:BW*.4,h:56};
+ k.style.cssText=`left:${r0.x}px;top:${r0.y}px;width:${r0.w}px;height:${r0.h}px`;k.innerHTML=`<div class="lxi">${cp?cp.innerHTML:'<div class="st"><div class="tt">'+esc(m.name)+'</div></div>'}</div>`;document.body.appendChild(k);
+ void k.offsetWidth;k.classList.add('ex');k.style.cssText=`left:0;top:0;width:${BW}px;height:${BH}px`;
+ const T=RMO?60:560;
+ lxT(()=>{if(LM!==m)return;show('#sL');sc.classList.add('in');k.classList.add('fo');lxT(()=>{k.remove();sh.remove()},420);
+  const c=$('#lci');c.className='a';lxT(()=>{LX.beat=1},700);lxT(()=>{c.classList.add('dn')},RMO?100:1500)},T);
+ LX.t0=performance.now();LX.hd=0;LX.dn=0;cancelAnimationFrame(LX.raf);lxLoop();
+ /* it starts by itself once everything is loaded (and the animation had time to play), but not while the settings are being used */
+ LX.iv=setInterval(()=>{if(LM!==m||LX.go)return;const n=performance.now();if(LX.rdy&&n-LX.t0>(RMO?900:3000)&&!LX.dn&&n-LX.hd>1600)lxGo()},150);
+ const bgp=lbg(m);
+ if(bgp&&bgp.then)bgp.then(()=>{if(LM===m)lxBg(m)}).catch(()=>0);
+ try{await au();if(!m.demo){const bf=await gb(m);if(LM!=m)return;if(!bf){toast('Import music in the editor first');return lback()}
+ lsv('Finding fountains…',.5);await new Promise(r=>setTimeout(r,40));if(!m.dr){m.dr=dd(bf);sv()}}
+ lsv('Loading background…',.8);await bgp;if(LM!=m)return;lxBg(m);lsv('Ready',1);$('#lg').disabled=false;LX.rdy=1}catch(e){toast('Could not load this song');lback()}}
+function lxGo(){if(LX.go||!LM)return;LX.go=1;clearInterval(LX.iv);mfW=0;mfSet(0,.7);$('#sL').classList.add('go');lxT(()=>{if(LM)lgo()},520)}
+function lback(){LM=null;lxClr();sv();menu()}
+function lgo(){const m=LM;if(!m)return;LX.go=1;clearInterval(LX.iv);LM=null;sv();play(m)}
+(()=>{const s=$('#lst');if(!s)return;const h=()=>{LX.hd=performance.now()};
+ s.addEventListener('pointerdown',()=>{LX.dn=1;h()});s.addEventListener('input',h);addEventListener('pointerup',()=>{if(LX.dn){LX.dn=0;h()}});addEventListener('pointercancel',()=>{LX.dn=0});
+ $('#ld').addEventListener('input',e=>lxBrt(+e.target.value))})();
+
+/* ---- the results screen ---- */
+const RZ={tm:[],raf:0,k:0,fin:null},RZC={SS:'#ffd34d',S:'#ffb84d',A:'#7bffb2',B:'#6fb7ff',C:'#c58bff',D:'#ff9f6a',F:'#ff5d6a'};
+const rzT=(f,ms)=>{RZ.tm.push(setTimeout(f,ms))};
+function rzClr(){RZ.tm.forEach(clearTimeout);RZ.tm=[];cancelAnimationFrame(RZ.raf);RZ.fin=null}
+/* the song keeps playing, muffled, from the part you hear in the song list */
+function rzMus(m){if(!ac||!m||m.demo)return;const b=bufs[aK(m)];if(!b)return;spv();
+ const f=Math.min(m.dr&&m.dr.length?Math.max(0,m.dr[0]-8):b.duration*.3,Math.max(0,b.duration-2)),s=ac.createBufferSource();s.buffer=b;s.connect(an);s.start(0,f);PV={s,m,b,t0:ac.currentTime-f,q:f}}
+function rsNew(o){
+ rzClr();const key=++RZ.k,g=o.g,me=(olIn()&&S.on.me)?S.on.me:{name:S.nm},col=RZC[o.r]||'#fff',acc=o.acc;
+ mfNow(.05);try{rzMus(g.m)}catch(e){}
+ const d=new Date(),ds=d.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'})+' · '+d.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'}),
+  score=Math.floor(scv(g)),cap=S.sg?`<span class="rzcap"> / ${gmax(g.md).toLocaleString()}</span>`:'',
+  st=(c,l,v)=>`<div class="rzk ${c}"><small>${l}</small><b data-cu="${v}">0</b></div>`,
+  tpv=o.na?'Assisted':o.ork?o.tp.toFixed(2):'Unranked';
+ $('#sR').innerHTML=`<div class="rzw" id="rzw"><div class="rzb" id="rzb"></div><div class="rzv"></div>
+<div class="rzc" id="rzc"><div class="rzh">${olAv(me,'rzav')}<div class="rzn"><b>${esc(me.name||S.nm)}</b><small>${ds}</small></div>${o.g.ml?`<span class="rzmd">${esc(o.g.ml)}</span>`:''}</div>
+<div class="rzm"><b>${esc(g.m.name)}</b><span>${esc(g.m.dn||'Normal')}${g.m.art?' · '+esc(g.m.art):''}</span></div>
+<div class="rzs">${st('k3','300',o.h[0])}${st('k1','100',o.h[1])}${st('k0','30',o.h[2])}${st('km','MISS',g.ms)}<div class="rzk kt"><small>TP</small><b class="${o.ork&&!o.na?'':'no'}">${tpv}</b></div></div>
+<div class="rzf"><div class="rzsc"><small>SCORE</small><div><b data-cu="${score}">0</b>${cap}</div></div><div class="rzpl"><small>MAP PLACE</small><b id="rzpl">${o.ork&&olIn()?'…':'—'}</b></div></div></div>
+<div class="rzr" id="rzr"><div class="rzrg"><svg viewBox="0 0 100 100"><circle class="rzt" cx="50" cy="50" r="45"/><circle class="rzg" id="rzg" cx="50" cy="50" r="45" style="stroke:${col}"/></svg>
+<div class="rzcn"><div class="rzpc" id="rzpc"><b data-cu="${acc}" data-f="a">0.00%</b><small>ACCURACY</small></div><div class="rzrk" id="rzrk" style="color:${col};text-shadow:0 0 22px ${col}">${o.r}</div></div></div>
+<div class="rzac" id="rzac">${acc.toFixed(2)}% · max combo ${g.mx}</div></div>
+<div class="rzbt" id="rzbt"><div id="rkr"></div><button class="b" onclick="rzDet()">Details</button><button class="b" onclick="menu()">Menu</button><button class="b pr" onclick="play(G.m)">Retry</button></div>
+<div class="rzd" id="rzd" onclick="rzDet()"><div class="rzdb" onclick="event.stopPropagation()"><h3>TP DETAILS</h3>${o.bars}<p>Max combo ${g.mx} · 300×${o.h[0]} · 100×${o.h[1]} · 30×${o.h[2]} · Miss×${g.ms}</p>${o.na||!o.ork?'':`<p>Profile TP ${tpw().toFixed(2)}${o.gain>.005?' (+'+o.gain.toFixed(2)+')':''}</p>`}<button class="b" onclick="rzDet()">Close</button></div></div></div>`;
+ const u=lxSnap();if(u)$('#rzb').style.backgroundImage='url('+u+')';
+ const el=$('#rzw'),RMO=matchMedia('(prefers-reduced-motion: reduce)').matches,C=2*Math.PI*45,cu=[];
+ el.querySelectorAll('[data-cu]').forEach((e,i)=>{const a=e.dataset.f=='a',sc=e.closest('.rzsc');cu.push([e,+e.dataset.cu,a?1500:sc?500:380+i*80,a?1700:sc?1500:650,a?x=>x.toFixed(2)+'%':x=>Math.round(x).toLocaleString()])});
+ const off=C*(1-Math.min(100,acc)/100),gr=$('#rzg');gr.style.strokeDasharray=C;gr.style.strokeDashoffset=C;
+ const fin=()=>{if(RZ.k!=key||!document.getElementById('rzw'))return;RZ.fin=null;cancelAnimationFrame(RZ.raf);cu.forEach(([e,v,,,f])=>{e.textContent=f(v)});el.classList.add('s1','s2','s3','s4','s5');gr.style.transition='none';gr.style.strokeDashoffset=off};
+ RZ.fin=fin;
+ if(RMO)return fin();
+ el.classList.add('s1');rzT(()=>el.classList.add('s2'),1050);rzT(()=>{el.classList.add('s3');gr.style.strokeDashoffset=off},1450);rzT(()=>el.classList.add('s4'),3250);rzT(()=>el.classList.add('s5'),3500);
+ const t0=performance.now(),f=()=>{if(RZ.k!=key||!document.getElementById('rzw'))return;const n=performance.now()-t0;let more=0;cu.forEach(([e,v,d,t,fm])=>{const p=Math.min(1,Math.max(0,(n-d)/t));e.textContent=fm(v*(1-Math.pow(1-p,3)));if(p<1)more=1});if(more)RZ.raf=requestAnimationFrame(f)};RZ.raf=requestAnimationFrame(f);
+ el.addEventListener('pointerdown',e=>{if(e.target.closest('button,.rzd'))return;if(RZ.fin)RZ.fin()})}
+function rzDet(){const e=$('#rzd');if(e)e.classList.toggle('on')}
+/* the place on the map's online list arrives when the ranking answers */
+function rsPlace(r){const e=document.getElementById('rzpl');if(!e)return;if(r&&r.mapRank){e.textContent='#'+r.mapRank;e.parentNode.classList.add('on')}else if(e.textContent=='…')e.textContent='—'}
 
 </script></body></html>

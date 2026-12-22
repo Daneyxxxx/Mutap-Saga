@@ -79,15 +79,11 @@ Your Music. Your Rhythm. Your Saga.
 
 ---
 
-## ✨ Core Features
+<img width="2048" height="2048" alt="68706" src="https://github.com/user-attachments/assets/3e3e8c7e-e1b5-4eaa-ac86-7010abb2a558" />
 
-- **🎮 Rhythm Gameplay:** Hit circles on time with the music to build accuracy and high scores.
-- **🎼 Custom Songs (Mutaps):** Import, export, search, and organize your personal song library.
-- **🛠️ Built-In Map Editor:** Place notes and configure BPM and timing points directly in-game.
-- **📝 Lyrics Support:** Follow along with dedicated lyrics mode while playing.
-- **🔄 Replays:** Record, save, and rewatch your past gameplay runs.
-- **🌐 Online Multiplayer:** Join rooms, chat globally or in lobbies, and compare match results.
-- **💻 Multi-Platform:** Built for Android, Windows, and macOS with automatic update checks.
+**Mutap:Saga**
+**Drawing and Design:** gingeruh
+
 
 ---
 

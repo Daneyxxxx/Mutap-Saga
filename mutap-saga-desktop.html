@@ -352,7 +352,14 @@ html.short .oc{padding:8px 10px;gap:6px}html.short .oav{width:48px;height:48px;f
 #sph .spht{flex:1;min-width:0;font-size:15px;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #sph .sphb{display:flex;gap:8px;flex:none}
 #sph .b.sm{padding:8px 13px;font-size:13px}
-#spg{flex:1;min-height:0;display:grid;justify-content:center;align-content:center;gap:10px;overflow:auto;padding:2px}
+#spbd{flex:1;min-height:0;display:flex;gap:8px}
+#spch{display:none;flex:none;width:min(300px,38vw);flex-direction:column;min-height:0}
+#spch.on{display:flex}
+#spch .cht{flex:1}
+#spcn{display:inline-block;margin-left:6px;min-width:18px;padding:0 5px;border-radius:9px;background:#ff5fa8;font-size:11px;font-style:normal;font-weight:800;line-height:18px}
+#spcn:empty{display:none}
+@media (orientation:portrait){#spbd{flex-direction:column}#spch{width:auto;height:36%}}
+#spg{flex:1;min-width:0;min-height:0;display:grid;justify-content:center;align-content:center;gap:10px;overflow:auto;padding:2px}
 #spe{align-self:center;justify-self:center;text-align:center;padding:30px}
 .spc,.spxb{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:7px;display:flex;flex-direction:column;gap:6px;min-width:0;overflow:hidden}
 .spc .spv{cursor:pointer}
@@ -1553,7 +1560,7 @@ function muMsg(m){switch(m.t){
  case'pong':{const t1=Date.now(),rtt=t1-m.c;MU.smp.push([rtt,m.s+rtt/2-t1]);if(MU.smp.length>8)MU.smp.shift();MU.off=MU.smp.reduce((a,b)=>b[0]<a[0]?b:a)[1];break}
  case'rooms':{if(mode=='mlb')muRoomsHtml(m);break}
  case'gchat':{MU.gl.push(m);if(MU.gl.length>80)MU.gl.shift();if(mode=='mlb')muChat('gcl',MU.gl);break}
- case'chat':{MU.rl.push(m);if(MU.rl.length>80)MU.rl.shift();if(mode=='mrm')muChat('rcl',MU.rl);break}
+ case'chat':{MU.rl.push(m);if(MU.rl.length>80)MU.rl.shift();if(mode=='mrm')muChat('rcl',MU.rl);if(SPE.on)spChat(m);break}
  case'room':{const first=!MU.room||MU.room.id!=m.room.id;MU.room=m.room;MU.on=1;if(m.joined||first){MU.rl=[];MU.hs='';muEnter()}else{if(mode=='mrm')muRoomRender()}muHas();spSync();break}
  case'left':case'kicked':{const ld=LX.mp||mode=='load'&&MU.pl;if(ld)muLdAbort();muPvOff();MU.room=null;MU.on=0;MU.pl=0;if(m.t=='kicked')toast('You were removed from the room');if(ld||mode=='mrm'||mode=='mrs'||mode=='obr')muLobby();break}
  case'start':if(spWatch())spStart(m);else muStart(m);break;
@@ -1940,24 +1947,38 @@ const spMd=u=>{const o=mdZ(),m=muMk((SPE.smods||{})[u]);for(const[k]of MODS)if(m
 
 /* ---- the room says I am (or am no longer) a spectator ---- */
 function spSync(){const m=spMe();if(!MU.room||!m||!m.sp){if(SPE.on)spClose();return}if(!SPE.on)spOpen();spPlayers();spHead()}
-function spOpen(){if(SPE.on)return;SPE.on=1;const el=document.createElement('div');el.id='spw';el.innerHTML='<div id="sph"></div><div id="spg"></div>';document.body.appendChild(el);SPE.t4=0;SPE.hk='';spHead();spPlayers();SPE.raf=requestAnimationFrame(spLoop);addEventListener('resize',spLayout);addEventListener('keydown',spKey,true)}
-function spClose(all){SPE.on=0;cancelAnimationFrame(SPE.raf);removeEventListener('resize',spLayout);removeEventListener('keydown',spKey,true);const e=$('#spw');if(e)e.remove();SPE.cards.clear();SPE.mx=null;SPE.hk='';
+function spOpen(){if(SPE.on)return;SPE.on=1;const el=document.createElement('div');el.id='spw';el.innerHTML='<div id="sph"><div class="spht" id="spht"></div><div class="sphb"><span id="spha"></span><button class="b sm" onclick="spChatToggle()">💬 Chat<i id="spcn"></i></button><button class="b sm" onclick="spExit()">Exit Spectating</button></div></div><div id="spbd"><div id="spg"></div><div id="spch"><div class="cht"><div class="cl" id="spcl"></div><div class="cr"><input type="text" id="spci" maxlength="140" placeholder="Message the room…" onkeydown="if(event.key==\'Enter\')spSay()"><button class="b" onclick="spSay()">Send</button></div></div></div></div>';document.body.appendChild(el);SPE.t4=0;SPE.hk='';if(SPE.co===undefined)SPE.co=innerWidth>=1000;SPE.cu=0;spChatShow();spHead();spPlayers();SPE.raf=requestAnimationFrame(spLoop);addEventListener('resize',spLayout);addEventListener('keydown',spKey,true)}
+function spClose(all){spMusicOff();SPE.on=0;cancelAnimationFrame(SPE.raf);removeEventListener('resize',spLayout);removeEventListener('keydown',spKey,true);const e=$('#spw');if(e)e.remove();SPE.cards.clear();SPE.mx=null;SPE.hk='';
  if(all){SPE.live=0;SPE.ev={};SPE.sims.clear();SPE.sc={};SPE.lead=null;SPE.res=null;SPE.pl=[]}}
 function spKey(e){if(e.key=='Escape'){e.stopImmediatePropagation();e.preventDefault();if(SPE.mx&&!SPE.mx.closing)spMin()}}
 
 /* ---- the match starts / ends ---- */
 function spStart(m){SPE.at=m.at;SPE.map=m.map;SPE.smods=m.mods||{};MU.at=m.at;MU.map=m.map;MU.smods=SPE.smods;MU.sc=[];SPE.sc={};SPE.ev={};SPE.sims.clear();SPE.res=null;SPE.lead=null;SPE.live=1;
- SPE.pl=(MU.room?MU.room.p:[]).filter(p=>SPE.smods[p.u]).map(p=>({u:p.u,n:p.n,cc:p.cc}));MU.pk=undefined;spv();spModalClose();
+ SPE.pl=(MU.room?MU.room.p:[]).filter(p=>SPE.smods[p.u]).map(p=>({u:p.u,n:p.n,cc:p.cc}));MU.pk=undefined;spv();SPE.mu=0;spModalClose();
  if(SPE.on){spMin(1);for(const c of SPE.cards.values()){c.ds=0;c.ok='?';c.fl=null;c.cv.width=c.cv.width}SPE.hk='';spPlayers();spHead();spTick()}}
-function spResults(m){SPE.live=0;SPE.res=m;SPE.ev={};SPE.sims.clear();MU.pl=0;
+function spResults(m){SPE.live=0;SPE.res=m;SPE.ev={};SPE.sims.clear();MU.pl=0;spMusicOff();MU.pk=undefined;if(MU.room&&MU.room.map&&mode=='mrm')muPv(muLocal(MU.room.map));
  if(!SPE.on){toast('Match finished'+(m.r&&m.r[0]?': '+m.r[0].n+' won':''),4000);return}
  spMin(1);SPE.hk='';spPlayers();spHead();spModal(m)}
 function spEvents(m){if(!m.u||!Array.isArray(m.e))return;const a=SPE.ev[m.u]||(SPE.ev[m.u]=[]);for(let i=0;i<m.e.length;i++)a.push(m.e[i])}
 function spScores(){const L=MU.sc||[];SPE.sc={};for(const x of L)SPE.sc[x.u]=x;let b=SPE.lead,bs=b&&SPE.sc[b]?SPE.sc[b].sc:0;for(const x of L)if(x.sc>bs){b=x.u;bs=x.sc}if(b!==SPE.lead&&bs>0)SPE.lead=b}
 
+/* ---- the music: the picked mutap's own song, in time with the screens (never the Mutap Saga theme) ---- */
+async function spMusic(){const lm=SPE.map&&muLocal(SPE.map);if(!lm||!SPE.live||SPE.mu===SPE.at)return;SPE.mu=SPE.at;const at=SPE.at;
+ try{await au();const b=await gb(lm);if(!b||!SPE.live||!SPE.on||SPE.at!==at)return;const rt=spRt();if(rt>=b.duration-.5)return;
+  spv();bus.disconnect();nb();mt0=0;const s=ac.createBufferSource();s.buffer=b;s.connect(an);const t0=ac.currentTime-rt;
+  if(rt<0)s.start(ac.currentTime-rt,0);else s.start(0,rt);PV={s,m:lm,b,t0,q:rt,sp:1}}catch(e){}}
+function spMusicOff(){SPE.mu=0;if(PV&&PV.sp)spv()}
+
 /* ---- header ---- */
-function spHead(){const r=MU.room,el=$('#sph');if(!r||!el)return;const mp=r.map,lm=mp&&muLocal(mp),host=r.host==MU.id,k=JSON.stringify([SPE.live,mp&&mp.id,!!lm,host,r.state]);if(k===SPE.hk)return;SPE.hk=k;
- el.innerHTML=`<div class="spht">👁 <b>SPECTATING</b><span class="olm"> · ${SPE.live?'match live':'waiting for the match to start'}${mp?' · '+esc(mp.name):' · no mutap picked yet'}</span></div><div class="sphb">${mp&&!lm?`<button class="b pr sm" onclick="olDl('${esc(String(mp.id))}',this)">⬇ Download mutap</button>`:''}${host&&!SPE.live&&r.state=='lobby'?`<button class="b pr sm" ${mp?'':'disabled'} onclick="muSend({t:'start',lead:8000})">▶ Start match</button>`:''}<button class="b sm" onclick="spExit()">Exit Spectating</button></div>`}
+function spHead(){const r=MU.room,el=$('#spht');if(!r||!el)return;const mp=r.map,lm=mp&&muLocal(mp),host=r.host==MU.id,k=JSON.stringify([SPE.live,mp&&mp.id,!!lm,host,r.state]);if(k===SPE.hk)return;SPE.hk=k;
+ el.innerHTML=`👁 <b>SPECTATING</b><span class="olm"> · ${SPE.live?'match live':'waiting for the match to start'}${mp?' · '+esc(String(mp.name)):' · no mutap picked yet'}</span>`;
+ $('#spha').innerHTML=`${mp&&!lm?`<button class="b pr sm" onclick="olDl('${esc(String(mp.id))}',this)">⬇ Download mutap</button>`:''}${host&&!SPE.live&&r.state=='lobby'?`<button class="b pr sm" ${mp?'':'disabled'} onclick="muSend({t:'start',lead:8000})">▶ Start match</button>`:''}`}
+
+/* ---- room chat for the spectator ---- */
+function spChatShow(){const p=$('#spch');if(!p)return;p.classList.toggle('on',!!SPE.co);const n=$('#spcn');if(n)n.textContent=SPE.cu>0&&!SPE.co?SPE.cu>9?'9+':SPE.cu:'';if(SPE.co){SPE.cu=0;if(n)n.textContent='';muChat('spcl',MU.rl);const l=$('#spcl');if(l)l.scrollTop=l.scrollHeight}spLayout()}
+function spChatToggle(){SPE.co=!SPE.co;SPE.cu=0;spChatShow()}
+function spChat(m){if(!$('#spcl'))return;muChat('spcl',MU.rl);if(!SPE.co&&!(m&&m.sys)){SPE.cu++;spChatShow()}}
+function spSay(){const i=$('#spci');if(!i)return;const v=i.value.trim();if(!v)return;muSend({t:'chat',m:v});i.value='';i.focus()}
 
 /* ---- the screens ---- */
 function spTpl(p,big){const el=document.createElement('div');el.className=big?'spxb':'spc';el.innerHTML='<div class="spn"><span class="spf"></span><b></b><span class="spcc"></span><span class="spmd"></span></div><div class="spv"><canvas></canvas><div class="spo t-off"></div></div><div class="spb"><i class="spbf"></i><span class="spbs">0</span></div>';
@@ -1979,7 +2000,7 @@ function spSize(c,w){const bw=Math.min(720,Math.round(w*Math.min(devicePixelRati
 function spOvKey(c){if(!SPE.live)return'wait';const lm=SPE.map&&muLocal(SPE.map);if(!lm)return'dl';const s=SPE.sc[c.u]||{};if(s.d)return'left';if(spRt()<-3.2)return'load';const m=SPE.sims.get(c.u);if(s.f&&m&&m.g&&m.g.n.length&&m.g.sx>m.g.n[m.g.n.length-1].t+1)return'fin';return''}
 function spOv(c,k){if(c.ok===k)return;c.ok=k;const mp=SPE.map||(MU.room&&MU.room.map)||{};c.ov.className='spo t-'+(k||'off');
  c.ov.innerHTML=k=='wait'?'<div class="spwi">⏳</div><div>Waiting for the match to start…</div>':k=='load'?`<div class="spring"></div><b>${esc(String(mp.name||''))}</b><div class="olm">${esc(String(mp.art||''))}</div><div class="olm">Loading…</div>`:k=='dl'?`<div>You do not have this mutap yet</div><button class="b pr sm" onclick="event.stopPropagation();olDl('${esc(String(mp.id))}',this)">⬇ Download mutap #${esc(String(mp.id))}</button><div class="olm">The match keeps going, the screens start as soon as it is downloaded.</div>`:k=='left'?'<div>LEFT THE MATCH</div>':k=='fin'?'<div class="spbd">✔ FINISHED</div>':''}
-function spTick(){if(!SPE.on)return;spHead();
+function spTick(){if(!SPE.on)return;spHead();if(SPE.live)spMusic();
  for(const c of SPE.cards.values()){if(SPE.live&&SPE.map&&muLocal(SPE.map))spSim(c.p);spOv(c,spOvKey(c))}
  if(SPE.mx)spOv(SPE.mx,spOvKey(SPE.mx))}
 

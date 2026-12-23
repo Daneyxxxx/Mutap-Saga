@@ -345,9 +345,68 @@ html.short .oc{padding:8px 10px;gap:6px}html.short .oav{width:48px;height:48px;f
 .upp.ok i{background:#7bffb2}.upp.er i{background:#ff5a5a}
 .upcw{display:flex;gap:10px;flex-wrap:wrap}.upcw .upc{flex:1 1 235px}
 @media(max-height:460px){.upb{gap:6px}.upb h2{font-size:17px}.upk{padding:9px 12px}.upc{padding:9px 12px}.upb .b{padding:7px 11px}.upc small,.upk small{margin-top:2px}}
+/* ---- spectator mode ---- */
+#tz{z-index:8600}
+#spw{position:fixed;inset:0;z-index:8000;display:flex;flex-direction:column;background:radial-gradient(120% 90% at 50% 0%,#2a1360 0%,#120a2c 60%,#0a0518 100%);color:#fff;padding:max(10px,env(safe-area-inset-top)) 12px 12px;gap:8px;font-family:inherit}
+#sph{display:flex;align-items:center;gap:10px;flex:none;flex-wrap:wrap}
+#sph .spht{flex:1;min-width:0;font-size:15px;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sph .sphb{display:flex;gap:8px;flex:none}
+#sph .b.sm{padding:8px 13px;font-size:13px}
+#spg{flex:1;min-height:0;display:grid;justify-content:center;align-content:center;gap:10px;overflow:auto;padding:2px}
+#spe{align-self:center;justify-self:center;text-align:center;padding:30px}
+.spc,.spxb{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:7px;display:flex;flex-direction:column;gap:6px;min-width:0;overflow:hidden}
+.spc .spv{cursor:pointer}
+.spn{display:flex;align-items:center;gap:6px;font-size:14px;min-height:22px;white-space:nowrap;overflow:hidden}
+.spn b{overflow:hidden;text-overflow:ellipsis}
+.spn .spcc{flex:none}
+.spn .spmd{margin-left:auto;font-size:11px;font-weight:800;opacity:.75;letter-spacing:.06em}
+.spf{display:inline-block;min-width:1px;font-size:16px;transform-origin:20% 100%}
+.spf.pop{animation:spPop .6s cubic-bezier(.22,1,.36,1)}
+@keyframes spPop{0%{transform:scale(0) rotate(-40deg)}55%{transform:scale(1.55) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
+.spv{position:relative;width:100%;border-radius:11px;overflow:hidden;background:#0b0620;flex:none}
+.spxb .spv{flex:1;min-height:0;width:auto}
+.spv canvas{position:static;inset:auto;display:block;width:100%;height:100%}
+.spo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:10px;background:rgba(8,3,22,.84);font-size:13px;font-weight:700;transition:opacity .45s;overflow:hidden}
+.spo.t-off{opacity:0;pointer-events:none}
+.spo.t-fin{background:transparent;justify-content:flex-end;padding-bottom:8px;pointer-events:none}
+.spo.t-left{background:rgba(8,3,22,.62);color:#ff9a9a;letter-spacing:.1em}
+.spbd{padding:3px 12px;border-radius:999px;background:rgba(123,255,178,.2);border:1px solid rgba(123,255,178,.5);color:#9dffc8;font-size:12px;font-weight:800;letter-spacing:.08em}
+.spwi{font-size:26px;animation:spPulse 1.6s ease-in-out infinite}
+@keyframes spPulse{0%,100%{opacity:.45;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+.spring{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:#ff8fc8;animation:spSpin 1s linear infinite;margin-bottom:2px}
+@keyframes spSpin{to{transform:rotate(360deg)}}
+.spb{position:relative;height:26px;border-radius:13px;background:rgba(255,255,255,.09);overflow:hidden;flex:none}
+.spbf{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:13px;background:linear-gradient(90deg,#6a4dff,#c04dff 55%,#ff5fa8);box-shadow:0 0 14px rgba(255,95,168,.45)}
+.spbs{position:absolute;right:11px;top:0;bottom:0;display:flex;align-items:center;font-weight:800;font-size:14px;text-shadow:0 1px 3px rgba(0,0,0,.6);font-variant-numeric:tabular-nums}
+/* maximized screen */
+#spx{position:absolute;inset:0;z-index:5;background:rgba(6,2,18,0);transition:background .38s;overflow:hidden}
+#spx.go{background:rgba(6,2,18,.8)}
+.spxb{position:fixed;background:#150a30;border-radius:20px;padding:10px;gap:8px;box-shadow:0 20px 60px rgba(0,0,0,.6);transition:left .4s cubic-bezier(.22,1,.36,1),top .4s cubic-bezier(.22,1,.36,1),width .4s cubic-bezier(.22,1,.36,1),height .4s cubic-bezier(.22,1,.36,1)}
+.spxb .spn{font-size:17px;padding-right:44px}
+.spxb .spb{height:30px;border-radius:15px}
+.spxb .spbs{font-size:17px}
+.spxx{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:16px;font-weight:800;z-index:3}
+/* match finished */
+#spm{position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;background:rgba(6,2,18,.62);animation:spFade .3s}
+@keyframes spFade{from{opacity:0}to{opacity:1}}
+.spmc{width:min(94vw,700px);max-height:88%;overflow:auto;background:#1a0d3a;border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 60px rgba(0,0,0,.6);animation:spUp .4s cubic-bezier(.22,1,.36,1)}
+@keyframes spUp{from{transform:translateY(24px) scale(.96)}to{transform:none}}
+.spmh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.spr{display:flex;flex-direction:column;gap:5px;padding:8px 10px;border-radius:13px;background:rgba(255,255,255,.06)}
+.spr1{display:flex;align-items:center;gap:7px;min-width:0}
+.spk{font-weight:900;opacity:.7;min-width:26px}
+.spnm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spac{margin-left:auto;font-size:12px;opacity:.8;font-weight:700}
+.spsc{font-weight:900;font-size:16px;min-width:84px;text-align:right;font-variant-numeric:tabular-nums}
+.sprb{height:9px;border-radius:5px;background:rgba(255,255,255,.09);overflow:hidden}
+.sprb i{display:block;height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,#6a4dff,#c04dff 55%,#ff5fa8);transition:width 1.1s cubic-bezier(.22,1,.36,1)}
+.spst{display:flex;gap:6px;flex-wrap:wrap;font-size:12px}
+.spst span{display:inline-flex;align-items:baseline;gap:5px;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.08);font-weight:800;font-variant-numeric:tabular-nums}
+.spst b{font-size:10px;letter-spacing:.08em;opacity:.7}
+.spst .j3 b{color:#fff;opacity:1}.spst .j1 b{color:#88ccff;opacity:1}.spst .j0 b{color:#ffaa66;opacity:1}.spst .jm b{color:#ff7a7a;opacity:1}
 </style></head><body><div id="iv"><div id="ivb"><video id="ivv" src="intro.mp4" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" preload="auto" playsinline webkit-playsinline disablepictureinpicture></video><div id="ivl"><div id="ivt"><i id="ivf"></i></div><div id="ivp">0%</div></div></div><div id="ivh">&#128263; tap for sound</div></div><div id="wn"><div class="wi">⚠</div><h2>WARNING</h2><p>This game has <b>flashing lights</b>, pulsing glows and fast-moving visuals. They can trigger <b>seizures</b> in people with photosensitive epilepsy, and may cause <b>eye strain, headaches, dizziness or eye twitching</b>.</p><p>If you have ever had a seizure, ask a doctor before playing. If you feel unwell at any point, stop playing right away. You can calm the effects down in Settings (Effect intensity).</p><button class="b" id="wk" disabled>Continue</button></div>
 <canvas id="c"></canvas><div id="mpb" onclick="mpc(0)"></div><div id="mp"></div><div id="vq"><div class="r"><b style="letter-spacing:.2em;flex:1">VOLUME</b><button class="b" onclick="vqClose()">Done</button></div><div>Music <span class="vmv"></span></div><input type="range" class="vmr" min="0" max="100" step="1" oninput="volIn('m',this.value)" onchange="volEnd('m')"><div>Effects <span class="vev"></span></div><input type="range" class="ver" min="0" max="100" step="1" oninput="volIn('e',this.value)" onchange="volEnd('e')"></div>
-<div class="s" id="sI" style="justify-content:center;align-items:center;text-align:center"><h1 id="ti" style="font-size:min(calc(var(--h)*.13),64px);white-space:nowrap">MUTAP SAGA</h1><p style="opacity:.7;letter-spacing:.3em">TAP TO ENTER</p><small style="opacity:.45">build 32 · multiplayer song entrance</small></div>
+<div class="s" id="sI" style="justify-content:center;align-items:center;text-align:center"><h1 id="ti" style="font-size:min(calc(var(--h)*.13),64px);white-space:nowrap">MUTAP SAGA</h1><p style="opacity:.7;letter-spacing:.3em">TAP TO ENTER</p><small style="opacity:.45">build 33 · spectator mode</small></div>
 <div id="vzo" onclick="vzClose()"><canvas id="vzc"></canvas><div id="vzh">tap anywhere to go back</div></div>
 <div class="s" id="sM"><div class="tb"><div class="wm"><canvas id="mlg" onclick="vzOpen()"></canvas></div><div id="md"></div><button class="b ib" onclick="prof()">👤</button><button class="b ib" onclick="olOpen()">🌐</button><button class="b ib" onclick="$('#imf').click()">📥</button><button class="b ib" onclick="dirs()">📁</button><button class="b ib" onclick="rset();mode='set';show('#sS')">⚙</button></div>
 <div id="sb"><div id="lc"><div id="ls"></div><button class="b" onclick="edit({id:Date.now()+'',name:'New Mutap',dn:'Normal',od:5,cs:5,drop:1.4,len:0,v:2,notes:[]})">＋ New mutap</button></div><div id="ip"></div></div><input type="file" id="imf" multiple hidden></div>
@@ -875,7 +934,7 @@ const m=o.q.slice().sort((p,q)=>p-q)[o.q.length>>1],e=m-o.z,d=Math.min(50,n-o.u)
 if(o.q.length<30||Math.abs(e)>150)o.z=m;else if(Math.abs(e)>5)o.z+=cl(e*(1-Math.exp(-d/600)),d*.04);
 return((T==null?n:T)-o.z)/1000}
 /* with T = the time of the frame being drawn; without T = right now (used to judge taps) */
-function gnow(T){if(G.p)return G.pn;const v=(smc(G.ck,clk()-G.t0,T)-(S.fd||0)/1000)*G.r;return T==null?v:(G.ln=Math.max(G.ln,v))}
+function gnow(T){if(G.sx!=null)return G.sx;if(G.p)return G.pn;const v=(smc(G.ck,clk()-G.t0,T)-(S.fd||0)/1000)*G.r;return T==null?v:(G.ln=Math.max(G.ln,v))}
 function gp(){const jy=H*(1-S.h),u=Math.min(W,H),now=gnow(frT),sp=(jy+60)/G.dr,nn=G.n,wd=G.w,r=CR(G.cs),top=-Math.max(60,r+8);let cue=-1,nxt=null,last=G.i;G.nw=now;G.nT=frT;if(G.rp){const e=G.rp.ev;while(G.ri<e.length&&e[G.ri]<=now){hit(e[G.ri+1],e[G.ri]);G.ri+=2}}
 while(G.fj<G.fq.length&&now>=G.fq[G.fj]){if(now-G.fq[G.fj]<1)drop();G.fj++}
 if(G.m.demo){if(TBUF&&!G.sb){if(G.tb===undefined){const n=ac.currentTime;let t=G.t0,o=0;if(t<n){o=(n-t)*G.r;t=n}G.tb=tsrc(t,G.r,!!G.m.sbn,o%TBUF.duration)}}else if(!G.tb)while(G.sb<(G.m.sbn||64)&&G.t0+G.sb*B/G.r<ac.currentTime+1.5){sy(G.t0+G.sb*B/G.r,G.m.sbn?G.sb%64:G.sb,B/G.r);G.sb++}}
@@ -905,7 +964,7 @@ X.font=`800 ${u*.05}px system-ui`;X.lineWidth=u*.012;X.strokeText('GET READY',W/
 if(!G.fl&&(now>G.len+.3||(G.i>=nn.length&&now>nn[nn.length-1].t+1)))end()}
 const RT=a=>a>=98?'SS':a>=93?'S':a>=85?'A':a>=70?'B':a>=55?'C':a>=40?'D':'F';
 function stp(){vqClose();if(G&&G.tb){tend(G.tb);G.tb=null}if(G){G.cd=null}$('#pz').textContent='II';if(G&&G.hg)G.hg.disconnect();if(G&&G.src)try{G.src.stop()}catch(e){}if(G&&G.p){G.p=0;ac.resume()}bus.disconnect();nb();mt0=0}
-function end(){stp();if(G.rp)return rend();if(G.mp&&!(G.hp>0||G.md.nf))return muFin();const ORK=olRk(G.m)=='ranked'&&!G.na,OPL=ORK?olPay(G):null,OMID=G.m.id;if(ORK)setTimeout(()=>olSub(OPL,OMID),80);const N=G.n.length,[a,b,c]=G.h,acc=(a*300+b*100+c*30)/(N*300)*100,r=RT(acc),k=G.m.id,na=G.na,mul=tmul(G.md),pt=tpp(G.sp,tst(G,0)),tp=na||!ORK?0:tpt(pt)*mul,was=tpw();
+function end(){if(G.sx!=null)return;stp();if(G.rp)return rend();if(G.mp&&!(G.hp>0||G.md.nf))return muFin();const ORK=olRk(G.m)=='ranked'&&!G.na,OPL=ORK?olPay(G):null,OMID=G.m.id;if(ORK)setTimeout(()=>olSub(OPL,OMID),80);const N=G.n.length,[a,b,c]=G.h,acc=(a*300+b*100+c*30)/(N*300)*100,r=RT(acc),k=G.m.id,na=G.na,mul=tmul(G.md),pt=tpp(G.sp,tst(G,0)),tp=na||!ORK?0:tpt(pt)*mul,was=tpw();
 if(!na){if(ORK&&(!S.b[k]||!S.b[k].rk||tp>S.b[k].tp))S.b[k]={rk:1,tp,r,nm:G.m.name,p:TPN.map(([,x])=>+(pt[x]*mul).toFixed(2)),mo:G.ml};S.pf.n++;S.pf.sc+=G.sc;S.pf.sg=(S.pf.sg||0)+gsc(G);S.pf.ac+=acc}const gain=tpw()-was;sv();try{if(!na)saveRep(acc,tp,r)}catch(e){}if(G.mp)return muFin();mode='res';show('#sR');
 const bars=na?'<p style="opacity:.7">Assisted play: no TP</p>':!ORK?'<p style="opacity:.7">Unranked mutap: no TP. Upload it from the editor and get it ranked.</p>':TPN.map(([n,x])=>{const v=pt[x]*mul,m=G.sp[x]*mul||1;return`<div class="pb"><span>${n}</span><i><b style="width:${Math.max(2,Math.min(100,v/m*100)).toFixed(0)}%"></b></i><em>${v.toFixed(1)}</em></div>`}).join('');
 rsNew({g:G,acc,r,tp,ork:ORK,na,h:[a,b,c],bars,gain});return;$('#sR').innerHTML=`<div style="text-align:center;margin:auto;display:flex;flex-direction:column;gap:6px"><div style="font-size:min(calc(var(--h)*.2),100px);font-weight:900;color:#d9545a;line-height:1">${r}</div><h2 style="margin:0">${Math.floor(scv(G)).toLocaleString()}${S.sg?'<span style="font-size:13px;opacity:.65"> / '+gmax(G.md).toLocaleString()+'</span>':''}</h2>${G.ml?`<div style="opacity:.75;font-size:13px">${G.ml}</div>`:''}<p style="margin:2px 0">${na?'':ORK?'TP '+tp.toFixed(2)+' <span style="opacity:.7">/ SS '+G.ss.toFixed(2)+'</span> · ':'Unranked · '}Accuracy ${acc.toFixed(2)}%</p>${bars}${na||!ORK?'':`<p id="rkr" style="margin:2px 0;font-size:13px">Sending to the ranking…</p><p style="margin:2px 0">Profile TP ${tpw().toFixed(2)}${gain>.005?' (+'+gain.toFixed(2)+')':''}</p>`}<p style="opacity:.8;margin:2px 0;font-size:13px">Max combo ${G.mx} · 300×${a} · 100×${b} · 30×${c} · Miss×${G.ms}</p><div class="r" style="justify-content:center"><button class="b" onclick="play(G.m)">Retry</button><button class="b" onclick="menu()">Menu</button></div></div>`}
@@ -1495,11 +1554,12 @@ function muMsg(m){switch(m.t){
  case'rooms':{if(mode=='mlb')muRoomsHtml(m);break}
  case'gchat':{MU.gl.push(m);if(MU.gl.length>80)MU.gl.shift();if(mode=='mlb')muChat('gcl',MU.gl);break}
  case'chat':{MU.rl.push(m);if(MU.rl.length>80)MU.rl.shift();if(mode=='mrm')muChat('rcl',MU.rl);break}
- case'room':{const first=!MU.room||MU.room.id!=m.room.id;MU.room=m.room;MU.on=1;if(m.joined||first){MU.rl=[];MU.hs='';muEnter()}else{if(mode=='mrm')muRoomRender()}muHas();break}
+ case'room':{const first=!MU.room||MU.room.id!=m.room.id;MU.room=m.room;MU.on=1;if(m.joined||first){MU.rl=[];MU.hs='';muEnter()}else{if(mode=='mrm')muRoomRender()}muHas();spSync();break}
  case'left':case'kicked':{const ld=LX.mp||mode=='load'&&MU.pl;if(ld)muLdAbort();muPvOff();MU.room=null;MU.on=0;MU.pl=0;if(m.t=='kicked')toast('You were removed from the room');if(ld||mode=='mrm'||mode=='mrs'||mode=='obr')muLobby();break}
- case'start':muStart(m);break;
- case'scores':MU.sc=m.s;break;
- case'results':muResults(m);break;
+ case'start':if(spWatch())spStart(m);else muStart(m);break;
+ case'scores':MU.sc=m.s;if(SPE.on)spScores();break;
+ case'results':if(spWatch())spResults(m);else muResults(m);break;
+ case'ev':spEvents(m);break;
  case'upd':{if(m.pf==olPf()&&m.build>BUILD)updCheck(0);break}
  case'err':{toast(m.m,5000);if(m.fatal){MU.ok=0;MU.on=0;MU.room=null;if(mode=='mlb'||mode=='mrm')olOpen()}break}}}
 
@@ -1549,16 +1609,16 @@ function muSlot(p){const el=document.createElement('div');el.className='ps scan'
 function muRoomRender(){const r=MU.room;if(!r)return;const me=MU.id,host=r.host==me,mp=r.map,mine=r.p.find(p=>p.u==me)||{},seen=new Set();
  $('#rmh').innerHTML=`<b style="font-size:18px">${esc(r.name)}</b> <span class="idb">CODE ${esc(r.code)}</span> ${r.pw?'🔒':''} <span class="olm">${r.p.length}/${r.max}${r.state=='play'?' · match in progress':''}</span>`;
  for(const p of r.p){seen.add(p.u);let s=MU.slots.get(p.u);if(!s){s=muSlot(p);MU.slots.set(p.u,s);$('#rmp').appendChild(s.el)}else if(!s.el.isConnected)$('#rmp').appendChild(s.el);
-  s.el.querySelector('.pst').innerHTML=`${p.h?'<span class="rkb">👑 HOST</span>':p.rd?'<span class="rkb">✔ READY</span>':'<span class="rkb pd">not ready</span>'}${mp&&!p.hs?' <span class="rkb pd">no mutap</span>':''}${r.free&&p.mo&&p.mo.k.length?' '+muChips(p.mo):''}${host&&p.u!=me&&r.state!='play'?` <button class="b sm" onclick="muSend({t:'host',u:'${p.u}'})">Make host</button> <button class="b sm" onclick="muSend({t:'kick',u:'${p.u}'})">Kick</button>`:''}`}
+  s.el.querySelector('.pst').innerHTML=`${p.sp?'<span class="rkb">👁 SPECTATING</span>'+(p.h?' <span class="rkb">👑 HOST</span>':''):p.h?'<span class="rkb">👑 HOST</span>':p.rd?'<span class="rkb">✔ READY</span>':'<span class="rkb pd">not ready</span>'}${mp&&!p.hs&&!p.sp?' <span class="rkb pd">no mutap</span>':''}${r.free&&p.mo&&p.mo.k.length?' '+muChips(p.mo):''}${host&&p.u!=me&&r.state!='play'?` <button class="b sm" onclick="muSend({t:'host',u:'${p.u}'})">Make host</button> <button class="b sm" onclick="muSend({t:'kick',u:'${p.u}'})">Kick</button>`:''}`}
  for(const[k,s]of MU.slots)if(!seen.has(k)){s.el.remove();MU.slots.delete(k)}
  const lm=mp&&muLocal(mp);
  {const mo=r.free?mine.mo||{k:[],sp:1}:r.mods,pr=S.mpre||[];$('#rmd').innerHTML=`<div class="r" style="flex-wrap:nowrap;align-items:center;gap:8px"><div style="flex:1;min-width:0"><div class="olh" style="margin:0 0 4px">${r.free?'FREE MODS · EVERYONE PICKS THEIR OWN':'ROOM MODS · SAME FOR EVERYONE'}</div><div>${muChips(mo)}</div></div>${host&&r.state!='play'?`<button class="b${r.free?' on':''}" onclick="muSend({t:'rmods',free:${!r.free}})">🎛 Free Mods ${r.free?'ON':'OFF'}</button>`:''}${r.state!='play'&&(r.free||host)?`<button class="b pr" onclick="mmOpen('${r.free?'me':'room'}')">${r.free?'My mods':'Room mods'}</button>`:''}</div>${r.free&&r.state!='play'?`<div class="mmpr" style="margin-top:6px"><span class="olm">Quick:</span><span class="mmch" onclick="mmQuick(-1)">No mods</span>${pr.map((q,i)=>`<span class="mmch" onclick="mmQuick(${i})">${esc(q.n)}</span>`).join('')}</div>`:''}`}
  $('#rmm').innerHTML=!mp?(host?'<div>No mutap picked yet.</div><button class="b pr" onclick="olBrowse(1)">🎵 Choose a mutap</button>':'<div class="olm">Waiting for the host to pick a mutap…</div>'):`<div><b>${esc(mp.name)}</b> <span class="idb">#${mp.id}</span> [${esc(mp.dn)}] <span style="color:${fcol(mp.sr)}">★${mp.sr}</span></div><div class="olm">${mp.art?'🎤 '+esc(mp.art)+' · ':''}by ${esc(mp.by)} · ${fl(mp.len)} · ${mp.n} notes${mp.status=='pending'?' · pending':''}</div>${lm?'<div style="color:#7bffb2">✔ You have this mutap</div>':`<button class="b pr" onclick="olDl('${mp.id}',this)">⬇ Download this mutap (#${mp.id})</button>`}${host&&r.state!='play'?'<button class="b" onclick="olBrowse(1)">Change mutap</button>':''}`;
- $('#rmb').innerHTML=r.state=='play'?'<div class="olm">A match is in progress…</div>':host?`<button class="b pr" style="flex:1" ${mp&&lm?'':'disabled'} onclick="muSend({t:'start',lead:8000})">▶ Start match</button>`:`<button class="b${mine.rd?' on':''}" style="flex:1" ${lm?'':'disabled'} onclick="muSend({t:'ready',v:${!mine.rd}})">${mine.rd?'✔ Ready (tap to cancel)':'Ready'}</button>`;
+ $('#rmb').innerHTML=(r.state=='play'?'<div class="olm" style="flex:1">A match is in progress…</div>'+(mine.w&&!mine.sp?'<button class="b" onclick="spEnter()">👁 Back to spectating</button>':''):host?`<button class="b pr" style="flex:1" ${mp&&(lm||mine.sp)?'':'disabled'} onclick="muSend({t:'start',lead:8000})">▶ Start match</button>`:`<button class="b${mine.rd?' on':''}" style="flex:1" ${lm?'':'disabled'} onclick="muSend({t:'ready',v:${!mine.rd}})">${mine.rd?'✔ Ready (tap to cancel)':'Ready'}</button>`)+(r.state!='play'&&!mine.sp?'<button class="b" onclick="spEnter()">👁 Enter Spectating</button>':'');
  muPv(lm)}
 /* the room plays the preview of the picked mutap (the Mutap Saga theme only plays while nothing is picked) */
-function muPv(lm){if(mode!='mrm')return;const k=lm?olNh(lm):'';if(k===MU.pk&&(!lm||(PV&&PV.m===lm)))return;MU.pk=k;if(!lm){spv();return}const i=ml().indexOf(lm);if(i>=0)pv(i)}
-const muPvOff=()=>{MU.pk=undefined;spv()};
+function muPv(lm){if(mode!='mrm'||SPE.live)return;const k=lm?olNh(lm):'';if(k===MU.pk&&(!lm||(PV&&PV.m===lm)))return;MU.pk=k;if(!lm){spv();return}const i=ml().indexOf(lm);if(i>=0)pv(i)}
+const muPvOff=()=>{MU.pk=undefined;spv();spClose(1)};
 /* the loading screen of a match is left (Back, a failure or the match ending) */
 function muLoadQuit(){muSend({t:'quit'});MU.pl=0;MU.go=0;muShowRoom()}
 function muPlayFail(p){Promise.resolve(p).catch(e=>{MU.go=0;MU.pl=0;toast('Could not start: '+(e&&e.message||'error'),5000);muSend({t:'quit'});muShowRoom()})}
@@ -1575,8 +1635,8 @@ async function muStart(m){MU.at=m.at;MU.map=m.map;MU.smods=m.mods||{};const lm=m
  MU.sc=[];MU.lu=0;MU.pl=1;MU.res=null;MU.go=1;LX.mp=1;try{await load(lm)}catch(e){LX.mp=0;MU.go=0;MU.pl=0;toast('Could not start: '+(e&&e.message||'error'),5000);muSend({t:'quit'});muShowRoom()}}
 const muAvImg=u=>{MU.avi=MU.avi||{};if(!(u in MU.avi)){MU.avi[u]=null;const p=(MU.room&&MU.room.p.find(q=>q.u==u))||{n:'',cc:''};muCard(u,p).then(c=>{if(c&&c.avatar){const im=new Image();im.onload=()=>{MU.avi[u]=im};im.src=c.avatar}}).catch(()=>{})}return MU.avi[u]};
 function muHud(now,u){const g=G,t=performance.now();
- if(t-MU.lu>220&&now>-.5){MU.lu=t;const tot=g.hits+g.ms,acc=tot?(g.h[0]*300+g.h[1]*100+g.h[2]*30)/(tot*300)*100:100;muSend({t:'up',sc:gsc(g),acc,c:g.c,p:Math.max(0,Math.min(1,now/g.len)),h:g.h,ms:g.ms,mx:g.mx})}
- const my=gsc(g);let L=(MU.sc||[]).map(x=>({...x}));if(!L.length&&MU.room)L=MU.room.p.map(p=>({u:p.u,n:p.n,cc:p.cc,sc:0}));const me=L.find(x=>x.u==MU.id);if(me)me.sc=Math.max(me.sc||0,my);L.sort((a,b)=>b.sc-a.sc);
+ if(g.sx==null&&t-MU.lu>220&&now>-.5){MU.lu=t;if(MU.room&&MU.room.p.some(p=>p.sp)){const rc=g.rec,i0=g.ei||0;if(rc.length>i0){const e=[];for(let k=i0;k+1<rc.length&&e.length<300;k+=2)e.push(Math.round(rc[k]*1000),rc[k+1]);g.ei=i0+e.length;muSend({t:'ev',e})}}const tot=g.hits+g.ms,acc=tot?(g.h[0]*300+g.h[1]*100+g.h[2]*30)/(tot*300)*100:100;muSend({t:'up',sc:gsc(g),acc,c:g.c,p:Math.max(0,Math.min(1,now/g.len)),h:g.h,ms:g.ms,mx:g.mx})}
+ const my=gsc(g);let L=(MU.sc||[]).map(x=>({...x}));if(!L.length&&MU.room)L=MU.room.p.filter(p=>!p.sp).map(p=>({u:p.u,n:p.n,cc:p.cc,sc:0}));const me=L.find(x=>x.u==MU.id);if(me)me.sc=Math.max(me.sc||0,my);L.sort((a,b)=>b.sc-a.sc);
  const N=Math.min(L.length,8),fs=Math.max(11,u*.03),rh=fs*2.15,gp=rh*.16,rw=Math.min(W*.31,u*.66),x0=W-rw-10,y0=56,tn=performance.now(),dt=Math.min(.1,(tn-(MU.hl||tn))/1000);MU.hl=tn;MU.hy=MU.hy||{};
  X.save();X.textBaseline='middle';
  const cap=(x,y,w,h)=>{X.beginPath();X.arc(x+h/2,y+h/2,h/2,Math.PI/2,Math.PI*1.5);X.arc(x+w-h/2,y+h/2,h/2,-Math.PI/2,Math.PI/2);X.closePath()},PC=['#ffd34d','#d8dde8','#e0955a'];
@@ -1659,7 +1719,7 @@ function muStands(){const m=MU.res,el=$('#sRs');if(!m)return;const old=$('#rss')
  d.innerHTML=`<div class="rsw"><div class="r"><b style="flex:1;letter-spacing:.16em">STANDINGS</b><button class="b" onclick="muStands()">Close</button></div><div class="olist">${m.r.map(x=>`<div class="mcp${x.u==MU.id?' self':''}"><span class="pl">${x.dnf?'—':x.rank}</span><span class="mn">${esc(x.n)} ${olFl(x.cc)}</span><span class="mmd">${muChips(x.mods||{k:[]})}</span><span class="ma">${x.dnf?'left':x.acc.toFixed(2)+'%'}</span><b class="ms">${rsN(x.sc)}</b></div>`).join('')}</div></div>`;el.appendChild(d)}
 
 /* ===================== UPDATES: Update Available popup, Find Update ===================== */
-const BUILD=32,UPD_REPO='https://github.com/Daneyxxxx/Mutap-Saga',UPD={later:0,pend:null,busy:0,open:0,dl:0,last:0,repo:''};
+const BUILD=33,UPD_REPO='https://github.com/Daneyxxxx/Mutap-Saga',UPD={later:0,pend:null,busy:0,open:0,dl:0,last:0,repo:''};
 /* which app is this: android, windows, mac, or '' for a plain browser (no updates there) */
 const olPf=()=>{try{const q=new URLSearchParams(location.search).get('pf');if(q=='android'||q=='windows'||q=='mac')return q}catch(e){}const D=window.MutapDesktop;if(D)return D.platform=='win32'?'windows':D.platform=='darwin'?'mac':'';return window.MutapNative||/Android/i.test(navigator.userAgent||'')?'android':''};
 const updMb=n=>(n/1048576).toFixed(n<10485760?2:1)+' MB',updName={android:'Android',windows:'Windows',mac:'macOS'};
@@ -1864,5 +1924,112 @@ async function upGo(){const u=UP;if(!u.on||u.rr===null||(u.rr&&!u.rd))return;u.s
   if(!u.on)return;upBar(1,'',' ok'.trim());$('#uph2').textContent='UPLOADED ✔';$('#upt').innerHTML='Mutap ID <b>#'+r.id+'</b> · '+(r.status=='ranked'?'ranked':r.rr===false?'Left it Out. You can update it any time.':'Ready for Ranking, waiting for review.');
   $('#upa').innerHTML='<button class="b pr" style="flex:1" onclick="upClose()">Done</button>';try{olLook(1)}catch(e){}UPS[u.k]=null;if(mode=='edit')upInfo();if(mode=='onl'&&OLS.view=='up')olRender()}
  catch(e){if(!u.on)return;const cur=parseFloat(($('#upf')||{style:{}}).style.width)||5;upBar(cur/100,'Upload failed: '+(e.message||'unknown error'),'er');$('#uph2').textContent='UPLOAD FAILED';$('#upa').innerHTML='<button class="b" onclick="upClose()">Close</button><button class="b pr" style="flex:1" onclick="upGo()">↻ Try again</button>'}}
+
+/* ===================== MULTIPLAYER: spectator mode =====================
+   A player in a room can enter spectating. The window shows one screen per player. Nothing is streamed as video:
+   every player sends the key presses they make, and each screen here is the same game running on this device,
+   fed with those presses (the same way a replay is played). The picture is the real playfield. */
+const SPE={on:0,live:0,cards:new Map(),ev:{},sims:new Map(),sc:{},lead:null,raf:0,mx:null,res:null,map:null,smods:{},at:0,pl:[],t4:0,tpc:{}};
+const SPD=.9; /* seconds this view runs behind the players so every key press has arrived before it is needed */
+const spMe=()=>MU.room&&MU.room.p.find(p=>p.u==MU.id)||null;
+const spWatch=()=>{const m=spMe();return!!(m&&(m.sp||m.w))};
+const spEnter=()=>muSend({t:'spec',v:1});
+function spExit(){muSend({t:'spec',v:0});spClose()}
+const spRt=()=>(svNow()-SPE.at)/1000-SPD;
+const spMd=u=>{const o=mdZ(),m=muMk((SPE.smods||{})[u]);for(const[k]of MODS)if(m[k])o[k]=1;o.sp=m.sp;o.r=m.r;return o};
+
+/* ---- the room says I am (or am no longer) a spectator ---- */
+function spSync(){const m=spMe();if(!MU.room||!m||!m.sp){if(SPE.on)spClose();return}if(!SPE.on)spOpen();spPlayers();spHead()}
+function spOpen(){if(SPE.on)return;SPE.on=1;const el=document.createElement('div');el.id='spw';el.innerHTML='<div id="sph"></div><div id="spg"></div>';document.body.appendChild(el);SPE.t4=0;SPE.hk='';spHead();spPlayers();SPE.raf=requestAnimationFrame(spLoop);addEventListener('resize',spLayout);addEventListener('keydown',spKey,true)}
+function spClose(all){SPE.on=0;cancelAnimationFrame(SPE.raf);removeEventListener('resize',spLayout);removeEventListener('keydown',spKey,true);const e=$('#spw');if(e)e.remove();SPE.cards.clear();SPE.mx=null;SPE.hk='';
+ if(all){SPE.live=0;SPE.ev={};SPE.sims.clear();SPE.sc={};SPE.lead=null;SPE.res=null;SPE.pl=[]}}
+function spKey(e){if(e.key=='Escape'){e.stopImmediatePropagation();e.preventDefault();if(SPE.mx&&!SPE.mx.closing)spMin()}}
+
+/* ---- the match starts / ends ---- */
+function spStart(m){SPE.at=m.at;SPE.map=m.map;SPE.smods=m.mods||{};MU.at=m.at;MU.map=m.map;MU.smods=SPE.smods;MU.sc=[];SPE.sc={};SPE.ev={};SPE.sims.clear();SPE.res=null;SPE.lead=null;SPE.live=1;
+ SPE.pl=(MU.room?MU.room.p:[]).filter(p=>SPE.smods[p.u]).map(p=>({u:p.u,n:p.n,cc:p.cc}));MU.pk=undefined;spv();spModalClose();
+ if(SPE.on){spMin(1);for(const c of SPE.cards.values()){c.ds=0;c.ok='?';c.fl=null;c.cv.width=c.cv.width}SPE.hk='';spPlayers();spHead();spTick()}}
+function spResults(m){SPE.live=0;SPE.res=m;SPE.ev={};SPE.sims.clear();MU.pl=0;
+ if(!SPE.on){toast('Match finished'+(m.r&&m.r[0]?': '+m.r[0].n+' won':''),4000);return}
+ spMin(1);SPE.hk='';spPlayers();spHead();spModal(m)}
+function spEvents(m){if(!m.u||!Array.isArray(m.e))return;const a=SPE.ev[m.u]||(SPE.ev[m.u]=[]);for(let i=0;i<m.e.length;i++)a.push(m.e[i])}
+function spScores(){const L=MU.sc||[];SPE.sc={};for(const x of L)SPE.sc[x.u]=x;let b=SPE.lead,bs=b&&SPE.sc[b]?SPE.sc[b].sc:0;for(const x of L)if(x.sc>bs){b=x.u;bs=x.sc}if(b!==SPE.lead&&bs>0)SPE.lead=b}
+
+/* ---- header ---- */
+function spHead(){const r=MU.room,el=$('#sph');if(!r||!el)return;const mp=r.map,lm=mp&&muLocal(mp),host=r.host==MU.id,k=JSON.stringify([SPE.live,mp&&mp.id,!!lm,host,r.state]);if(k===SPE.hk)return;SPE.hk=k;
+ el.innerHTML=`<div class="spht">👁 <b>SPECTATING</b><span class="olm"> · ${SPE.live?'match live':'waiting for the match to start'}${mp?' · '+esc(mp.name):' · no mutap picked yet'}</span></div><div class="sphb">${mp&&!lm?`<button class="b pr sm" onclick="olDl('${esc(String(mp.id))}',this)">⬇ Download mutap</button>`:''}${host&&!SPE.live&&r.state=='lobby'?`<button class="b pr sm" ${mp?'':'disabled'} onclick="muSend({t:'start',lead:8000})">▶ Start match</button>`:''}<button class="b sm" onclick="spExit()">Exit Spectating</button></div>`}
+
+/* ---- the screens ---- */
+function spTpl(p,big){const el=document.createElement('div');el.className=big?'spxb':'spc';el.innerHTML='<div class="spn"><span class="spf"></span><b></b><span class="spcc"></span><span class="spmd"></span></div><div class="spv"><canvas></canvas><div class="spo t-off"></div></div><div class="spb"><i class="spbf"></i><span class="spbs">0</span></div>';
+ const q=s=>el.querySelector(s),c={el,u:p.u,p,cv:q('canvas'),fr:q('.spv'),ov:q('.spo'),flag:q('.spf'),bf:q('.spbf'),bs:q('.spbs'),nm:q('b'),cc:q('.spcc'),md:q('.spmd'),ok:'?',fl:null,ds:0,last:0};spName(c,p);return c}
+function spName(c,p){c.p=p;c.nm.textContent=p.n||'?';c.cc.innerHTML=' '+olFl(p.cc);const e=SPE.live?SPE.smods[p.u]:p.mo;c.md.textContent=e&&e.k&&e.k.length?mlb(muMk(e)):''}
+function spCard(p){const c=spTpl(p,0);c.fr.onclick=()=>{if(SPE.live&&c.ok===''||c.ok==='fin')spMax(c.u)};return c}
+function spPlayers(){const r=MU.room,g=$('#spg');if(!r||!g)return;const list=SPE.live?SPE.pl:r.p.filter(p=>!p.sp),seen=new Set();
+ for(const p of list){seen.add(p.u);let c=SPE.cards.get(p.u);if(!c){c=spCard(p);SPE.cards.set(p.u,c);g.appendChild(c.el)}else spName(c,p)}
+ for(const[u,c]of SPE.cards)if(!seen.has(u)){c.el.remove();SPE.cards.delete(u)}
+ let e=$('#spe');if(!list.length){if(!e){e=document.createElement('div');e.id='spe';e.className='olm';e.textContent='Nobody is playing yet. Players show up here when they stop spectating.';g.appendChild(e)}}else if(e)e.remove();
+ spLayout()}
+function spLayout(){const g=$('#spg');if(!g||!SPE.cards.size||!W||!H)return;const n=SPE.cards.size,asp=W/H,gap=10,ex=66,aw=g.clientWidth-10,ah=g.clientHeight-10;let best=null;
+ for(let c=1;c<=Math.min(n,4);c++){const rows=Math.ceil(n/c),w=Math.min((aw-(c-1)*gap)/c,((ah-(rows-1)*gap)/rows-ex)*asp);if(!best||w>best.w)best={c,w}}
+ const w=Math.max(150,Math.floor(best.w));g.style.gridTemplateColumns=`repeat(${best.c},${w}px)`;
+ for(const c of SPE.cards.values())spSize(c,w)}
+function spSize(c,w){const bw=Math.min(720,Math.round(w*Math.min(devicePixelRatio||1,1.5)));c.fr.style.aspectRatio=W+'/'+H;if(c.cv.width!=bw){c.cv.width=bw;c.cv.height=Math.max(1,Math.round(bw*H/W))}}
+
+/* what a screen shows besides the game: waiting / loading / no mutap / finished / left */
+function spOvKey(c){if(!SPE.live)return'wait';const lm=SPE.map&&muLocal(SPE.map);if(!lm)return'dl';const s=SPE.sc[c.u]||{};if(s.d)return'left';if(spRt()<-3.2)return'load';const m=SPE.sims.get(c.u);if(s.f&&m&&m.g&&m.g.n.length&&m.g.sx>m.g.n[m.g.n.length-1].t+1)return'fin';return''}
+function spOv(c,k){if(c.ok===k)return;c.ok=k;const mp=SPE.map||(MU.room&&MU.room.map)||{};c.ov.className='spo t-'+(k||'off');
+ c.ov.innerHTML=k=='wait'?'<div class="spwi">⏳</div><div>Waiting for the match to start…</div>':k=='load'?`<div class="spring"></div><b>${esc(String(mp.name||''))}</b><div class="olm">${esc(String(mp.art||''))}</div><div class="olm">Loading…</div>`:k=='dl'?`<div>You do not have this mutap yet</div><button class="b pr sm" onclick="event.stopPropagation();olDl('${esc(String(mp.id))}',this)">⬇ Download mutap #${esc(String(mp.id))}</button><div class="olm">The match keeps going, the screens start as soon as it is downloaded.</div>`:k=='left'?'<div>LEFT THE MATCH</div>':k=='fin'?'<div class="spbd">✔ FINISHED</div>':''}
+function spTick(){if(!SPE.on)return;spHead();
+ for(const c of SPE.cards.values()){if(SPE.live&&SPE.map&&muLocal(SPE.map))spSim(c.p);spOv(c,spOvKey(c))}
+ if(SPE.mx)spOv(SPE.mx,spOvKey(SPE.mx))}
+
+/* ---- one simulated play per player ---- */
+function spSim(p){let s=SPE.sims.get(p.u);if(s)return s.bad?null:s;const lm=SPE.map&&muLocal(SPE.map);if(!lm||!lm.notes||!lm.notes.length)return null;
+ try{const md=spMd(p.u),r=rt(md),o=mfx(lm,md),key=olNh(lm)+JSON.stringify(SPE.smods[p.u]||0);
+  const g={ck:{},m:lm,n:lm.notes.map(n=>({...n,t:n.t-(lm.off||0)/1000*r,s:0})),fx:[],ds:0,dtp:0,cw:-1e4,sc:0,c:0,mx:0,h:[0,0,0],ms:0,hits:0,r,t0:0,len:+(SPE.map.len||lm.len)||180,w:o.w,dr:o.dr,mm:o.mm,cs:o.cs,tx:null,p:0,i:0,ln:-9,pn:0,sb:0,fq:[],fj:0,he:[],rec:[],rp:null,ri:0,md,off:lm.off||0,fr:lm.fxr||[],be:null,nw:-2,nT:0,hp:1,hd:md.ez?.6:md.ve?.3:md.hr?1.2:1,nof:true,fl:0,tk:{},es:0,e2:0,en:0,na:false,ml:mlb(md)};
+  g.ur=olRk(lm)!='ranked';g.mp=1;g.sx=-99;g.sp=SPE.tpc[key]||(SPE.tpc[key]=tpm(g.n,r,o.od,o.cs,o.dr));g.ss=g.dtp=tpt(g.sp)*tmul(md);g.hg=null;g.hi=0;g.hl=-1;g.ly=lyb(lm,r);g.br=brk(g);g.bk=0;g.si=0;
+  s={u:p.u,g,P:[],pr:[0,0,0,0,0]};SPE.sims.set(p.u,s);return s}catch(e){SPE.sims.set(p.u,{bad:1});return null}}
+/* draw a player's screen onto a canvas: the game's own draw code, pointed at this canvas */
+function spDraw(s,cv,dt){const q=cv.getContext('2d'),sx=X,sm=mode,sk=dk,sf=fdt,sT=frT,sG=G,sP=P,sr=pr,sid=MU.id,sh=S.hsm,g=s.g;
+ try{q.save();q.setTransform(cv.width/W,0,0,cv.height/H,0,0);q.globalAlpha=1;q.globalCompositeOperation='source-over';q.textAlign='left';q.textBaseline='alphabetic';q.lineWidth=1;
+  X=q;mode='play';fdt=Math.max(1,Math.min(100,dt||16.7));dk=Math.max(.1,Math.min(3,fdt/16.67));frT=performance.now();G=g;P=s.P;pr=s.pr;MU.id=s.u;S.hsm=2;
+  const now=spRt()*g.r;g.sx=now;const ev=SPE.ev[s.u]||[];let back=0;
+  while(g.si<ev.length&&ev[g.si]<=now*1000){hit(ev[g.si+1],ev[g.si]/1000);g.si+=2;back++}
+  if(back>40){P.length=0;g.fx.length=0}
+  q.fillStyle=BGG||'#2a1450';q.fillRect(0,0,W,H);q.fillStyle='rgba(10,4,28,.45)';q.fillRect(0,0,W,H);try{dbg()}catch(e){}
+  gp();s.P=P;q.restore()}
+ catch(e){s.err=(s.err||0)+1;if(s.err>20)s.bad=1;try{q.restore()}catch(_){}}
+ finally{X=sx;mode=sm;dk=sk;fdt=sf;frT=sT;G=sG;P=sP;pr=sr;MU.id=sid;S.hsm=sh}}
+
+/* ---- the loop ---- */
+function spLoop(t){if(!SPE.on)return;SPE.raf=requestAnimationFrame(spLoop);if(t-SPE.t4>250){SPE.t4=t;spTick()}
+ const n=SPE.cards.size,gap=SPE.mx?170:n>4?40:n>2?30:16;
+ for(const c of SPE.cards.values()){if(!SPE.live||(c.ok!==''&&c.ok!=='fin'))continue;if(SPE.mx&&SPE.mx.u==c.u&&!SPE.mx.closing)continue;const dt=t-c.last;if(dt<gap)continue;c.last=t;const s=SPE.sims.get(c.u);if(s&&!s.bad)spDraw(s,c.cv,dt)}
+ const x=SPE.mx;if(x){const s=SPE.sims.get(x.u);if(s&&!s.bad&&(x.ok===''||x.ok==='fin')){const dt=t-x.last;x.last=t;spDraw(s,x.cv,dt)}}
+ spBars()}
+function spBars(){let mx=1;for(const k in SPE.sc)mx=Math.max(mx,SPE.sc[k].sc||0);
+ const set=c=>{const tg=SPE.live||SPE.res?(SPE.sc[c.u]||{}).sc||0:0;c.ds+=(tg-c.ds)*.25;if(Math.abs(tg-c.ds)<.5)c.ds=tg;c.bf.style.width=(c.ds/mx*100).toFixed(2)+'%';const tx=Math.round(c.ds).toLocaleString();if(c.bs.textContent!==tx)c.bs.textContent=tx;
+  const has=SPE.live&&SPE.lead===c.u;if(has!==c.fl){c.fl=has;c.flag.textContent=has?'🚩':'';if(has){c.flag.classList.remove('pop');void c.flag.offsetWidth;c.flag.classList.add('pop')}}};
+ for(const c of SPE.cards.values())set(c);if(SPE.mx)set(SPE.mx)}
+
+/* ---- tap a screen: it grows to fill the window, the X shrinks it back ---- */
+function spBoxRect(){const vw=innerWidth,vh=innerHeight,m=12,bar=34+6+30+20,w=Math.min(vw-2*m,(vh-2*m-bar)*W/H),h=w*H/W+bar;return{l:(vw-w)/2,t:(vh-h)/2,w,h}}
+function spPlace(el,r){el.style.left=r.left+'px';el.style.top=r.top+'px';el.style.width=r.width+'px';el.style.height=r.height+'px'}
+function spMax(u){if(SPE.mx)return;const card=SPE.cards.get(u);if(!card)return;const g=$('#spw');if(!g)return;const c=spTpl(card.p,1);c.last=0;
+ const back=document.createElement('div');back.id='spx';back.onclick=e=>{if(e.target===back)spMin()};const x=document.createElement('button');x.className='spxx';x.textContent='✕';x.onclick=()=>spMin();c.el.appendChild(x);back.appendChild(c.el);g.appendChild(back);
+ c.back=back;c.fl=null;c.ds=card.ds;c.ok='?';SPE.mx=c;
+ const bw=Math.min(1280,Math.round(spBoxRect().w*Math.min(devicePixelRatio||1,1.5)));c.cv.width=bw;c.cv.height=Math.round(bw*H/W);c.fr.style.aspectRatio=W+'/'+H;
+ spPlace(c.el,card.el.getBoundingClientRect());void c.el.offsetWidth;back.classList.add('go');const r=spBoxRect();spPlace(c.el,{left:r.l,top:r.t,width:r.w,height:r.h});spTick()}
+function spMin(now){const c=SPE.mx;if(!c||c.closing)return;c.closing=1;const card=SPE.cards.get(c.u),fin=()=>{c.back.remove();if(SPE.mx===c)SPE.mx=null};
+ if(now||!card){fin();return}c.back.classList.remove('go');spPlace(c.el,card.el.getBoundingClientRect());setTimeout(fin,420)}
+
+/* ---- the match is over: a small window with the conclusion ---- */
+function spModalClose(){const e=$('#spm');if(e)e.remove()}
+function spModal(m){spModalClose();const g=$('#spw');if(!g)return;const R=m.r||[],mx=Math.max(1,...R.map(x=>x.sc||0)),mp=m.map||SPE.map||{};const el=document.createElement('div');el.id='spm';
+ el.innerHTML=`<div class="spmc"><div class="spmh"><div><b>🏁 MATCH FINISHED</b><div class="olm">${esc(mp.name||'')}${mp.dn?' ['+esc(mp.dn)+']':''}</div></div><button class="b sm" onclick="spModalClose()">Close</button></div>
+ ${R.map((x,i)=>{const h=x.h||[0,0,0];return`<div class="spr"><div class="spr1"><span class="spk">#${x.rank||i+1}</span>${i==0&&(x.sc||0)>0?'<span class="spf pop">🚩</span>':''}<b class="spnm">${esc(x.n)}</b> ${olFl(x.cc)}${x.dnf?' <span class="rkb pd">DNF</span>':''}<span class="spac">${(+x.acc||0).toFixed(2)}%</span><span class="spsc">${Math.floor(x.sc||0).toLocaleString()}</span></div>
+ <div class="sprb"><i data-w="${((x.sc||0)/mx*100).toFixed(2)}"></i></div>
+ <div class="spst"><span class="j3"><b>300</b>×${h[0]}</span><span class="j1"><b>100</b>×${h[1]}</span><span class="j0"><b>30</b>×${h[2]}</span><span class="jm"><b>MISS</b>×${x.ms||0}</span><span class="jc"><b>COMBO</b>${x.mx||0}</span></div></div>`}).join('')}</div>`;
+ g.appendChild(el);requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('.sprb i').forEach(i=>i.style.width=i.dataset.w+'%')))}
 
 </script></body></html>

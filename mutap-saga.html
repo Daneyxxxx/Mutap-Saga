@@ -411,9 +411,119 @@ html.short .oc{padding:8px 10px;gap:6px}html.short .oav{width:48px;height:48px;f
 .spst span{display:inline-flex;align-items:baseline;gap:5px;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.08);font-weight:800;font-variant-numeric:tabular-nums}
 .spst b{font-size:10px;letter-spacing:.08em;opacity:.7}
 .spst .j3 b{color:#fff;opacity:1}.spst .j1 b{color:#88ccff;opacity:1}.spst .j0 b{color:#ffaa66;opacity:1}.spst .jm b{color:#ff7a7a;opacity:1}
+/* ===== duel matchmaking ===== */
+#dfd{position:fixed;inset:0;z-index:7500;background:#000;opacity:0;transition:opacity 1.3s linear;pointer-events:auto}
+#dw{position:fixed;inset:0;z-index:7000;overflow:hidden;color:#fff;background:radial-gradient(120% 90% at 50% 0%,#2a1360 0%,#150a33 55%,#0a0518 100%);display:flex;flex-direction:column}
+#dw.shake{animation:duShake .48s linear}
+@keyframes duShake{0%,100%{transform:none}15%{transform:translate(-9px,5px)}30%{transform:translate(8px,-6px)}45%{transform:translate(-6px,-4px)}60%{transform:translate(5px,5px)}80%{transform:translate(-2px,2px)}}
+.dbgl{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.dbub{position:absolute;border-radius:50%;opacity:.34;filter:blur(2.5px);animation:duFl 24s ease-in-out infinite alternate;overflow:hidden;display:block}
+.dbub .dav{width:100%;height:100%}
+@keyframes duFl{from{transform:translate(0,0)}to{transform:translate(var(--dx),var(--dy))}}
+.dav{position:relative;display:inline-block;width:46px;height:46px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#7d4cf0,#e0559a);flex:none}
+.dav i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:20px}
+.dav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dbub .dav i{font-size:calc(100% * .4)}
+#dw .dlv{position:absolute;top:max(5px,env(safe-area-inset-top));right:10px;z-index:6;padding:4px 11px;font-size:11px;min-height:0;height:27px;line-height:1}
+.dsc{position:relative;flex:1;min-height:0;z-index:2}
+#dmm{position:absolute;inset:0}
+.dpcw{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);will-change:transform}
+.dpc{display:flex;align-items:center;gap:12px;padding:12px 18px;border-radius:20px;background:rgba(32,16,74,.88);border:2px solid #ff6fa8;box-shadow:0 0 24px rgba(255,111,168,.35),0 6px 22px rgba(0,0,0,.45);min-width:190px;max-width:min(300px,calc(var(--w,800px)*0.86))}
+.dpc.opp{border-color:#5fb7ff;box-shadow:0 0 24px rgba(95,183,255,.35),0 6px 22px rgba(0,0,0,.45)}
+#dpm .dpc{animation:duBob 3.2s ease-in-out infinite alternate}
+@keyframes duBob{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
+.dpt{min-width:0;display:flex;flex-direction:column;gap:3px}.dpt b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dps{display:flex;gap:8px;font-size:12px;opacity:.85;font-weight:700}.dps span{background:rgba(255,255,255,.1);border-radius:8px;padding:1px 7px}
+.dpc.mini{padding:7px 12px;min-width:0;gap:8px;border-radius:15px;max-width:100%}.dpc.mini .dav{width:34px;height:34px}.dpc.mini .dav i{font-size:15px}.dpc.mini .dpt b{font-size:13px}.dpc.mini .dps{font-size:10px;gap:4px}
+.dmt{position:absolute;left:50%;top:calc(50% + 84px);transform:translateX(-50%);text-align:center;transition:opacity .35s}
+#dfn{font-size:20px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+#dfn::after{content:'';display:inline-block;width:1.2em;text-align:left;animation:duDots 1.4s steps(4) infinite}
+@keyframes duDots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+#dsw{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:4px;color:#ffd34d;transition:opacity .3s}
+.dflash{position:absolute;inset:0;background:#fff;z-index:20;pointer-events:none;animation:duFlash .5s ease-out forwards}
+@keyframes duFlash{from{opacity:.85}to{opacity:0}}
+.dsw2{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border:5px solid #fff;border-radius:50%;pointer-events:none;animation:duSw .8s ease-out forwards}
+@keyframes duSw{from{transform:scale(.3);opacity:.95}to{transform:scale(22);opacity:0}}
+.dvs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;z-index:10;pointer-events:none}
+.dvs b{display:block;font-size:min(calc(var(--w,800px)*0.34),150px);line-height:1;font-weight:900;font-style:italic;color:#fff;text-shadow:0 0 22px #ff3d7f,0 0 60px #ff3d7f,5px 5px 0 #6a2cff;animation:duVs 1s cubic-bezier(.2,1.6,.4,1) both}
+.dvs span{display:block;margin-top:2px;font-weight:800;letter-spacing:.2em;font-size:12px;opacity:0;animation:duVs2 .6s .7s forwards}
+@keyframes duVs{0%{transform:scale(5) rotate(-14deg);opacity:0}55%{transform:scale(.88) rotate(3deg);opacity:1}100%{transform:scale(1) rotate(-4deg);opacity:1}}
+@keyframes duVs2{to{opacity:.85}}
+/* timer bar */
+.dtb{height:9px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden;flex:none;width:100%}.dtb i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff6fa8,#ffd34d)}.dtb.low i{background:#ff4d4d}.dtb.thin{height:5px}
+/* picking */
+.dsc.pick{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,2.3fr) minmax(150px,1fr);grid-template-rows:auto minmax(0,1fr);gap:20px 12px;padding:max(12px,env(safe-area-inset-top)) 14px 14px}
+.dsc.pick .dtb{grid-column:1/-1;margin-right:92px;width:auto}
+.dpl{display:flex;flex-direction:column;gap:6px;min-height:0;overflow:hidden}
+.dlab{font-size:10px;font-weight:800;letter-spacing:.14em;opacity:.65;margin-top:4px}
+.dsl{display:flex;gap:6px}.dslot{flex:1;aspect-ratio:1;border-radius:12px;border:2px dashed rgba(255,255,255,.25);background:rgba(255,255,255,.05);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;font-size:9px;line-height:1.15;padding:3px;min-width:0}
+.dslot.face{border:2px solid #ff6fa8;background:rgba(255,111,168,.2);animation:duPop .35s}.dslot.face b{font-size:10px;max-height:3.5em;overflow:hidden;word-break:break-word}.dslot.face span{opacity:.8;margin-top:2px}
+.dslot.back,.dback{border:2px solid #7d68d8;background:linear-gradient(135deg,#3a2a7a,#1d1048);animation:duPop .35s}.dslot.back i,.dback i{font-style:normal;font-weight:900;font-size:20px;color:#9b86ff;opacity:.8}
+@keyframes duPop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.dbk{display:flex;gap:6px;padding-top:14px}.dback{flex:1;aspect-ratio:2/3;border-radius:8px;display:flex;align-items:center;justify-content:center;transition:transform .3s;animation:none}.dback.up{transform:translateY(-14px)}
+.dpm{display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0}
+.dh1{font-size:12px;opacity:.8;text-align:center;font-weight:600}
+.dhd{flex:1;min-height:90px;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;align-content:start;padding:16px 6px 6px}
+.dhd.full .dtile{pointer-events:none}
+.dtile{aspect-ratio:1;border-radius:16px;padding:8px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;cursor:pointer;background:hsl(var(--h) 52% 26%);border:2px solid hsl(var(--h) 70% 55%);transition:transform .22s,box-shadow .22s,opacity .25s;user-select:none;-webkit-user-select:none;min-width:0;overflow:hidden}
+.dtile b{font-size:12px;line-height:1.15;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}.dtile span{font-size:10px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dtile em{font-style:normal;font-size:11px;font-weight:800;color:#ffd34d}
+.dtile.lift{transform:translateY(-16px);box-shadow:0 14px 22px rgba(0,0,0,.5),0 0 0 2px #ffd34d}
+.dtile.gone{opacity:.22;pointer-events:none;filter:grayscale(1)}
+.dfly{position:fixed;z-index:7800;margin:0;pointer-events:none;transform-origin:0 0;transition:none;box-shadow:none}
+.dch{flex:none;height:122px}.dch .cl{min-height:0}
+/* roulette */
+.dsc.roul,.dsc.prep,.dsc.skip,.dsc.final{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) 14px 14px;overflow:auto}
+.dsc.roul>:first-child,.dsc.prep>:first-child,.dsc.skip>:first-child,.dsc.final>:first-child{margin-top:auto}.dsc.roul>:last-child,.dsc.prep>:last-child,.dsc.skip>:last-child,.dsc.final>:last-child{margin-bottom:auto}
+.dtt{font-size:13px;font-weight:800;letter-spacing:.2em;opacity:.85;text-align:center}
+.dsco{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:700}.dsco b{font-size:28px;color:#fff}.dsco i{font-style:normal;opacity:.6}.dsco .lead b{color:#ffd34d}
+.drg{position:relative;flex:none;margin:4px 0}
+.drt{position:absolute;width:var(--cw);height:var(--ch);margin:calc(var(--ch)/-2) 0 0 calc(var(--cw)/-2);perspective:700px;transition:transform .45s,opacity .45s,filter .45s}
+.drf{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .65s}.drt.flip .drf{transform:rotateY(180deg)}
+.drb2,.drc{position:absolute;inset:0;border-radius:13px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px;overflow:hidden}
+.drb2{background:linear-gradient(135deg,#3a2a7a,#1d1048);border:2px solid #7d68d8}.drb2 i{font-style:normal;font-weight:900;font-size:26px;color:#9b86ff}
+.drc{transform:rotateY(180deg);background:hsl(var(--h) 52% 26%);border:2px solid #ff6fa8}.drt.theirs .drc{border-color:#5fb7ff}.drt.mod .drc{background:hsl(280 50% 28%);border-color:#c78bff}
+.drc b{font-size:11px;line-height:1.15;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}.drc span{font-size:9px;opacity:.8;margin-top:2px}.drc em{font-style:normal;font-size:9px;font-weight:800;margin-top:3px;letter-spacing:.06em;color:#ff9ac2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.drt.theirs .drc em{color:#8fd0ff}
+.drt.mod .drc b{font-size:18px}.drg.sm .drc b{font-size:9.5px}.drg.sm .drc span,.drg.sm .drc em{font-size:8px}.drg.sm .drc{padding:4px}.drg.sm .drt.mod .drc b{font-size:15px}
+.drt.used:not(.win){filter:grayscale(.85) brightness(.55)}.drt.dim{opacity:.35}
+.drt.win{z-index:4;transform:scale(1.28)}.drt.win .drc{box-shadow:0 0 30px #ffd34d;border-color:#ffd34d}
+.dhub{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#ffd34d;box-shadow:0 0 16px #ffd34d;z-index:6}
+.dar{position:absolute;left:50%;bottom:50%;width:8px;margin-left:-4px;transform-origin:50% 100%;background:linear-gradient(to top,rgba(255,211,77,.1),#ffd34d);border-radius:4px;z-index:5;pointer-events:none}
+.dar::before{content:'';position:absolute;top:-16px;left:50%;margin-left:-15px;border:15px solid transparent;border-top:0;border-bottom:22px solid #ffd34d}
+.dmsg{font-size:14px;font-weight:700;text-align:center;opacity:.9;min-height:20px}
+/* mutap info */
+.dpi{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;width:100%}
+.dpl2{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:130px}
+.dchip{font-size:12px;font-weight:800;min-height:18px}.dchip .ok{color:#6fe39b}.dchip .dlg{color:#ffd34d;animation:duPulse 1s infinite alternate}
+@keyframes duPulse{from{opacity:.45}to{opacity:1}}
+.dinfo{background:rgba(32,16,74,.88);border:2px solid rgba(255,211,77,.5);border-radius:20px;padding:16px 20px;width:min(400px,calc(var(--w,800px)*0.92));text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.45);animation:duPop .4s}
+.dbig{font-size:22px;font-weight:900;line-height:1.15;word-break:break-word}.dart{opacity:.75;font-size:13px;margin-top:3px}
+.dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 8px}.dgrid span{display:flex;flex-direction:column;font-size:9px;letter-spacing:.08em;text-transform:uppercase;opacity:1;color:rgba(255,255,255,.6);background:rgba(255,255,255,.07);border-radius:10px;padding:7px 2px}.dgrid b{font-size:14px;color:#fff;letter-spacing:0;text-transform:none}
+.dby{font-size:12px;opacity:.9}.dby .me{color:#ff9ac2}.dby .opp{color:#8fd0ff}.dmod{color:#ffd34d;font-weight:800}
+.dsc.prep .dtb,.dsc.skip .dtb,.dsc.final .dtb{max-width:520px}
+.dbig2{font-size:20px;font-weight:800;text-align:center;max-width:460px;line-height:1.3}
+/* round banner + final */
+#drb{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));z-index:7600;width:min(calc(var(--w,800px)*0.94),440px);background:rgba(20,10,48,.94);border:2px solid #7d68d8;border-radius:18px;padding:10px 16px 12px;text-align:center;pointer-events:none;box-shadow:0 8px 26px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:6px;align-items:center;transform:translate(-50%,0)}
+#drb.win{border-color:#ffd34d}#drb.lose{border-color:#5a6fb0}
+.drtt{font-size:20px;font-weight:900;letter-spacing:.1em}.drtt small{font-size:10px;opacity:.65;letter-spacing:.14em;margin-left:6px}#drb.win .drtt{color:#ffd34d}
+.drn{font-size:12px;opacity:.8;font-weight:700}
+.dtt.fin{font-size:min(calc(var(--w,800px)*0.15),64px);letter-spacing:.12em;font-weight:900;opacity:1}.dtt.fin.win{color:#ffd34d;text-shadow:0 0 30px rgba(255,211,77,.6)}.dtt.fin.lose{color:#8fa4e8}
+.dfp{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}.dvs2{font-weight:900;font-style:italic;font-size:22px;color:#ff6fa8}
+.dch.fin{width:min(520px,calc(var(--w,800px)*0.94));flex:none}
+body.dueling #sRs button[onclick="muShowRoom()"]{display:none}
+#dw.nr .dsc.pick{grid-template-columns:1fr 1fr;grid-template-rows:auto auto minmax(0,1fr);overflow-y:auto}
+#dw.nr .dsc.pick .dpm{grid-column:1/-1;order:3;min-height:300px}
+#dw.nr .dsc.pick .dtb{margin-right:0;margin-top:34px}
+#dw.nr .dhd{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
+#dw.nr .dtt.fin{font-size:44px}
+#dw.sh .dsc.pick{padding-top:12px;gap:16px 12px}
+#dw.sh .dch{height:98px}
+#dw.sh .dhd{min-height:70px;grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
+#dw.sh .dtt.fin{font-size:40px}
+#dw.sh .dpm{gap:6px}
+#dw.sh .dh1{font-size:11px}
 </style></head><body><div id="iv"><div id="ivb"><video id="ivv" src="intro.mp4" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" preload="auto" playsinline webkit-playsinline disablepictureinpicture></video><div id="ivl"><div id="ivt"><i id="ivf"></i></div><div id="ivp">0%</div></div></div><div id="ivh">&#128263; tap for sound</div></div><div id="wn"><div class="wi">⚠</div><h2>WARNING</h2><p>This game has <b>flashing lights</b>, pulsing glows and fast-moving visuals. They can trigger <b>seizures</b> in people with photosensitive epilepsy, and may cause <b>eye strain, headaches, dizziness or eye twitching</b>.</p><p>If you have ever had a seizure, ask a doctor before playing. If you feel unwell at any point, stop playing right away. You can calm the effects down in Settings (Effect intensity).</p><button class="b" id="wk" disabled>Continue</button></div>
 <canvas id="c"></canvas><div id="mpb" onclick="mpc(0)"></div><div id="mp"></div><div id="vq"><div class="r"><b style="letter-spacing:.2em;flex:1">VOLUME</b><button class="b" onclick="vqClose()">Done</button></div><div>Music <span class="vmv"></span></div><input type="range" class="vmr" min="0" max="100" step="1" oninput="volIn('m',this.value)" onchange="volEnd('m')"><div>Effects <span class="vev"></span></div><input type="range" class="ver" min="0" max="100" step="1" oninput="volIn('e',this.value)" onchange="volEnd('e')"></div>
-<div class="s" id="sI" style="justify-content:center;align-items:center;text-align:center"><h1 id="ti" style="font-size:min(calc(var(--h)*.13),64px);white-space:nowrap">MUTAP SAGA</h1><p style="opacity:.7;letter-spacing:.3em">TAP TO ENTER</p><small style="opacity:.45">build 33 · spectator mode</small></div>
+<div class="s" id="sI" style="justify-content:center;align-items:center;text-align:center"><h1 id="ti" style="font-size:min(calc(var(--h)*.13),64px);white-space:nowrap">MUTAP SAGA</h1><p style="opacity:.7;letter-spacing:.3em">TAP TO ENTER</p><small style="opacity:.45">build 34 · duel matchmaking</small></div>
 <div id="vzo" onclick="vzClose()"><canvas id="vzc"></canvas><div id="vzh">tap anywhere to go back</div></div>
 <div class="s" id="sM"><div class="tb"><div class="wm"><canvas id="mlg" onclick="vzOpen()"></canvas></div><div id="md"></div><button class="b ib" onclick="prof()">👤</button><button class="b ib" onclick="olOpen()">🌐</button><button class="b ib" onclick="$('#imf').click()">📥</button><button class="b ib" onclick="dirs()">📁</button><button class="b ib" onclick="rset();mode='set';show('#sS')">⚙</button></div>
 <div id="sb"><div id="lc"><div id="ls"></div><button class="b" onclick="edit({id:Date.now()+'',name:'New Mutap',dn:'Normal',od:5,cs:5,drop:1.4,len:0,v:2,notes:[]})">＋ New mutap</button></div><div id="ip"></div></div><input type="file" id="imf" multiple hidden></div>
@@ -1560,20 +1670,21 @@ function muMsg(m){switch(m.t){
  case'pong':{const t1=Date.now(),rtt=t1-m.c;MU.smp.push([rtt,m.s+rtt/2-t1]);if(MU.smp.length>8)MU.smp.shift();MU.off=MU.smp.reduce((a,b)=>b[0]<a[0]?b:a)[1];break}
  case'rooms':{if(mode=='mlb')muRoomsHtml(m);break}
  case'gchat':{MU.gl.push(m);if(MU.gl.length>80)MU.gl.shift();if(mode=='mlb')muChat('gcl',MU.gl);break}
- case'chat':{MU.rl.push(m);if(MU.rl.length>80)MU.rl.shift();if(mode=='mrm')muChat('rcl',MU.rl);if(SPE.on)spChat(m);break}
- case'room':{const first=!MU.room||MU.room.id!=m.room.id;MU.room=m.room;MU.on=1;if(m.joined||first){MU.rl=[];MU.hs='';muEnter()}else{if(mode=='mrm')muRoomRender()}muHas();spSync();break}
+ case'chat':{MU.rl.push(m);if(MU.rl.length>80)MU.rl.shift();if(mode=='mrm')muChat('rcl',MU.rl);if(SPE.on)spChat(m);duChat();break}
+ case'dq':case'dfound':case'dst':case'dopp':case'dhand':case'dend':duelMsg(m);break;
+ case'room':{if(m.room.duel){const f=!MU.room||MU.room.id!=m.room.id;MU.room=m.room;MU.on=1;if(m.joined||f){MU.rl=[];MU.hs=''}break}const first=!MU.room||MU.room.id!=m.room.id;MU.room=m.room;MU.on=1;if(m.joined||first){MU.rl=[];MU.hs='';muEnter()}else{if(mode=='mrm')muRoomRender()}muHas();spSync();break}
  case'left':case'kicked':{const ld=LX.mp||mode=='load'&&MU.pl;if(ld)muLdAbort();muPvOff();MU.room=null;MU.on=0;MU.pl=0;if(m.t=='kicked')toast('You were removed from the room');if(ld||mode=='mrm'||mode=='mrs'||mode=='obr')muLobby();break}
  case'start':if(spWatch())spStart(m);else muStart(m);break;
  case'scores':MU.sc=m.s;if(SPE.on)spScores();break;
- case'results':if(spWatch())spResults(m);else muResults(m);break;
+ case'results':if(spWatch())spResults(m);else{muResults(m);duelResults(m)}break;
  case'ev':spEvents(m);break;
  case'upd':{if(m.pf==olPf()&&m.build>BUILD)updCheck(0);break}
- case'err':{toast(m.m,5000);if(m.fatal){MU.ok=0;MU.on=0;MU.room=null;if(mode=='mlb'||mode=='mrm')olOpen()}break}}}
+ case'err':{toast(m.m,5000);duErr();if(m.fatal){MU.ok=0;MU.on=0;MU.room=null;if(mode=='mlb'||mode=='mrm')olOpen()}break}}}
 
 /* ---------- multiplayer: lobby with global chat ---------- */
 async function muOpen(){if(!olIn()){toast('Log in on the Online screen first');return}try{toast('Connecting…',2500);await muConn()}catch(e){return toast(e.message,6000)}MU.room?muShowRoom():muLobby()}
 function muLobby(){mode='mlb';show('#sLb');clearInterval(MU.rp);
- $('#sLb').innerHTML=`<div class="r"><h1 style="font-size:20px;flex:1">MULTIPLAYER</h1><button class="b" onclick="muClose();olOpen()">← Back</button></div>
+ $('#sLb').innerHTML=`<div class="r"><h1 style="font-size:20px;flex:1">MULTIPLAYER</h1><button class="b pr" onclick="duelOpen()">⚔ Duel Matchmake</button><button class="b" onclick="muClose();olOpen()">← Back</button></div>
 <div class="cols"><div class="lf"><div class="oc"><div class="olh">CREATE A ROOM</div><div class="r" style="flex-wrap:nowrap"><input type="text" id="mcn" maxlength="30" placeholder="Room name"><select id="mcm" style="width:70px;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:10px">${[2,3,4,5,6,7,8].map(n=>`<option value="${n}" ${n==8?'selected':''} style="color:#000">${n}</option>`).join('')}</select></div><div class="r" style="flex-wrap:nowrap"><input type="text" id="mcp" maxlength="20" placeholder="Password (optional, also used to join locked rooms)"><button class="b pr" onclick="muCreate()">Create</button></div></div>
 <div class="oc"><div class="olh">JOIN WITH A CODE</div><div class="r" style="flex-wrap:nowrap"><input type="text" id="mjc" maxlength="8" placeholder="ABCD" autocapitalize="characters"><button class="b" onclick="muJoin($('#mjc').value.trim())">Join</button></div></div>
 <div class="r"><div class="olh" style="flex:1">ROOMS <span id="mon" style="text-transform:none;letter-spacing:0"></span></div><button class="b" onclick="muSend({t:'rooms'})">↻</button></div><div id="mrl" class="olist"><div class="olm" style="padding:16px;text-align:center">Loading rooms…</div></div></div>
@@ -1605,7 +1716,7 @@ function muFx(){const o=$('#mpx'),c=$('#mpxc');let res;MU.fxp=new Promise(r=>res
 
 /* ---------- multiplayer: the room, scanner slots, room chat ---------- */
 function muEnter(){clearInterval(MU.rp);muFx();setTimeout(()=>{if(!MU.room)return;mode='mrm';show('#sRm');MU.slots.clear();muRoomScaffold();muRoomRender()},820)}
-function muShowRoom(){if(!MU.room)return muLobby();mode='mrm';show('#sRm');muRoomScaffold();muRoomRender();muChat('rcl',MU.rl)}
+function muShowRoom(){if(!MU.room)return muLobby();if(MU.room.duel)return;mode='mrm';show('#sRm');muRoomScaffold();muRoomRender();muChat('rcl',MU.rl)}
 function muRoomScaffold(){$('#sRm').innerHTML=`<div class="r"><div id="rmh" style="flex:1;min-width:0"></div><button class="b" onclick="muLeave()">← Leave</button></div>
 <div class="cols"><div class="lf"><div id="rmp" class="pgrid"></div><div id="rmm" class="oc"></div><div id="rmd" class="oc"></div><div id="rmb" class="r"></div></div>
 <div class="rt"><div class="olh">ROOM CHAT</div><div class="cht"><div class="cl" id="rcl"></div><div class="cr"><input type="text" id="rci" maxlength="140" placeholder="Message the room…" onkeydown="if(event.key=='Enter')muSay('r')"><button class="b" onclick="muSay('r')">Send</button></div></div></div></div>`;muChat('rcl',MU.rl)}
@@ -1625,7 +1736,7 @@ function muRoomRender(){const r=MU.room;if(!r)return;const me=MU.id,host=r.host=
  muPv(lm)}
 /* the room plays the preview of the picked mutap (the Mutap Saga theme only plays while nothing is picked) */
 function muPv(lm){if(mode!='mrm'||SPE.live)return;const k=lm?olNh(lm):'';if(k===MU.pk&&(!lm||(PV&&PV.m===lm)))return;MU.pk=k;if(!lm){spv();return}const i=ml().indexOf(lm);if(i>=0)pv(i)}
-const muPvOff=()=>{MU.pk=undefined;spv();spClose(1)};
+const muPvOff=()=>{MU.pk=undefined;spv();spClose(1);duKill()};
 /* the loading screen of a match is left (Back, a failure or the match ending) */
 function muLoadQuit(){muSend({t:'quit'});MU.pl=0;MU.go=0;muShowRoom()}
 function muPlayFail(p){Promise.resolve(p).catch(e=>{MU.go=0;MU.pl=0;toast('Could not start: '+(e&&e.message||'error'),5000);muSend({t:'quit'});muShowRoom()})}
@@ -1726,7 +1837,7 @@ function muStands(){const m=MU.res,el=$('#sRs');if(!m)return;const old=$('#rss')
  d.innerHTML=`<div class="rsw"><div class="r"><b style="flex:1;letter-spacing:.16em">STANDINGS</b><button class="b" onclick="muStands()">Close</button></div><div class="olist">${m.r.map(x=>`<div class="mcp${x.u==MU.id?' self':''}"><span class="pl">${x.dnf?'—':x.rank}</span><span class="mn">${esc(x.n)} ${olFl(x.cc)}</span><span class="mmd">${muChips(x.mods||{k:[]})}</span><span class="ma">${x.dnf?'left':x.acc.toFixed(2)+'%'}</span><b class="ms">${rsN(x.sc)}</b></div>`).join('')}</div></div>`;el.appendChild(d)}
 
 /* ===================== UPDATES: Update Available popup, Find Update ===================== */
-const BUILD=33,UPD_REPO='https://github.com/Daneyxxxx/Mutap-Saga',UPD={later:0,pend:null,busy:0,open:0,dl:0,last:0,repo:''};
+const BUILD=34,UPD_REPO='https://github.com/Daneyxxxx/Mutap-Saga',UPD={later:0,pend:null,busy:0,open:0,dl:0,last:0,repo:''};
 /* which app is this: android, windows, mac, or '' for a plain browser (no updates there) */
 const olPf=()=>{try{const q=new URLSearchParams(location.search).get('pf');if(q=='android'||q=='windows'||q=='mac')return q}catch(e){}const D=window.MutapDesktop;if(D)return D.platform=='win32'?'windows':D.platform=='darwin'?'mac':'';return window.MutapNative||/Android/i.test(navigator.userAgent||'')?'android':''};
 const updMb=n=>(n/1048576).toFixed(n<10485760?2:1)+' MB',updName={android:'Android',windows:'Windows',mac:'macOS'};
@@ -2052,5 +2163,152 @@ function spModal(m){spModalClose();const g=$('#spw');if(!g)return;const R=m.r||[
  <div class="sprb"><i data-w="${((x.sc||0)/mx*100).toFixed(2)}"></i></div>
  <div class="spst"><span class="j3"><b>300</b>×${h[0]}</span><span class="j1"><b>100</b>×${h[1]}</span><span class="j0"><b>30</b>×${h[2]}</span><span class="jm"><b>MISS</b>×${x.ms||0}</span><span class="jc"><b>COMBO</b>${x.mx||0}</span></div></div>`}).join('')}</div>`;
  g.appendChild(el);requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('.sprb i').forEach(i=>i.style.width=i.dataset.w+'%')))}
+
+/* ===================== DUEL MATCHMAKING =====================
+   Online lobby -> Duel Matchmake: find a rival, each picks 3 mutaps (hidden from the other), a roulette chooses the
+   round's mutap, best of 5 (the 5th round at 2-2 gets a random difficulty mod), then a short chat. The matches
+   themselves use the normal multiplayer loading, play and results screens. */
+const DU={on:0,d:null,me:null,opp:null,hand:[],lift:null,scr:'',key:'',tms:[],bar:null,sw0:0,swi:0,bi:0,sent:null,dl:0,hasv:null,oppLift:0};
+const duT=(f,ms)=>{const t=setTimeout(()=>{if(DU.on)f()},ms);DU.tms.push(t);return t};
+const duClr=()=>{DU.tms.forEach(clearTimeout);DU.tms=[];clearInterval(DU.bt);clearInterval(DU.hs)};
+const duBase=()=>OLS.wb||OLS.base||'';
+const duMod=k=>{const x=MODS.find(y=>y[0]==k);return x?x[1]:String(k).toUpperCase()};
+const duTm=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function duAv(u,n){const me=u==MU.id&&S.on&&S.on.me&&S.on.me.avatar,src=me?S.on.me.avatar:(u?duBase()+'/api/users/'+encodeURIComponent(u)+'/avatar':'');
+ return`<span class="dav"><i>${esc(String(n||'?')[0]||'?').toUpperCase()}</i>${src?`<img src="${esc(src)}" alt="" onerror="this.remove()">`:''}</span>`}
+const duPf=(p,cls)=>`<div class="dpc ${cls||''}">${duAv(p.u,p.n)}<div class="dpt"><b>${esc(p.n||'?')}</b>${olFl(p.cc)}<div class="dps"><span>${p.rank?'#'+p.rank:'Unranked'}</span><span>${(+p.tp||0).toFixed(1)} TP</span></div></div></div>`;
+function duSelf(){const m=(S.on&&S.on.me)||{};return{u:MU.id,n:m.name||S.nm||'You',cc:m.country||'',rank:(m.rank&&m.rank.tp)||0,tp:m.tp||0}}
+const duNhs=()=>{const o=[],seen=new Set();for(const m of maps.slice(0,200)){try{const h=olNh(m);if(h&&!seen.has(h)){seen.add(h);o.push(h)}}catch(e){}}return o};
+const duOpp=()=>DU.opp||{},duMeP=()=>DU.me||duSelf();
+
+/* ---- start: fade to black for 1.3 s, then fade out into the matchmaking window ---- */
+function duelOpen(){if(DU.on)return;if(!MU.ok||!MU.ws){toast('Not connected to the server');return}
+ DU.on=1;DU.d=null;DU.me=null;DU.opp=null;DU.scr='';DU.key='';DU.hand=[];DU.lift=null;document.body.classList.add('dueling');
+ const f=document.createElement('div');f.id='dfd';document.body.appendChild(f);void f.offsetWidth;f.style.opacity=1;
+ duT(()=>{duMm();f.style.transition='opacity .8s ease';f.style.opacity=0;setTimeout(()=>f.remove(),900)},1300)}
+function duMm(){const w=document.createElement('div');w.id='dw';
+ w.innerHTML=`<div class="dbgl" id="dbgl"></div><button class="b sm dlv" id="dlv" onclick="duLeave()">Cancel</button><div class="dsc" id="dsc"><div id="dmm"><div class="dpcw" id="dpm">${duPf(duSelf(),'me')}</div><div class="dmt" id="dmt"><div id="dfn">Finding Duel</div><div id="dsw">0:00</div></div></div></div>`;
+ document.body.appendChild(w);DU.scr='mm';DU.sw0=Date.now();clearInterval(DU.swi);DU.swi=setInterval(()=>{const e=$('#dsw');if(!e||!DU.on)return clearInterval(DU.swi);e.textContent=duTm((Date.now()-DU.sw0)/1000)},250);
+ muSend({t:'dhand',h:duNhs()});muSend({t:'dq'});duBubbles();olMe().then(()=>{const e=$('#dpm');if(e&&DU.scr=='mm'&&!DU.opp)e.innerHTML=duPf(duSelf(),'me')}).catch(()=>0)}
+async function duBubbles(){let it=[];try{const r=await olApi('/api/rankings?type=tp');it=(r.items||[]).slice(0,30)}catch(e){}
+ const box=$('#dbgl');if(!box||!DU.on)return;const L=it.length?it:[...Array(16)].map((_,i)=>({id:'',name:String.fromCharCode(65+i)}));
+ box.innerHTML=L.map(p=>{const s=44+Math.round(Math.random()*54),dur=16+Math.random()*18;return`<span class="dbub" style="width:${s}px;height:${s}px;left:${(Math.random()*92).toFixed(1)}%;top:${(Math.random()*86).toFixed(1)}%;--dx:${Math.round((Math.random()-.5)*180)}px;--dy:${Math.round((Math.random()-.5)*180)}px;animation-duration:${dur.toFixed(1)}s;animation-delay:-${(Math.random()*dur).toFixed(1)}s;background:hsl(${Math.round(Math.random()*360)},55%,42%)">${duAv(p.id,p.name)}</span>`}).join('')}
+function duLeave(){const b=$('#dlv');if(!b)return;const d=DU.d;
+ if(DU.scr=='mm'){muSend({t:'dqx'});duKill();muLobby();return}
+ if(d&&d.st=='final'||!DU.found){muSend({t:'leave'});duKill();muLobby();return}
+ if(!b.dataset.s){b.dataset.s=1;b.textContent='Tap again to forfeit';setTimeout(()=>{if(b.isConnected){delete b.dataset.s;b.textContent='Leave duel'}},2600);return}
+ muSend({t:'leave'});duKill();muLobby()}
+function duKill(){if(!DU.on)return;DU.on=0;duClr();clearInterval(DU.swi);for(const i of['dw','dfd','drb']){const e=$('#'+i);if(e)e.remove()}document.body.classList.remove('dueling');DU.d=null;DU.found=0;DU.scr='';DU.key=''}
+function duBack(){mode='mlb';show('#sLb')}
+
+/* ---- messages ---- */
+function duelMsg(m){switch(m.t){
+ case'dhand':DU.hand=m.h||[];if(DU.scr=='pick')duTiles();break;
+ case'dq':if(m.ok===0&&DU.scr=='mm'){}break;
+ case'dfound':if(DU.on)duFound(m.d);break;
+ case'dst':if(DU.on)duSt(m.d);break;
+ case'dopp':if(DU.on){DU.oppLift=m.lift;if(DU.d)DU.d.on=m.on;duOppR()}break;
+ case'dend':if(DU.on)duEnd(m);break}}
+function duelResults(m){if(!DU.on||!m.duel)return;DU.d=m.duel;duBanner(m.duel)}
+function duChat(){if(DU.on&&$('#dcl'))muChat('dcl',MU.rl)}
+function duSay(){const i=$('#dci');if(!i)return;const v=i.value.trim();if(!v)return;muSend({t:'chat',m:v});i.value='';i.focus()}
+function duErr(){if(DU.sent){DU.sent=null;duTiles()}}
+function duEnd(m){const win=m.win==MU.id,why=m.reason=='left'?'Your rival left the duel, you win!':m.reason=='nomaps'?'The duel could not start: no mutaps on the website':'';
+ const ld=LX.mp||mode=='load'&&MU.pl;if(ld)muLdAbort();if(mode=='play'&&G&&G.mp)stp();duKill();MU.room=null;MU.on=0;MU.pl=0;if(why)toast(why,5000);muLobby()}
+
+/* ---- found: the rival crashes into you, then VS ---- */
+function duFound(d){DU.me=d.me;DU.opp=d.opp;DU.found=1;clearInterval(DU.swi);const st=$('#dmm');if(!st||DU.scr!='mm'){return}
+ $('#dmt').style.opacity=0;$('#dlv').style.display='none';
+ const mw=$('#dpm'),ow=document.createElement('div');ow.className='dpcw';ow.id='dpo';ow.innerHTML=duPf(d.opp,'opp');st.appendChild(ow);
+ const C='translate(-50%,-50%)',ez='cubic-bezier(.7,0,1,.7)',sp=Math.max(60,Math.min(205,W/2-104)),im=Math.min(34,sp/6);
+ ow.animate([{transform:`${C} translateX(${Math.round(W*1.15)}px) rotate(9deg)`},{transform:`${C} translateX(${im}px) rotate(0)`}],{duration:520,easing:ez,fill:'forwards'});
+ duT(()=>{const fl=document.createElement('div');fl.className='dflash';$('#dw').appendChild(fl);setTimeout(()=>fl.remove(),500);const sw=document.createElement('div');sw.className='dsw2';st.appendChild(sw);setTimeout(()=>sw.remove(),800);
+  $('#dw').classList.add('shake');setTimeout(()=>{const w=$('#dw');if(w)w.classList.remove('shake')},480);
+  mw.animate([{transform:C},{transform:`${C} translateX(${-sp-25}px) rotate(-7deg)`,offset:.55},{transform:`${C} translateX(${-sp}px) rotate(0)`}],{duration:620,easing:'cubic-bezier(.2,.8,.3,1)',fill:'forwards'});
+  ow.animate([{transform:`${C} translateX(${im}px)`},{transform:`${C} translateX(${sp+31}px) rotate(6deg)`,offset:.55},{transform:`${C} translateX(${sp}px) rotate(0)`}],{duration:620,easing:'cubic-bezier(.2,.8,.3,1)',fill:'forwards'});
+  const vs=document.createElement('div');vs.className='dvs';vs.innerHTML='<b>VS</b><span>BEST OF 5 · 3 MUTAPS EACH</span>';st.appendChild(vs)},520)}
+
+/* ---- phases ---- */
+function duFit(){const w=$('#dw');if(w){w.classList.toggle('nr',W<760);w.classList.toggle('sh',H<440)}}
+addEventListener('resize',()=>setTimeout(duFit,450));
+function duScr(name,html){DU.scr=name;duClr();const s=$('#dsc');if(!s)return;duFit();s.className='dsc '+name;s.innerHTML=html;const b=$('#dlv');if(b){b.style.display='';b.textContent='Leave duel';delete b.dataset.s}}
+function duHide(h){const w=$('#dw');if(w)w.style.display=h?'none':'';if(!h){const b=$('#drb');if(b)b.remove()}}
+function duSt(d){const prev=DU.d;DU.d=d;const key=d.st+':'+d.round;
+ if(d.st=='play'){duHide(1);DU.key=key;return}
+ if(!DU.found&&prev===null&&d.st=='pick'){DU.found=1}
+ duHide(0);
+ if(d.st=='pick'){if(DU.scr!='pick')duPick(d);else duPickUpd(d)}
+ else if(d.st=='roul'||d.st=='mroul'){if(key!==DU.key)duRoul(d)}
+ else if(d.st=='prep'){if(DU.scr!='prep'||key!==DU.key)duPrep(d);else duPrepUpd(d)}
+ else if(d.st=='res'){if(d.rr&&d.rr.res)duHide(1);else if(key!==DU.key)duSkip(d)}
+ else if(d.st=='final'){if(DU.scr!='final')duFinal(d)}
+ DU.key=key}
+const duPts=d=>{const m=DU.me.u,o=DU.opp.u;return`<div class="dsco"><span class="${d.pts[m]>d.pts[o]?'lead':''}">${esc(DU.me.n)} <b>${d.pts[m]}</b></span><i>–</i><span class="${d.pts[o]>d.pts[m]?'lead':''}"><b>${d.pts[o]}</b> ${esc(DU.opp.n)}</span></div>`};
+function duBar(){const e=$('#dtbf');if(!e||!DU.bar)return;const f=Math.max(0,Math.min(1,(DU.bar.end-svNow())/DU.bar.dur));e.style.width=(f*100).toFixed(2)+'%';e.parentElement.classList.toggle('low',f<.28);const n=$('#dtn');if(n)n.textContent=duTm(Math.max(0,(DU.bar.end-svNow())/1000))}
+function duTimer(d){DU.bar={end:d.end,dur:Math.max(1,d.dur||d.end-svNow())};clearInterval(DU.bt);DU.bt=setInterval(duBar,100);duBar()}
+
+/* ---- picking: 35 s, 3 cards each, tap to lift, tap again to drop ---- */
+const duSlot=(r,mine)=>r?(mine?`<div class="dslot face"><b>${esc(r.name)}</b><span>${esc(r.dn)} ★${(+r.sr).toFixed(1)}</span></div>`:'<div class="dslot back"><i>M</i></div>'):'<div class="dslot"></div>';
+function duPick(d){DU.lift=null;DU.sent=null;DU.oppLift=0;const m=DU.me,o=DU.opp;
+ duScr('pick',`<div class="dtb"><i id="dtbf"></i></div><div class="dpl">${duPf(m,'me mini')}<div class="dlab">YOUR 3 PICKS</div><div class="dsl" id="dsm"></div></div>
+ <div class="dpm"><div class="dh1">Tap a mutap to lift it, tap it again to drop it. Your rival only sees the back of your cards.</div><div class="dhd" id="dhd"></div><div class="cht dch"><div class="cl" id="dcl"></div><div class="cr"><input type="text" id="dci" maxlength="140" placeholder="Chat with your rival…" onkeydown="if(event.key=='Enter')duSay()"><button class="b" onclick="duSay()">Send</button></div></div></div>
+ <div class="dpl">${duPf(o,'opp mini')}<div class="dlab">RIVAL'S PICKS</div><div class="dsl" id="dso"></div><div class="dlab">RIVAL'S HAND</div><div class="dbk" id="dbk"></div></div>`);
+ duTimer(d);duTiles();duPickUpd(d);duOppR();muChat('dcl',MU.rl);if(!DU.hand.length)muSend({t:'dhand',h:duNhs()})}
+const duHue=sr=>Math.round(210-Math.min(8,+sr||0)*24);
+function duTiles(){const el=$('#dhd');if(!el)return;const pk=(DU.d&&DU.d.pk)||[],done=pk.length>=3;
+ el.classList.toggle('full',done);
+ el.innerHTML=DU.hand.length?DU.hand.map(r=>{const gone=pk.some(x=>x.nh==r.nh);return`<div class="dtile${gone?' gone':''}${DU.lift==r.nh?' lift':''}" data-nh="${esc(r.nh)}" style="--h:${duHue(r.sr)}" onclick="duTap('${esc(r.nh)}')"><b>${esc(r.name)}</b><span>${esc(r.dn)}</span><em>★${(+r.sr).toFixed(2)}</em></div>`}).join(''):'<div class="olm" style="padding:14px;text-align:center">None of your mutaps are on the website, so the game will pick 3 for you when time runs out.</div>'}
+function duTap(nh){const d=DU.d;if(!d||d.st!='pick'||(d.pk||[]).length>=3||DU.sent)return;
+ if(DU.lift==nh){const t=document.querySelector('.dtile[data-nh="'+CSS.escape(nh)+'"]');DU.sent=nh;DU.lift=null;if(t)duFly(t,(d.pk||[]).length);muSend({t:'ddrop',nh});return}
+ DU.lift=nh;muSend({t:'dlift',v:1});document.querySelectorAll('.dtile').forEach(t=>t.classList.toggle('lift',t.dataset.nh==nh))}
+function duFly(t,i){const s=$('#dsm'),to=s&&s.children[i];if(!to){t.classList.add('gone');return}const a=t.getBoundingClientRect(),b=to.getBoundingClientRect(),c=t.cloneNode(true);c.className='dtile dfly';c.style.cssText=`--h:${t.style.getPropertyValue('--h')};left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px`;document.body.appendChild(c);t.classList.remove('lift');t.classList.add('gone');
+ c.animate([{transform:'none'},{transform:`translate(${b.left-a.left}px,${b.top-a.top}px) scale(${b.width/a.width},${b.height/a.height})`}],{duration:420,easing:'cubic-bezier(.3,.8,.3,1)',fill:'forwards'}).onfinish=()=>c.remove()}
+function duPickUpd(d){const s=$('#dsm');if(!s)return;const pk=d.pk||[];DU.sent=null;s.innerHTML=[0,1,2].map(i=>duSlot(pk[i],1)).join('');
+ document.querySelectorAll('.dtile').forEach(t=>{const g=pk.some(x=>x.nh==t.dataset.nh);t.classList.toggle('gone',g);if(g)t.classList.remove('lift')});
+ const h=$('#dhd');if(h)h.classList.toggle('full',pk.length>=3);const l=$('.dh1');if(l)l.textContent=pk.length>=3?'All 3 cards are down. Waiting for your rival, you can keep chatting.':'Tap a mutap to lift it, tap it again to drop it. Your rival only sees the back of your cards.';duOppR()}
+function duOppR(){const s=$('#dso'),k=$('#dbk');if(!s)return;const n=(DU.d&&DU.d.on)||0;s.innerHTML=[0,1,2].map(i=>duSlot(i<n,0)).join('');
+ if(k){if(!k.children.length)k.innerHTML=[0,1,2,3,4].map(()=>'<div class="dback"><i>M</i></div>').join('');[...k.children].forEach((c,i)=>c.classList.toggle('up',!!DU.oppLift&&i==DU.bi%5));if(!DU.oppLift)DU.bi=(DU.bi+2)%5}}
+
+/* ---- roulette: an arrow spins over the 6 dropped cards (or over the mods in a tie-breaker) ---- */
+function duRoul(d){const mod=d.st=='mroul',items=mod?d.pool.map(k=>({k})):d.cards,tg=mod?d.pool.indexOf(d.mod):d.target,n=items.length,st=360/n;
+ const cw=Math.round(Math.max(56,Math.min(84,H*.16))),ch=Math.round(cw*1.24),R=Math.round(Math.max(cw*1.05,Math.min((H-150-ch)/2,W*.26,150)));
+ duScr('roul',`<div class="dtt">${mod?'TIE-BREAKER · rolling a random difficulty mod':'ROUND '+d.round+' · BEST OF 5'}</div>${duPts(d)}<div class="drg${cw<72?' sm':''}" style="width:${R*2+cw+12}px;height:${R*2+ch+12}px;--cw:${cw}px;--ch:${ch}px"><div class="dar" id="dar" style="height:${R-8}px"></div><div class="dhub"></div>${items.map((x,i)=>{const a=i*st*Math.PI/180,xx=Math.sin(a)*R,yy=-Math.cos(a)*R;
+  const face=mod?`<b>${esc(x.k.toUpperCase())}</b><span>${esc(duMod(x.k))}</span>`:`<b>${esc(x.map.name)}</b><span>${esc(x.map.dn)} ★${(+x.map.sr).toFixed(1)}</span><em>${x.o==DU.me.u?'YOU':esc(DU.opp.n)}</em>`;
+  return`<div class="drt ${mod?'mod':x.o==DU.me.u?'mine':'theirs'}${x.used?' used':''}" id="drt${i}" style="left:calc(50% + ${xx.toFixed(1)}px);top:calc(50% + ${yy.toFixed(1)}px)"><div class="drf"><div class="drb2"><i>M</i></div><div class="drc" style="--h:${mod?300:duHue(x.map.sr)}">${face}</div></div></div>`}).join('')}</div><div class="dmsg" id="dmsg">${mod?'The mod applies to both players':'Revealing the cards…'}</div>`);
+ const total=Math.max(1200,d.end-svNow());items.forEach((_,i)=>duT(()=>{const e=$('#drt'+i);if(e)e.classList.add('flip')},Math.min(total*.1,250)+i*Math.min(130,total*.03)));
+ const t0=Math.min(total*.22,1500),spin=Math.max(500,total-t0-Math.min(1500,total*.2)),ar=$('#dar');
+ duT(()=>{const a=$('#dar');if(!a)return;a.style.transition=`transform ${spin}ms cubic-bezier(.08,.62,.12,1)`;a.style.transform=`rotate(${360*5+tg*st}deg)`;const m=$('#dmsg');if(m)m.textContent='Spinning…'},t0);
+ duT(()=>{const e=$('#drt'+tg);if(e)e.classList.add('win');document.querySelectorAll('.drt').forEach((x,i)=>{if(i!=tg)x.classList.add('dim')});const m=$('#dmsg');if(m)m.textContent=mod?'Tie-breaker mod: '+duMod(d.mod).toUpperCase():(items[tg].o==DU.me.u?'Your':esc(DU.opp.n)+"'s")+' mutap: '+items[tg].map.name},t0+spin+80)}
+
+/* ---- mutap info + preparation (37 s to download, 15 s when everyone has it) ---- */
+function duPrep(d){const c=d.cur,mp=c.map,mine=c.o==DU.me.u,lm=muLocal(mp),mod=d.tie&&d.mod;DU.dl=0;DU.hasv=null;
+ duScr('prep',`<div class="dtt">ROUND ${d.round} · ${esc(mine?'your pick':DU.opp.n+"'s pick")}</div>${duPts(d)}
+ <div class="dpi"><div class="dpl2">${duPf(DU.me,'me mini')}<div class="dchip" id="dsme"></div></div>
+ <div class="dinfo"><div class="dbig">${esc(mp.name)}</div><div class="dart">${esc(mp.art||'')}</div><div class="dgrid"><span><b>${esc(mp.dn)}</b>difficulty</span><span><b>★ ${(+mp.sr).toFixed(2)}</b>star rating</span><span><b>${duTm(mp.len||0)}</b>duration</span><span><b>${mp.n||'?'}</b>notes</span></div>
+ <div class="dby">Mapper <b>${esc(mp.by||'?')}</b> · picked by <b class="${mine?'me':'opp'}">${esc(mine?DU.me.n:DU.opp.n)}</b>${mod?` · <span class="dmod">${esc(duMod(mod))} for everyone</span>`:''}</div>
+ <button class="b pr" id="ddl" style="display:none" onclick="duDl()">⬇ Download mutap</button></div>
+ <div class="dpl2">${duPf(DU.opp,'opp mini')}<div class="dchip" id="dsop"></div></div></div>
+ <div class="dtb"><i id="dtbf"></i></div><div class="dmsg"><span id="dtn"></span> until the song loads</div>`);
+ duTimer(d);duPrepUpd(d);duHas();DU.hs=setInterval(duHas,500);if(!lm)duDl()}
+function duHas(){const d=DU.d;if(!d||!d.cur)return;const v=!!muLocal(d.cur.map);if(v!==DU.hasv){DU.hasv=v;muSend({t:'dhas',v});duPrepUpd(d)}}
+function duDl(){const d=DU.d;if(!d||!d.cur)return;if(muLocal(d.cur.map))return;const b=$('#ddl');DU.dl=1;if(b)b.style.display='';olDl(String(d.cur.map.id),b).then(()=>{duHas();const x=$('#ddl');if(x&&DU.d&&DU.d.cur&&muLocal(DU.d.cur.map))x.style.display='none'}).catch(()=>{if(b){b.disabled=false;b.textContent='⬇ Download mutap'}})}
+function duPrepUpd(d){const m=DU.me.u,o=DU.opp.u,lm=d.cur&&muLocal(d.cur.map),a=$('#dsme'),b=$('#dsop');if(!a)return;
+ const chip=(ok,w)=>ok?'<span class="ok">✔ Ready</span>':'<span class="dlg">⬇ '+w+'</span>';a.innerHTML=chip(lm,'Downloading…');b.innerHTML=chip(d.has[o],'Downloading…');
+ if(DU.bar&&DU.bar.end!==d.end)DU.bar.end=d.end
+ const bt=$('#ddl');if(bt&&lm)bt.style.display='none'}
+function duSkip(d){const r=d.rr||{},m=DU.me.u;let t='Round skipped';if(r.forfeit)t=r.forfeit==m?'You did not download the mutap in time. The round goes to '+DU.opp.n:DU.opp.n+' did not download the mutap in time. You get the point';else if(r.void)t='Nobody had the mutap, so the round is skipped';
+ duScr('skip',`<div class="dtt">ROUND ${r.void?d.round:d.round-1}</div><div class="dbig2">${esc(t)}</div>${duPts(d)}<div class="dtb"><i id="dtbf"></i></div><div class="dmsg">Next round soon…</div>`);duTimer(d)}
+
+/* ---- a round is over: points banner over the normal results screen ---- */
+function duBanner(d){const old=$('#drb');if(old)old.remove();const m=DU.me.u,w=d.rr&&d.rr.win,t=w==m?'ROUND WON':w?'ROUND LOST':'ROUND DRAWN',b=document.createElement('div');b.id='drb';b.className=w==m?'win':w?'lose':'';
+ b.innerHTML=`<div class="drtt">${t} <small>ROUND ${d.round-1} OF ${d.best}</small></div>${duPts(d)}<div class="drn" id="drn">${Math.max(d.pts[m],d.pts[DU.opp.u])>=d.win?'The duel is decided…':'Next round: roulette'}</div><div class="dtb thin"><i id="dtbf"></i></div>`;
+ document.body.appendChild(b);b.animate([{transform:'translate(-50%,-30px)',opacity:0},{transform:'translate(-50%,0)',opacity:1}],{duration:380,easing:'cubic-bezier(.2,.9,.3,1)',fill:'forwards'});
+ DU.bar={end:d.end,dur:Math.max(1,d.dur||d.end-svNow())};clearInterval(DU.bt);DU.bt=setInterval(duBar,100);duBar()}
+
+/* ---- the duel is over: 10 s to chat ---- */
+function duFinal(d){const m=DU.me.u,w=d.fin&&d.fin.win,t=w==m?'VICTORY':w?'DEFEAT':'DRAW';const b=$('#drb');if(b)b.remove();
+ duScr('final',`<div class="dtt fin ${w==m?'win':w?'lose':''}">${t}</div>${duPts(d)}<div class="dfp">${duPf(DU.me,'me mini')}<div class="dvs2">VS</div>${duPf(DU.opp,'opp mini')}</div>
+ <div class="dmsg">Good game! Say something nice before you head back</div><div class="cht dch fin"><div class="cl" id="dcl"></div><div class="cr"><input type="text" id="dci" maxlength="140" placeholder="gg, well played…" onkeydown="if(event.key=='Enter')duSay()"><button class="b" onclick="duSay()">Send</button></div></div><div class="dtb"><i id="dtbf"></i></div>`);
+ duTimer(d);muChat('dcl',MU.rl);const b2=$('#dlv');if(b2)b2.textContent='Leave'}
 
 </script></body></html>

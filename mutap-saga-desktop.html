@@ -183,6 +183,8 @@ body.mpfx .ps .sl{animation-play-state:paused}
 html.short .oc{padding:8px 10px;gap:6px}html.short .oav{width:48px;height:48px;font-size:20px}html.short .ps{min-height:96px}
 
 .oc input::placeholder,.cr input::placeholder{color:rgba(255,255,255,.55)}
+
+#mrc{position:fixed;top:max(6px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:8700;background:rgba(190,60,70,.94);color:#fff;font-size:12px;font-weight:800;padding:5px 14px;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.4);pointer-events:none;animation:mrcP 1.2s ease-in-out infinite alternate}@keyframes mrcP{from{opacity:.7}to{opacity:1}}
 /* update popup: a ball drops, bounces, then grows into the panel */
 .updo{position:fixed;inset:0;z-index:9000;display:flex;background:rgba(8,2,20,0);transition:background .35s,opacity .3s}.updo.in{background:rgba(8,2,20,.74)}.updo.out{opacity:0;pointer-events:none}
 .updw{margin:auto;display:flex;align-items:center;justify-content:center;width:100%;height:100%}
@@ -296,7 +298,7 @@ html.short .oc{padding:8px 10px;gap:6px}html.short .oav{width:48px;height:48px;f
 .rzb{position:absolute;inset:-30px;background:linear-gradient(135deg,#2a1148,#6a2a86 55%,#b04a8a) center/cover no-repeat;filter:blur(18px) brightness(.5);opacity:0;transition:opacity .6s;transform:scale(1.05)}
 .rzw.s1 .rzb{opacity:1}
 .rzv{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 40% 45%,rgba(8,2,18,0) 25%,rgba(8,2,18,.6) 100%)}
-.rzc{position:absolute;left:4%;top:7%;bottom:19%;width:min(56%,480px);box-sizing:border-box;padding:12px 16px;border-radius:20px;background:rgba(18,9,34,.7);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 10px 40px rgba(0,0,0,.45);
+.rzc{position:absolute;left:4%;right:4%;top:6%;bottom:31%;box-sizing:border-box;padding:12px 16px;border-radius:20px;background:rgba(18,9,34,.7);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 10px 40px rgba(0,0,0,.45);
  display:flex;flex-direction:column;justify-content:space-between;gap:6px;opacity:0;transform:translateX(-46px) scale(.94);transition:opacity .55s .1s,transform .7s .1s cubic-bezier(.22,1,.36,1)}
 .rzw.s1 .rzc{opacity:1;transform:none}
 .rzh{display:flex;align-items:center;gap:10px;min-width:0}
@@ -314,24 +316,30 @@ html.short .oc{padding:8px 10px;gap:6px}html.short .oav{width:48px;height:48px;f
 .rzsc b{font-size:min(calc(var(--h)*.105),42px);font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}.rzcap{font-size:12px;opacity:.55}
 .rzpl{text-align:right;padding:6px 14px;border-radius:14px;background:rgba(255,255,255,.08);transition:background .5s,box-shadow .5s}.rzpl b{font-size:min(calc(var(--h)*.07),27px);font-weight:900}
 .rzpl.on{background:rgba(255,211,77,.18);box-shadow:0 0 0 1px rgba(255,211,77,.6),0 0 22px rgba(255,211,77,.3)}.rzpl.on b{color:#ffd34d}
-.rzr{position:absolute;right:5%;top:7%;bottom:19%;width:min(33%,250px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
-.rzrg{position:relative;width:min(100%,calc(var(--h)*.5),210px);aspect-ratio:1;opacity:0;transform:scale(.5);transition:opacity .45s,transform .7s cubic-bezier(.34,1.56,.64,1)}
-.rzw.s2 .rzrg{opacity:1;transform:none}
-.rzrg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.rzt{fill:rgba(18,9,34,.55);stroke:rgba(255,255,255,.16);stroke-width:7}
-.rzg{fill:none;stroke-width:7;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1.7s cubic-bezier(.3,.75,.2,1);filter:drop-shadow(0 0 5px currentColor)}
-.rzcn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-.rzpc{text-align:center;transition:opacity .3s,transform .3s}.rzpc b{display:block;font-size:min(calc(var(--h)*.075),30px);font-variant-numeric:tabular-nums}.rzpc small{font-size:10px;letter-spacing:.2em;opacity:.65}
-.rzrk{position:absolute;font-size:min(calc(var(--h)*.22),96px);font-weight:900;line-height:1;opacity:0;transform:scale(2.4);transition:opacity .35s,transform .55s cubic-bezier(.34,1.56,.64,1)}
-.rzw.s4 .rzpc{opacity:0;transform:scale(.7)}.rzw.s4 .rzrk{opacity:1;transform:none}
-.rzac{font-size:12px;opacity:0;transition:opacity .5s}.rzw.s4 .rzac{opacity:.75}
 .rzbt{position:absolute;left:4%;right:4%;bottom:5%;display:flex;align-items:center;justify-content:flex-end;gap:8px;opacity:0;transform:translateY(10px);transition:opacity .5s .6s,transform .5s .6s}
 .rzw.s1 .rzbt{opacity:1;transform:none}
 .rzbt #rkr{flex:1;min-width:0;font-size:11px;opacity:.85;line-height:1.3;text-align:left}.rzbt .b{padding:10px 16px}
 .rzd{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(8,2,18,.7);z-index:5}.rzd.on{display:flex}
 .rzdb{width:min(86%,380px);max-height:90%;overflow:auto;padding:14px 16px;border-radius:18px;background:rgba(24,12,44,.96);border:1px solid rgba(255,255,255,.2);text-align:left;display:flex;flex-direction:column;gap:6px}
 .rzdb h3{margin:0;font-size:12px;letter-spacing:.22em;opacity:.7}.rzdb p{margin:2px 0;font-size:12px;opacity:.85}
-@media(prefers-reduced-motion:reduce){.rzb,.rzc,.rzk,.rzrg,.rzrk,.rzbt,.rzg{transition:none}}
+@media(prefers-reduced-motion:reduce){.rzb,.rzc,.rzk,.rzr,.rzbt,.rzg{transition:none}.rzrk,.rzbar{animation:none!important}}
+
+/* accuracy bar along the bottom, with the rank smashing in at its end */
+.rzr{position:absolute;left:4%;right:4%;bottom:17%;height:11%;min-height:42px;display:flex;align-items:center;gap:12px;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .6s cubic-bezier(.22,1,.36,1)}
+.rzw.s2 .rzr{opacity:1;transform:none}
+.rzpc{flex:none;min-width:98px;display:flex;flex-direction:column;line-height:1.1}.rzpc small{font-size:9px;letter-spacing:.18em;opacity:.65;font-weight:700}.rzpc b{font-size:min(calc(var(--h)*.062),24px);font-variant-numeric:tabular-nums}.rzpc .rzcb{letter-spacing:.1em;opacity:.5}
+.rzbar{position:relative;flex:1;min-width:0;height:12px;border-radius:99px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.rzg{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:linear-gradient(90deg,rgba(255,255,255,.3),var(--c));box-shadow:0 0 12px var(--c);transition:width 1.7s cubic-bezier(.3,.75,.2,1)}
+.rzbar u{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:rgba(255,255,255,.4);text-decoration:none}
+.rzbar u s{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:6px;font-size:9px;font-weight:800;text-decoration:none;opacity:.6;letter-spacing:.04em}
+.rzrk{position:relative;flex:none;width:min(calc(var(--h)*.17),66px);text-align:center;font-size:min(calc(var(--h)*.1),42px);font-weight:900;line-height:1;opacity:0}
+.rzrk::before{content:'';position:absolute;left:50%;top:50%;width:140%;aspect-ratio:1;margin:-70% 0 0 -70%;border-radius:50%;border:3px solid var(--c);opacity:0;pointer-events:none}
+.rzw.s4 .rzrk{opacity:1;animation:rzSm .75s cubic-bezier(.2,.9,.3,1) both}
+.rzw.s4 .rzrk::before{animation:rzRg .6s .3s ease-out both}
+.rzw.s4 .rzbar{animation:rzSh .38s .3s}
+@keyframes rzSm{0%{opacity:0;transform:scale(5.5) rotate(-14deg)}42%{opacity:1;transform:scale(.7) rotate(5deg)}62%{transform:scale(1.28) rotate(-3deg)}80%{transform:scale(.93) rotate(1deg)}100%{opacity:1;transform:none}}
+@keyframes rzRg{from{opacity:.9;transform:scale(.3)}to{opacity:0;transform:scale(1.6)}}
+@keyframes rzSh{0%,100%{transform:none}20%{transform:translate(-4px,3px)}40%{transform:translate(4px,-3px)}60%{transform:translate(-2px,2px)}80%{transform:translate(2px,-1px)}}
 #upv{position:fixed;inset:0;z-index:8;display:none;align-items:center;justify-content:center;background:rgba(8,4,16,.95);padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));overflow:auto}
 #upv.on{display:flex;animation:f .4s cubic-bezier(.22,1,.36,1)}
 .upb{width:min(560px,100%);margin:auto;display:flex;flex-direction:column;gap:11px}.upb h2{margin:0;font-size:20px;letter-spacing:.12em}
@@ -416,7 +424,8 @@ html.short .oc{padding:8px 10px;gap:6px}html.short .oav{width:48px;height:48px;f
 #dw{position:fixed;inset:0;z-index:7000;overflow:hidden;color:#fff;background:radial-gradient(120% 90% at 50% 0%,#2a1360 0%,#150a33 55%,#0a0518 100%);display:flex;flex-direction:column}
 #dw.shake{animation:duShake .48s linear}
 @keyframes duShake{0%,100%{transform:none}15%{transform:translate(-9px,5px)}30%{transform:translate(8px,-6px)}45%{transform:translate(-6px,-4px)}60%{transform:translate(5px,5px)}80%{transform:translate(-2px,2px)}}
-.dbgl{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.dbgl{position:absolute;inset:0;overflow:hidden;pointer-events:none;transition:opacity .7s}
+#dwv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .9s}#dw.waves #dwv{opacity:1}#dw.waves .dbgl{opacity:0}
 .dbub{position:absolute;border-radius:50%;opacity:.34;filter:blur(2.5px);animation:duFl 24s ease-in-out infinite alternate;overflow:hidden;display:block}
 .dbub .dav{width:100%;height:100%}
 @keyframes duFl{from{transform:translate(0,0)}to{transform:translate(var(--dx),var(--dy))}}
@@ -521,9 +530,43 @@ body.dueling #sRs button[onclick="muShowRoom()"]{display:none}
 #dw.sh .dtt.fin{font-size:40px}
 #dw.sh .dpm{gap:6px}
 #dw.sh .dh1{font-size:11px}
+/* ===== build 35: a cleaner Solo lobby ===== */
+#sM{gap:10px}
+#sM .tb{padding:6px 8px 6px 12px;border-radius:18px;background:rgba(18,8,34,calc(var(--sa)*.8));border:1px solid rgba(255,255,255,.13);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#sM .wm{display:flex;align-items:center;gap:12px;overflow:visible}#sM #mlg{position:static;inset:auto;flex:none;width:54px;height:54px;margin:0 0 0 4px}
+#sM .wm::after{content:'SOLO';font-size:12px;letter-spacing:.34em;font-weight:800;opacity:.8;padding-left:12px;border-left:1px solid rgba(255,255,255,.28);line-height:22px;flex:none;white-space:nowrap}
+#lhd{display:flex;align-items:center;gap:10px;flex:none;padding:0 2px}
+#lcn{font-size:11px;letter-spacing:.2em;font-weight:800;opacity:.75;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+#lsq{flex:1;min-width:0;height:34px;box-sizing:border-box;border-radius:12px;padding:0 12px;background:rgba(18,8,34,calc(var(--sa)*.9));border:1px solid rgba(255,255,255,.16);color:#fff;font:inherit;font-size:13px;outline:none;-webkit-appearance:none;appearance:none}
+#lsq:focus{border-color:rgba(217,84,90,.8)}#lsq::placeholder{color:rgba(255,255,255,.45)}
+#sM #ls{gap:7px;padding:6px 8px 10px 2px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 10px,#000 calc(100% - 18px),transparent 100%)}
+#sM .sc{padding:10px 14px;border-radius:14px;border-left-width:4px}
+#sM .sc.sel{transform:none;border-color:rgba(217,84,90,.85);border-left-color:#d9545a;box-shadow:0 0 0 1px rgba(217,84,90,.5),0 8px 24px rgba(217,84,90,.22)}
+.sc.hid{display:none}
+#sM .sc .tt{font-size:15px}
+#sM #lc>.b{border-style:dashed;border-color:rgba(255,255,255,.3);background:rgba(18,8,34,calc(var(--sa)*.7));font-size:13px;letter-spacing:.04em;padding:11px 14px}
+#sM #ip{border-radius:20px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#sM .ph{padding:16px 16px 10px;background:linear-gradient(180deg,rgba(217,84,90,.2),rgba(217,84,90,0))}
+#sM .ph h2{font-size:22px;line-height:1.15;margin:0 0 2px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#sM .ph .pa{font-size:13px;opacity:.7;margin-bottom:10px}
+#sM .pbd{padding:0 16px 10px;gap:12px}
+#sM .kg{gap:6px}#sM .kv{padding:7px 10px;border-radius:12px}#sM .kv b{font-size:15px}
+#sM .bst{padding:8px 14px;border-radius:14px}
+#sM .pf{padding:12px 16px 14px;gap:10px;background:rgba(0,0,0,.14)}
+#sM .pf .b.pr{font-size:16px;padding:13px 14px;border-radius:14px}
+#sM .pf .b{border-radius:14px}
+html.short #sM{gap:6px}
+html.short #sM .tb{padding:4px 6px 4px 10px;border-radius:14px}
+html.short #lsq{height:30px}
+html.short #sM .sc{padding:7px 12px}html.short #sM .sc .tt{font-size:14px}
+html.short #sM .ph{padding:10px 12px 6px}html.short #sM .ph h2{font-size:18px}html.short #sM .ph .pa{margin-bottom:6px}
+html.short #sM .pbd{padding:0 12px 6px;gap:8px}html.short #sM .kv{padding:4px 8px}html.short #sM .kv b{font-size:13px}
+html.short #sM .pf{padding:8px 12px 10px}html.short #sM .pf .b.pr{padding:10px 12px}
+html.short #sM #mlg{width:38px;height:38px;margin-left:2px}
+html.short #sM .wm::after{font-size:11px;padding-left:10px}
 #ivh{display:none!important}.kbb{min-width:150px}.kbb b{color:#fff}html,body{cursor:default}</style></head><body><div id="iv"><div id="ivb"><video id="ivv" src="intro.mp4" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" preload="auto" playsinline webkit-playsinline disablepictureinpicture></video><div id="ivl"><div id="ivt"><i id="ivf"></i></div><div id="ivp">0%</div></div></div><div id="ivh">&#128263; tap for sound</div></div><div id="wn"><div class="wi">⚠</div><h2>WARNING</h2><p>This game has <b>flashing lights</b>, pulsing glows and fast-moving visuals. They can trigger <b>seizures</b> in people with photosensitive epilepsy, and may cause <b>eye strain, headaches, dizziness or eye twitching</b>.</p><p>If you have ever had a seizure, ask a doctor before playing. If you feel unwell at any point, stop playing right away. You can calm the effects down in Settings (Effect intensity).</p><button class="b" id="wk" disabled>Continue</button></div>
 <canvas id="c"></canvas><div id="mpb" onclick="mpc(0)"></div><div id="mp"></div><div id="vq"><div class="r"><b style="letter-spacing:.2em;flex:1">VOLUME</b><button class="b" onclick="vqClose()">Done</button></div><div>Music <span class="vmv"></span></div><input type="range" class="vmr" min="0" max="100" step="1" oninput="volIn('m',this.value)" onchange="volEnd('m')"><div>Effects <span class="vev"></span></div><input type="range" class="ver" min="0" max="100" step="1" oninput="volIn('e',this.value)" onchange="volEnd('e')"></div>
-<div class="s" id="sI" style="justify-content:center;align-items:center;text-align:center"><h1 id="ti" style="font-size:min(calc(var(--h)*.13),64px);white-space:nowrap">MUTAP SAGA</h1><p style="opacity:.7;letter-spacing:.3em">CLICK OR PRESS ANY KEY TO ENTER</p><small style="opacity:.45">build 34 · desktop edition</small></div>
+<div class="s" id="sI" style="justify-content:center;align-items:center;text-align:center"><h1 id="ti" style="font-size:min(calc(var(--h)*.13),64px);white-space:nowrap">MUTAP SAGA</h1><p style="opacity:.7;letter-spacing:.3em">CLICK OR PRESS ANY KEY TO ENTER</p><small style="opacity:.45">build 35 · desktop edition</small></div>
 <div id="vzo" onclick="vzClose()"><canvas id="vzc"></canvas><div id="vzh">tap anywhere to go back</div></div>
 <div class="s" id="sM"><div class="tb"><div class="wm"><canvas id="mlg" onclick="vzOpen()"></canvas></div><div id="md"></div><button class="b ib" onclick="prof()">👤</button><button class="b ib" onclick="olOpen()">🌐</button><button class="b ib" onclick="$('#imf').click()">📥</button><button class="b ib" onclick="dirs()">📁</button><button class="b ib" onclick="rset();mode='set';show('#sS')">⚙</button></div>
 <div id="sb"><div id="lc"><div id="ls"></div><button class="b" onclick="edit({id:Date.now()+'',name:'New Mutap',dn:'Normal',od:5,cs:5,drop:1.4,len:0,v:2,notes:[]})">＋ New mutap</button></div><div id="ip"></div></div><input type="file" id="imf" multiple hidden></div>
@@ -1026,10 +1069,10 @@ function shLoad(){if(SHP)return SHP;SHP=(async()=>{try{const q=atob(SHOUT.slice(
 function shout(){try{if(!ac||!FG)return;const go=()=>{if(!SHB)return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=SHB;g.gain.value=1;s.connect(g);g.connect(FG);s.start()};if(SHB)go();else shLoad().then(go)}catch(e){}}
 setTimeout(shLoad,400);
 const SKI=7,SKB=90,SKL=1.2;
-function skd(q,now,jy,u,al){const g=G;if(!g.src||g.p)return;const intro=q.a<=0,tg=q.b-SKL*g.r;if((q.b-q.a)/g.r<(intro?SKI:SKB)||tg-now<2*g.r||al<.5)return;
+function skd(q,now,jy,u,al){const g=G;if(!g.src||g.p)return;const intro=q.a<=0,tg=q.b-SKL*g.r;if((q.b-q.a)/g.r<(intro?SKI:SKB)||tg-now<2*g.r||al<.5||(g.mp&&!intro))return;
 const bw=Math.min(u*.46,W*.4),bh=u*.11,x=W-bw-Math.max(16,u*.04),y=jy-bh-Math.max(14,u*.05);g.sk={x,y,w:bw,h:bh,tg};
-X.save();X.globalAlpha=Math.min(1,al);X.fillStyle='rgba(217,84,90,.92)';X.beginPath();(X.roundRect||X.rect).call(X,x,y,bw,bh,bh/2);X.fill();X.strokeStyle='#fff';X.lineWidth=2;X.stroke();X.fillStyle='#fff';X.textAlign='center';X.textBaseline='middle';X.font=`800 ${bh*.42}px system-ui`;X.fillText((intro?'Skip intro':'Skip break')+'  \u25B8\u25B8',x+bw/2,y+bh/2+1);X.restore()}
-function skp(){const g=G,k=g&&g.sk;if(!k||g.p||g.mp||mode!='play'||!g.src)return;const T=k.tg;if(T-gnow()<g.r)return;const o=g.src,rate=o.playbackRate.value,w=ac.currentTime+.08;g.t0=w-T/g.r;try{o.stop()}catch(e){}
+X.save();X.globalAlpha=Math.min(1,al);X.fillStyle='rgba(217,84,90,.92)';X.beginPath();(X.roundRect||X.rect).call(X,x,y,bw,bh,bh/2);X.fill();X.strokeStyle='#fff';X.lineWidth=2;X.stroke();X.fillStyle='#fff';X.textAlign='center';X.textBaseline='middle';X.font=`800 ${bh*.42}px system-ui`;X.fillText(skLb(intro),x+bw/2,y+bh/2+1);X.restore()}
+function skp(){const g=G,k=g&&g.sk;if(!k||g.p||mode!='play'||!g.src)return;if(g.mp)return muSkipVote(k);const T=k.tg;if(T-gnow()<g.r)return;const o=g.src,rate=o.playbackRate.value,w=ac.currentTime+.08;g.t0=w-T/g.r;try{o.stop()}catch(e){}
 const s=ac.createBufferSource();s.buffer=o.buffer;s.playbackRate.value=rate;s.connect(an);s.start(w,T/g.r*rate);g.src=s;g.ck={};g.sk=null;g.ln=Math.max(g.ln,T)}
 /* one note judged at time now (taps, replays, Autoplay and Slide all end up here) */
 function jud(n,now){const wd=G.w,e=now-n.t,d=Math.abs(e),jg=d<=wd[0]?0:d<=wd[1]?1:2;pr[n.k]=1;G.he.push({e,w:performance.now()});if(G.he.length>60)G.he.shift();
@@ -1655,16 +1698,38 @@ const RKD=document.createElement('div');async function olSub(pl,mid){const e=()=
 function olRetry(){if(MU.rpl)olSub(MU.rpl[0],MU.rpl[1])}
 
 /* ---------- multiplayer: connection ---------- */
-function muSend(o){if(MU.ws&&MU.ws.readyState==1)MU.ws.send(JSON.stringify(o))}
+function muSend(o){if(MU.ws&&MU.ws.readyState==1&&MU.ok)MU.ws.send(JSON.stringify(o));else if(MU.rcb&&(o.t=='fin'||o.t=='quit')){(MU.q=MU.q||[]).push(o)}}
 const svNow=()=>Date.now()+MU.off;
 async function muConn(){if(MU.ws&&MU.ws.readyState==1&&MU.ok)return;if(!olIn())throw new Error('Log in on the Online screen first');if(!OLS.base)await olFind();const l=[OLS.wb||OLS.base,...olCand()].filter((x,i,a)=>x&&a.indexOf(x)==i);let er;for(const u of l){try{await muConn1(u);OLS.wb=u;return}catch(e){er=e;if(e.reached)break}}throw er||new Error('Could not reach the server')}
 function muConn1(base){return new Promise((ok,no)=>{if(MU.ws&&MU.ws.readyState==1&&MU.ok)return ok();try{if(MU.ws)MU.ws.close()}catch(e){}let got=0;
  const ws=new WebSocket(base.replace(/^http/,'ws')+'/ws');MU.ws=ws;MU.ok=0;const to=setTimeout(()=>{try{ws.close()}catch(e){}no(new Error('Could not reach the server'))},9000);
- ws.onopen=()=>ws.send(JSON.stringify({t:'auth',token:S.on.t,pf:olPf()}));
- ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}got=1;if(m.t=='welcome'){clearTimeout(to);MU.ok=1;MU.id=m.id;MU.gl=(m.g||[]).slice();MU.smp=[];muPing();ok()}muMsg(m)};
- ws.onclose=()=>{clearTimeout(to);clearInterval(MU.pt);if(MU.ws===ws){MU.ok=0;muLost()}const x=new Error('The connection closed');x.reached=got;no(x)};ws.onerror=()=>{}})}
+ ws.onopen=()=>ws.send(JSON.stringify({t:'auth',token:S.on.t,pf:olPf(),rs:MU.rcb?1:0}));
+ ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}got=1;MU.lm=Date.now();if(m.t=='welcome'){clearTimeout(to);MU.ok=1;MU.wr=!!m.inroom;MU.id=m.id;MU.gl=(m.g||[]).slice();MU.smp=[];muPing();ok()}muMsg(m)};
+ ws.onclose=()=>{clearTimeout(to);clearInterval(MU.pt);if(MU.ws===ws){MU.ok=0;if(!MU.rcb)muDrop()}const x=new Error('The connection closed');x.reached=got;no(x)};ws.onerror=()=>{}})}
+/* ---- a dropped connection is brought back by itself; the room or duel is kept for a while on the server ---- */
+const muInOn=()=>MU.on||DU.on||['mlb','mrm','mrs','obr'].includes(mode)||LX.mp||(mode=='play'&&G&&G.mp)||(mode=='load'&&MU.pl);
+function muStat(t){let e=document.getElementById('mrc');if(!t){if(e)e.remove();return}if(!e){e=document.createElement('div');e.id='mrc';document.body.appendChild(e)}e.textContent=t}
+function muDrop(){if(MU.rcb)return;if(!olIn()||!muInOn())return;MU.rcb=1;MU.rcT=Date.now();MU.rcN=0;clearInterval(MU.pt);muStat('Connection lost. Reconnecting…');muTry()}
+async function muTry(){if(!MU.rcb)return;if(Date.now()-MU.rcT>38000)return muGiveUp();
+ try{await muConn1(OLS.wb||OLS.base);MU.rcb=0;muStat('');muBack()}catch(e){if(MU.rcb)setTimeout(muTry,Math.min(3500,500+MU.rcN++*600))}}
+function muGone(){const ld=LX.mp||mode=='load'&&MU.pl;if(ld)muLdAbort();if(mode=='play'&&G&&G.mp)stp();muPvOff();MU.room=null;MU.on=0;MU.pl=0;toast('The match ended while you were disconnected',5000);muLobby()}
+function muGiveUp(){MU.rcb=0;muStat('');muLost()}
+/* connected again: if the server no longer has our room/duel, go back to the lobby; otherwise carry on */
+function muBack(){const inr=MU.room||DU.on;
+ if(inr&&!MU.wr&&!(DU.on&&DU.scr=='mm'&&!DU.found))return muGone();
+ if(DU.on&&DU.scr=='mm'&&!DU.found){muSend({t:'dhand',h:duNhs()});muSend({t:'dq'})}
+ if(MU.q&&MU.q.length){MU.q.forEach(x=>muSend(x));MU.q=[]}
+ toast('Reconnected',2000);if(mode=='mlb')muSend({t:'rooms'})}
+setInterval(()=>{if(MU.ok&&MU.ws&&MU.lm&&!document.hidden&&Date.now()-MU.lm>20000&&!MU.rcb){const w=MU.ws;MU.ws=null;MU.ok=0;try{w.close()}catch(e){}muDrop()}},3000);
+addEventListener('online',()=>{if(MU.rcb)muTry()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(MU.ok)muSend({t:'ping',c:Date.now()});else if(MU.rcb)muTry()});
+/* skip intro in a match: tapping only votes; the server tells everybody to jump when all players have tapped */
+function muSkipVote(k){const g=G;if(!g||g.skm)return;g.skm=1;MU.skv=null;muSend({t:'skip',tg:k.tg})}
+function muSkipDo(T){const g=G;if(!g||!g.mp||mode!='play'||!g.src||g.p)return;if(T-gnow()<g.r)return;const o=g.src,rate=o.playbackRate.value,w=ac.currentTime+.08;g.t0=w-T/g.r;try{o.stop()}catch(e){}
+ const s=ac.createBufferSource();s.buffer=o.buffer;s.playbackRate.value=rate;s.connect(an);s.start(w,T/g.r*rate);g.src=s;g.ck={};g.sk=null;g.ln=Math.max(g.ln,T);g.skm=0}
+function skLb(intro){const g=G;if(g&&g.mp&&g.skm)return'Waiting '+(MU.skv?MU.skv.n+'/'+MU.skv.of:'…');return(intro?'Skip intro':'Skip break')+'  \u25B8\u25B8'}
 function muPing(){clearInterval(MU.pt);const f=()=>muSend({t:'ping',c:Date.now()});f();MU.pt=setInterval(f,4000)}
-function muLost(){if(!MU.on&&mode!='mlb'&&mode!='mrm'&&!LX.mp)return;const play=mode=='play'&&G&&G.mp,ld=LX.mp||mode=='load'&&MU.pl;if(ld)muLdAbort();muPvOff();MU.on=0;MU.room=null;MU.pl=0;clearInterval(MU.rp);toast('Disconnected from the server',5000);if(play){stp();menu()}else if(ld||mode=='mlb'||mode=='mrm'||mode=='mrs'||mode=='obr')olOpen()}
+function muLost(q){MU.rcb=0;muStat('');if(!MU.on&&mode!='mlb'&&mode!='mrm'&&!LX.mp&&!DU.on)return;const play=mode=='play'&&G&&G.mp,ld=LX.mp||mode=='load'&&MU.pl;if(ld)muLdAbort();muPvOff();MU.on=0;MU.room=null;MU.pl=0;clearInterval(MU.rp);if(!q)toast('Disconnected from the server',5000);if(play){stp();menu()}else if(ld||mode=='mlb'||mode=='mrm'||mode=='mrs'||mode=='obr')olOpen()}
 function muClose(){try{muSend({t:'leave'})}catch(e){}muPvOff();MU.on=0;MU.room=null;clearInterval(MU.rp);clearInterval(MU.pt);const w=MU.ws;MU.ws=null;MU.ok=0;try{w&&w.close()}catch(e){}}
 function muMsg(m){switch(m.t){
  case'pong':{const t1=Date.now(),rtt=t1-m.c;MU.smp.push([rtt,m.s+rtt/2-t1]);if(MU.smp.length>8)MU.smp.shift();MU.off=MU.smp.reduce((a,b)=>b[0]<a[0]?b:a)[1];break}
@@ -1675,6 +1740,8 @@ function muMsg(m){switch(m.t){
  case'room':{if(m.room.duel){const f=!MU.room||MU.room.id!=m.room.id;MU.room=m.room;MU.on=1;if(m.joined||f){MU.rl=[];MU.hs=''}break}const first=!MU.room||MU.room.id!=m.room.id;MU.room=m.room;MU.on=1;if(m.joined||first){MU.rl=[];MU.hs='';muEnter()}else{if(mode=='mrm')muRoomRender()}muHas();spSync();break}
  case'left':case'kicked':{const ld=LX.mp||mode=='load'&&MU.pl;if(ld)muLdAbort();muPvOff();MU.room=null;MU.on=0;MU.pl=0;if(m.t=='kicked')toast('You were removed from the room');if(ld||mode=='mrm'||mode=='mrs'||mode=='obr')muLobby();break}
  case'start':if(spWatch())spStart(m);else muStart(m);break;
+ case'skipv':MU.skv={n:m.n,of:m.of};break
+ case'skipgo':{const d=Math.max(0,m.at-svNow());if(spWatch())setTimeout(()=>spSkip(m),d);else setTimeout(()=>muSkipDo(m.tg),d);break}
  case'scores':MU.sc=m.s;if(SPE.on)spScores();break;
  case'results':if(spWatch())spResults(m);else{muResults(m);duelResults(m)}break;
  case'ev':spEvents(m);break;
@@ -1716,7 +1783,7 @@ function muFx(){const o=$('#mpx'),c=$('#mpxc');let res;MU.fxp=new Promise(r=>res
 
 /* ---------- multiplayer: the room, scanner slots, room chat ---------- */
 function muEnter(){clearInterval(MU.rp);muFx();setTimeout(()=>{if(!MU.room)return;mode='mrm';show('#sRm');MU.slots.clear();muRoomScaffold();muRoomRender()},820)}
-function muShowRoom(){if(!MU.room)return muLobby();if(MU.room.duel)return;mode='mrm';show('#sRm');muRoomScaffold();muRoomRender();muChat('rcl',MU.rl)}
+function muShowRoom(){if(!MU.room)return muLobby();if(MU.room.duel)return duForfeit();mode='mrm';show('#sRm');muRoomScaffold();muRoomRender();muChat('rcl',MU.rl)}
 function muRoomScaffold(){$('#sRm').innerHTML=`<div class="r"><div id="rmh" style="flex:1;min-width:0"></div><button class="b" onclick="muLeave()">← Leave</button></div>
 <div class="cols"><div class="lf"><div id="rmp" class="pgrid"></div><div id="rmm" class="oc"></div><div id="rmd" class="oc"></div><div id="rmb" class="r"></div></div>
 <div class="rt"><div class="olh">ROOM CHAT</div><div class="cht"><div class="cl" id="rcl"></div><div class="cr"><input type="text" id="rci" maxlength="140" placeholder="Message the room…" onkeydown="if(event.key=='Enter')muSay('r')"><button class="b" onclick="muSay('r')">Send</button></div></div></div></div>`;muChat('rcl',MU.rl)}
@@ -1750,7 +1817,7 @@ const mdZ=()=>{const o={};for(const[k]of MODS)o[k]=0;o.sp=1;o.r=1;return o};
 const muDelay=()=>Math.max(.5,(MU.at-svNow())/1000);
 async function muStart(m){MU.at=m.at;MU.map=m.map;MU.smods=m.mods||{};const lm=muLocal(m.map);if(!lm){toast('You do not have this mutap, download it first');muSend({t:'quit'});return}
  if(!lm.notes||!lm.notes.length||mode=='load'){toast('Could not start this mutap');muSend({t:'quit'});muShowRoom();return}
- MU.sc=[];MU.lu=0;MU.pl=1;MU.res=null;MU.go=1;LX.mp=1;try{await load(lm)}catch(e){LX.mp=0;MU.go=0;MU.pl=0;toast('Could not start: '+(e&&e.message||'error'),5000);muSend({t:'quit'});muShowRoom()}}
+ MU.skv=null;MU.sc=[];MU.lu=0;MU.pl=1;MU.res=null;MU.go=1;LX.mp=1;try{await load(lm)}catch(e){LX.mp=0;MU.go=0;MU.pl=0;toast('Could not start: '+(e&&e.message||'error'),5000);muSend({t:'quit'});muShowRoom()}}
 const muAvImg=u=>{MU.avi=MU.avi||{};if(!(u in MU.avi)){MU.avi[u]=null;const p=(MU.room&&MU.room.p.find(q=>q.u==u))||{n:'',cc:''};muCard(u,p).then(c=>{if(c&&c.avatar){const im=new Image();im.onload=()=>{MU.avi[u]=im};im.src=c.avatar}}).catch(()=>{})}return MU.avi[u]};
 function muHud(now,u){const g=G,t=performance.now();
  if(g.sx==null&&t-MU.lu>220&&now>-.5){MU.lu=t;if(MU.room&&MU.room.p.some(p=>p.sp)){const rc=g.rec,i0=g.ei||0;if(rc.length>i0){const e=[];for(let k=i0;k+1<rc.length&&e.length<300;k+=2)e.push(Math.round(rc[k]*1000),rc[k+1]);g.ei=i0+e.length;muSend({t:'ev',e})}}const tot=g.hits+g.ms,acc=tot?(g.h[0]*300+g.h[1]*100+g.h[2]*30)/(tot*300)*100:100;muSend({t:'up',sc:gsc(g),acc,c:g.c,p:Math.max(0,Math.min(1,now/g.len)),h:g.h,ms:g.ms,mx:g.mx})}
@@ -1837,7 +1904,7 @@ function muStands(){const m=MU.res,el=$('#sRs');if(!m)return;const old=$('#rss')
  d.innerHTML=`<div class="rsw"><div class="r"><b style="flex:1;letter-spacing:.16em">STANDINGS</b><button class="b" onclick="muStands()">Close</button></div><div class="olist">${m.r.map(x=>`<div class="mcp${x.u==MU.id?' self':''}"><span class="pl">${x.dnf?'—':x.rank}</span><span class="mn">${esc(x.n)} ${olFl(x.cc)}</span><span class="mmd">${muChips(x.mods||{k:[]})}</span><span class="ma">${x.dnf?'left':x.acc.toFixed(2)+'%'}</span><b class="ms">${rsN(x.sc)}</b></div>`).join('')}</div></div>`;el.appendChild(d)}
 
 /* ===================== UPDATES: Update Available popup, Find Update ===================== */
-const BUILD=34,UPD_REPO='https://github.com/Daneyxxxx/Mutap-Saga',UPD={later:0,pend:null,busy:0,open:0,dl:0,last:0,repo:''};
+const BUILD=35,UPD_REPO='https://github.com/Daneyxxxx/Mutap-Saga',UPD={later:0,pend:null,busy:0,open:0,dl:0,last:0,repo:''};
 /* which app is this: android, windows, mac, or '' for a plain browser (no updates there) */
 const olPf=()=>{try{const q=new URLSearchParams(location.search).get('pf');if(q=='android'||q=='windows'||q=='mac')return q}catch(e){}const D=window.MutapDesktop;if(D)return D.platform=='win32'?'windows':D.platform=='darwin'?'mac':'';return window.MutapNative||/Android/i.test(navigator.userAgent||'')?'android':''};
 const updMb=n=>(n/1048576).toFixed(n<10485760?2:1)+' MB',updName={android:'Android',windows:'Windows',mac:'macOS'};
@@ -1897,7 +1964,7 @@ function mfSet(on,sec){
  }}
 const mfNow=s=>{mfW=1;mfSet(1,s==null?.5:s)};
 /* muffled while a song loads and on the results screen, open again everywhere else */
-setInterval(()=>{if(!ac)return;const w=(mode=='load'&&!LX.go)||mode=='res';if(w&&!mfW)mfNow();else if(!w&&mfW){mfW=0;mfSet(0,.6)}},120);
+setInterval(()=>{if(!ac)return;const w=(mode=='load'&&!LX.go)||mode=='res'||duMuf();if(w&&!mfW)mfNow();else if(!w&&mfW){mfW=0;mfSet(0,.6)}},120);
 
 /* ---- the song loading screen ---- */
 const LX={t0:0,rdy:0,hd:0,dn:0,go:0,beat:0,raf:0,iv:0,tm:[],mp:0,gt:0};
@@ -1972,19 +2039,18 @@ function rsNew(o){
 <div class="rzm"><b>${esc(g.m.name)}</b><span>${esc(g.m.dn||'Normal')}${g.m.art?' · '+esc(g.m.art):''}</span></div>
 <div class="rzs">${st('k3','300',o.h[0])}${st('k1','100',o.h[1])}${st('k0','30',o.h[2])}${st('km','MISS',g.ms)}<div class="rzk kt"><small>TP</small><b class="${o.ork&&!o.na?'':'no'}">${tpv}</b></div></div>
 <div class="rzf"><div class="rzsc"><small>SCORE</small><div><b data-cu="${score}">0</b>${cap}</div></div><div class="rzpl"><small>MAP PLACE</small><b id="rzpl">${o.ork&&olIn()?'…':'—'}</b></div></div></div>
-<div class="rzr" id="rzr"><div class="rzrg"><svg viewBox="0 0 100 100"><circle class="rzt" cx="50" cy="50" r="45"/><circle class="rzg" id="rzg" cx="50" cy="50" r="45" style="stroke:${col}"/></svg>
-<div class="rzcn"><div class="rzpc" id="rzpc"><b data-cu="${acc}" data-f="a">0.00%</b><small>ACCURACY</small></div><div class="rzrk" id="rzrk" style="color:${col};text-shadow:0 0 22px ${col}">${o.r}</div></div></div>
-<div class="rzac" id="rzac">${acc.toFixed(2)}% · max combo ${g.mx}</div></div>
+<div class="rzr" id="rzr" style="--c:${col}"><div class="rzpc" id="rzpc"><small>ACCURACY</small><b data-cu="${acc}" data-f="a">0.00%</b><small class="rzcb">MAX COMBO ${g.mx}</small></div>
+<div class="rzbar" id="rzbar"><i class="rzg" id="rzg"></i>${[40,55,70,85,93,98].map((v,i)=>`<u style="left:${v}%"><s>${['D','C','B','A','S','SS'][i]}</s></u>`).join('')}</div><div class="rzrk" id="rzrk" style="color:${col};text-shadow:0 0 16px ${col}">${o.r}</div></div>
 <div class="rzbt" id="rzbt"><div id="rkr"></div><button class="b" onclick="rzDet()">Details</button><button class="b" onclick="menu()">Menu</button><button class="b pr" onclick="play(G.m)">Retry</button></div>
 <div class="rzd" id="rzd" onclick="rzDet()"><div class="rzdb" onclick="event.stopPropagation()"><h3>TP DETAILS</h3>${o.bars}<p>Max combo ${g.mx} · 300×${o.h[0]} · 100×${o.h[1]} · 30×${o.h[2]} · Miss×${g.ms}</p>${o.na||!o.ork?'':`<p>Profile TP ${tpw().toFixed(2)}${o.gain>.005?' (+'+o.gain.toFixed(2)+')':''}</p>`}<button class="b" onclick="rzDet()">Close</button></div></div></div>`;
  const u=lxSnap();if(u)$('#rzb').style.backgroundImage='url('+u+')';
- const el=$('#rzw'),RMO=matchMedia('(prefers-reduced-motion: reduce)').matches,C=2*Math.PI*45,cu=[];
+ const el=$('#rzw'),RMO=matchMedia('(prefers-reduced-motion: reduce)').matches,cu=[];
  el.querySelectorAll('[data-cu]').forEach((e,i)=>{const a=e.dataset.f=='a',sc=e.closest('.rzsc');cu.push([e,+e.dataset.cu,a?1500:sc?500:380+i*80,a?1700:sc?1500:650,a?x=>x.toFixed(2)+'%':x=>Math.round(x).toLocaleString()])});
- const off=C*(1-Math.min(100,acc)/100),gr=$('#rzg');gr.style.strokeDasharray=C;gr.style.strokeDashoffset=C;
- const fin=()=>{if(RZ.k!=key||!document.getElementById('rzw'))return;RZ.fin=null;cancelAnimationFrame(RZ.raf);cu.forEach(([e,v,,,f])=>{e.textContent=f(v)});el.classList.add('s1','s2','s3','s4','s5');gr.style.transition='none';gr.style.strokeDashoffset=off};
+ const wd=Math.min(100,acc).toFixed(2)+'%',gr=$('#rzg');
+ const fin=()=>{if(RZ.k!=key||!document.getElementById('rzw'))return;RZ.fin=null;cancelAnimationFrame(RZ.raf);cu.forEach(([e,v,,,f])=>{e.textContent=f(v)});el.classList.add('s1','s2','s3','s4','s5');gr.style.transition='none';gr.style.width=wd};
  RZ.fin=fin;
  if(RMO)return fin();
- el.classList.add('s1');rzT(()=>el.classList.add('s2'),1050);rzT(()=>{el.classList.add('s3');gr.style.strokeDashoffset=off},1450);rzT(()=>el.classList.add('s4'),3250);rzT(()=>el.classList.add('s5'),3500);
+ el.classList.add('s1');rzT(()=>el.classList.add('s2'),1050);rzT(()=>{el.classList.add('s3');gr.style.width=wd},1450);rzT(()=>el.classList.add('s4'),3250);rzT(()=>el.classList.add('s5'),3500);
  const t0=performance.now(),f=()=>{if(RZ.k!=key||!document.getElementById('rzw'))return;const n=performance.now()-t0;let more=0;cu.forEach(([e,v,d,t,fm])=>{const p=Math.min(1,Math.max(0,(n-d)/t));e.textContent=fm(v*(1-Math.pow(1-p,3)));if(p<1)more=1});if(more)RZ.raf=requestAnimationFrame(f)};RZ.raf=requestAnimationFrame(f);
  el.addEventListener('pointerdown',e=>{if(e.target.closest('button,.rzd'))return;if(RZ.fin)RZ.fin()})}
 function rzDet(){const e=$('#rzd');if(e)e.classList.toggle('on')}
@@ -2078,6 +2144,8 @@ async function spMusic(){const lm=SPE.map&&muLocal(SPE.map);if(!lm||!SPE.live||S
  try{await au();const b=await gb(lm);if(!b||!SPE.live||!SPE.on||SPE.at!==at)return;const rt=spRt();if(rt>=b.duration-.5)return;
   spv();bus.disconnect();nb();mt0=0;const s=ac.createBufferSource();s.buffer=b;s.connect(an);const t0=ac.currentTime-rt;
   if(rt<0)s.start(ac.currentTime-rt,0);else s.start(0,rt);PV={s,m:lm,b,t0,q:rt,sp:1}}catch(e){}}
+/* the players skipped the intro together: this view jumps with them */
+function spSkip(m){if(!SPE.on||!SPE.live)return;const rt=(m.at-SPE.at)/1000;if(m.tg-rt<.5)return;SPE.at=m.at-m.tg*1000;spMusicOff();spMusic()}
 function spMusicOff(){SPE.mu=0;if(PV&&PV.sp)spv()}
 
 /* ---- header ---- */
@@ -2180,6 +2248,22 @@ const duPf=(p,cls)=>`<div class="dpc ${cls||''}">${duAv(p.u,p.n)}<div class="dpt
 function duSelf(){const m=(S.on&&S.on.me)||{};return{u:MU.id,n:m.name||S.nm||'You',cc:m.country||'',rank:(m.rank&&m.rank.tp)||0,tp:m.tp||0}}
 const duNhs=()=>{const o=[],seen=new Set();for(const m of maps.slice(0,200)){try{const h=olNh(m);if(h&&!seen.has(h)){seen.add(h);o.push(h)}}catch(e){}}return o};
 const duOpp=()=>DU.opp||{},duMeP=()=>DU.me||duSelf();
+/* the menu music is muffled in every duel screen except the final chat (the interval in game_ui30.js asks this) */
+const duMuf=()=>{if(!DU.on||mode=='load'||mode=='play'||DU.scr=='final')return 0;const w=document.getElementById('dw');return w&&w.style.display!='none'?1:0};
+/* preparation: the round's mutap plays (muffled) from the part you hear in the song list */
+async function duMus(){const d=DU.d,lm=d&&d.cur&&muLocal(d.cur.map);if(!lm||DU.mu===d.cur.map.id+':'+d.round)return;const key=d.cur.map.id+':'+d.round;DU.mu=key;
+ try{await au();const b=await gb(lm);if(!b||!DU.on||DU.scr!='prep'||DU.mu!==key)return;spv();bus.disconnect();nb();mt0=0;
+  const f=Math.min(lm.dr&&lm.dr.length?Math.max(0,lm.dr[0]-8):b.duration*.3,Math.max(0,b.duration-2)),s=ac.createBufferSource();s.buffer=b;s.connect(an);s.start(0,f);PV={s,m:lm,b,t0:ac.currentTime-f,q:f,sp:1}}catch(e){}}
+function duMusOff(){DU.mu=0;if(PV&&PV.sp)spv()}
+/* wavy lines behind picking and preparing */
+function duWave(on){const w=$('#dw');if(!w)return;if(!on){w.classList.remove('waves');return}
+ let c=$('#dwv');if(!c){c=document.createElement('canvas');c.id='dwv';w.insertBefore(c,w.firstChild)}w.classList.add('waves');if(DU.wr)return;
+ const run=t=>{const c=$('#dwv'),w=$('#dw');if(!c||!w||!DU.on||!w.classList.contains('waves')||w.style.display=='none'){DU.wr=0;return}DU.wr=requestAnimationFrame(run);if(t-(DU.wt||0)<33)return;DU.wt=t;
+  const cw=Math.max(2,Math.ceil(w.clientWidth/2)),ch=Math.max(2,Math.ceil(w.clientHeight/2));if(c.width!=cw||c.height!=ch){c.width=cw;c.height=ch}duWdraw(c,t/1000)};DU.wr=requestAnimationFrame(run)}
+function duWdraw(c,t){const x=c.getContext('2d'),w=c.width,h=c.height,n=9;x.clearRect(0,0,w,h);
+ for(let i=0;i<n;i++){const y0=h*(.08+.84*i/(n-1)),amp=h*(.035+.03*((i*37)%5)/4),fr=(1.2+((i*53)%7)/3)*Math.PI*2/w,sp=.5+(i%4)*.18,ph=i*1.7;
+  x.beginPath();for(let px=0;px<=w;px+=5){const y=y0+Math.sin(px*fr+t*sp+ph)*amp+Math.sin(px*fr*.43-t*sp*.7+ph*2)*amp*.6;if(px)x.lineTo(px,y);else x.moveTo(px,y)}
+  x.strokeStyle='hsla('+(300-i*17)+',85%,68%,'+(.15+.05*(i%3))+')';x.lineWidth=1.5+(i%3);x.stroke()}}
 
 /* ---- start: fade to black for 1.3 s, then fade out into the matchmaking window ---- */
 function duelOpen(){if(DU.on)return;if(!MU.ok||!MU.ws){toast('Not connected to the server');return}
@@ -2195,10 +2279,10 @@ async function duBubbles(){let it=[];try{const r=await olApi('/api/rankings?type
  box.innerHTML=L.map(p=>{const s=44+Math.round(Math.random()*54),dur=16+Math.random()*18;return`<span class="dbub" style="width:${s}px;height:${s}px;left:${(Math.random()*92).toFixed(1)}%;top:${(Math.random()*86).toFixed(1)}%;--dx:${Math.round((Math.random()-.5)*180)}px;--dy:${Math.round((Math.random()-.5)*180)}px;animation-duration:${dur.toFixed(1)}s;animation-delay:-${(Math.random()*dur).toFixed(1)}s;background:hsl(${Math.round(Math.random()*360)},55%,42%)">${duAv(p.id,p.name)}</span>`}).join('')}
 function duLeave(){const b=$('#dlv');if(!b)return;const d=DU.d;
  if(DU.scr=='mm'){muSend({t:'dqx'});duKill();muLobby();return}
- if(d&&d.st=='final'||!DU.found){muSend({t:'leave'});duKill();muLobby();return}
+ if(d&&d.st=='final'||!DU.found){muSend({t:'leave'});duKill();MU.room=null;MU.on=0;muLobby();return}
  if(!b.dataset.s){b.dataset.s=1;b.textContent='Tap again to forfeit';setTimeout(()=>{if(b.isConnected){delete b.dataset.s;b.textContent='Leave duel'}},2600);return}
- muSend({t:'leave'});duKill();muLobby()}
-function duKill(){if(!DU.on)return;DU.on=0;duClr();clearInterval(DU.swi);for(const i of['dw','dfd','drb']){const e=$('#'+i);if(e)e.remove()}document.body.classList.remove('dueling');DU.d=null;DU.found=0;DU.scr='';DU.key=''}
+ duForfeit()}
+function duKill(){if(!DU.on)return;DU.on=0;duClr();duMusOff();cancelAnimationFrame(DU.wr);DU.wr=0;clearInterval(DU.swi);for(const i of['dw','dfd','drb']){const e=$('#'+i);if(e)e.remove()}document.body.classList.remove('dueling');DU.d=null;DU.found=0;DU.scr='';DU.key=''}
 function duBack(){mode='mlb';show('#sLb')}
 
 /* ---- messages ---- */
@@ -2213,11 +2297,19 @@ function duelResults(m){if(!DU.on||!m.duel)return;DU.d=m.duel;duBanner(m.duel)}
 function duChat(){if(DU.on&&$('#dcl'))muChat('dcl',MU.rl)}
 function duSay(){const i=$('#dci');if(!i)return;const v=i.value.trim();if(!v)return;muSend({t:'chat',m:v});i.value='';i.focus()}
 function duErr(){if(DU.sent){DU.sent=null;duTiles()}}
-function duEnd(m){const win=m.win==MU.id,why=m.reason=='left'?'Your rival left the duel, you win!':m.reason=='nomaps'?'The duel could not start: no mutaps on the website':'';
- const ld=LX.mp||mode=='load'&&MU.pl;if(ld)muLdAbort();if(mode=='play'&&G&&G.mp)stp();duKill();MU.room=null;MU.on=0;MU.pl=0;if(why)toast(why,5000);muLobby()}
+function duAbortPlay(){const ld=LX.mp||mode=='load'&&MU.pl;if(ld)muLdAbort();if(mode=='play'&&G&&G.mp)stp();MU.pl=0;MU.go=0}
+/* leaving (or quitting a song) in the middle of a duel counts as giving up: the rival is the winner */
+function duForfeit(){if(!DU.on){muSend({t:'leave'});MU.room=null;MU.on=0;return muLobby()}duAbortPlay();muSend({t:'leave'});duKill();MU.room=null;MU.on=0;toast('You left the duel. Your rival wins.',4500);muLobby()}
+function duDone(){duAbortPlay();duKill();MU.room=null;MU.on=0;muLobby()}
+function duEnd(m){const win=m.win==MU.id;
+ if(m.reason=='left'&&win){/* the rival quit: show the win, nobody has to do anything */
+  duAbortPlay();duHide(0);DU.d=Object.assign({},DU.d||{},{pts:(DU.d&&DU.d.pts)||{[MU.id]:0}});const d=DU.d;clearInterval(DU.hs);
+  duScr('final',`<div class="dtt fin win">VICTORY</div><div class="dbig2">Your rival left the duel</div>${d.pts&&DU.opp&&DU.me&&d.pts[DU.opp.u]!=null?duPts(d):''}<div class="dfp">${DU.me?duPf(DU.me,'me mini'):''}<div class="dvs2">VS</div>${DU.opp?duPf(DU.opp,'opp mini'):''}</div><div class="dtb"><i id="dtbf"></i></div><button class="b pr" onclick="duDone()">Continue</button>`);
+  const b=$('#dlv');if(b)b.style.display='none';duTimer({end:svNow()+7000,dur:7000});DU.fin=1;duT(duDone,7000);return}
+ const why=m.reason=='nomaps'?'The duel could not start: no mutaps on the website':'';duAbortPlay();duKill();MU.room=null;MU.on=0;if(why)toast(why,5000);muLobby()}
 
 /* ---- found: the rival crashes into you, then VS ---- */
-function duFound(d){DU.me=d.me;DU.opp=d.opp;DU.found=1;clearInterval(DU.swi);const st=$('#dmm');if(!st||DU.scr!='mm'){return}
+function duFound(d){DU.me=d.me;DU.opp=d.opp;if(d.resume&&DU.found)return;DU.found=1;clearInterval(DU.swi);const st=$('#dmm');if(!st||DU.scr!='mm'){return}
  $('#dmt').style.opacity=0;$('#dlv').style.display='none';
  const mw=$('#dpm'),ow=document.createElement('div');ow.className='dpcw';ow.id='dpo';ow.innerHTML=duPf(d.opp,'opp');st.appendChild(ow);
  const C='translate(-50%,-50%)',ez='cubic-bezier(.7,0,1,.7)',sp=Math.max(60,Math.min(205,W/2-104)),im=Math.min(34,sp/6);
@@ -2231,8 +2323,8 @@ function duFound(d){DU.me=d.me;DU.opp=d.opp;DU.found=1;clearInterval(DU.swi);con
 /* ---- phases ---- */
 function duFit(){const w=$('#dw');if(w){w.classList.toggle('nr',W<760);w.classList.toggle('sh',H<440)}}
 addEventListener('resize',()=>setTimeout(duFit,450));
-function duScr(name,html){DU.scr=name;duClr();const s=$('#dsc');if(!s)return;duFit();s.className='dsc '+name;s.innerHTML=html;const b=$('#dlv');if(b){b.style.display='';b.textContent='Leave duel';delete b.dataset.s}}
-function duHide(h){const w=$('#dw');if(w)w.style.display=h?'none':'';if(!h){const b=$('#drb');if(b)b.remove()}}
+function duScr(name,html){DU.scr=name;duClr();duWave(1);if(name!='prep')duMusOff();const s=$('#dsc');if(!s)return;duFit();s.className='dsc '+name;s.innerHTML=html;const b=$('#dlv');if(b){b.style.display='';b.textContent='Leave duel';delete b.dataset.s}}
+function duHide(h){const w=$('#dw');if(w)w.style.display=h?'none':'';if(h)duMusOff();if(!h){const b=$('#drb');if(b)b.remove();if(DU.scr&&DU.scr!='mm')duWave(1)}}
 function duSt(d){const prev=DU.d;DU.d=d;const key=d.st+':'+d.round;
  if(d.st=='play'){duHide(1);DU.key=key;return}
  if(!DU.found&&prev===null&&d.st=='pick'){DU.found=1}
@@ -2289,8 +2381,8 @@ function duPrep(d){const c=d.cur,mp=c.map,mine=c.o==DU.me.u,lm=muLocal(mp),mod=d
  <button class="b pr" id="ddl" style="display:none" onclick="duDl()">⬇ Download mutap</button></div>
  <div class="dpl2">${duPf(DU.opp,'opp mini')}<div class="dchip" id="dsop"></div></div></div>
  <div class="dtb"><i id="dtbf"></i></div><div class="dmsg"><span id="dtn"></span> until the song loads</div>`);
- duTimer(d);duPrepUpd(d);duHas();DU.hs=setInterval(duHas,500);if(!lm)duDl()}
-function duHas(){const d=DU.d;if(!d||!d.cur)return;const v=!!muLocal(d.cur.map);if(v!==DU.hasv){DU.hasv=v;muSend({t:'dhas',v});duPrepUpd(d)}}
+ duTimer(d);duPrepUpd(d);duHas();DU.hs=setInterval(duHas,500);if(!lm)duDl();else duMus()}
+function duHas(){const d=DU.d;if(!d||!d.cur)return;const v=!!muLocal(d.cur.map);if(v!==DU.hasv){DU.hasv=v;muSend({t:'dhas',v});duPrepUpd(d);if(v)duMus()}}
 function duDl(){const d=DU.d;if(!d||!d.cur)return;if(muLocal(d.cur.map))return;const b=$('#ddl');DU.dl=1;if(b)b.style.display='';olDl(String(d.cur.map.id),b).then(()=>{duHas();const x=$('#ddl');if(x&&DU.d&&DU.d.cur&&muLocal(DU.d.cur.map))x.style.display='none'}).catch(()=>{if(b){b.disabled=false;b.textContent='⬇ Download mutap'}})}
 function duPrepUpd(d){const m=DU.me.u,o=DU.opp.u,lm=d.cur&&muLocal(d.cur.map),a=$('#dsme'),b=$('#dsop');if(!a)return;
  const chip=(ok,w)=>ok?'<span class="ok">✔ Ready</span>':'<span class="dlg">⬇ '+w+'</span>';a.innerHTML=chip(lm,'Downloading…');b.innerHTML=chip(d.has[o],'Downloading…');
@@ -2310,6 +2402,15 @@ function duFinal(d){const m=DU.me.u,w=d.fin&&d.fin.win,t=w==m?'VICTORY':w?'DEFEA
  duScr('final',`<div class="dtt fin ${w==m?'win':w?'lose':''}">${t}</div>${duPts(d)}<div class="dfp">${duPf(DU.me,'me mini')}<div class="dvs2">VS</div>${duPf(DU.opp,'opp mini')}</div>
  <div class="dmsg">Good game! Say something nice before you head back</div><div class="cht dch fin"><div class="cl" id="dcl"></div><div class="cr"><input type="text" id="dci" maxlength="140" placeholder="gg, well played…" onkeydown="if(event.key=='Enter')duSay()"><button class="b" onclick="duSay()">Send</button></div></div><div class="dtb"><i id="dtbf"></i></div>`);
  duTimer(d);muChat('dcl',MU.rl);const b2=$('#dlv');if(b2)b2.textContent='Leave'}
+
+/* ===== build 35: a cleaner Solo lobby (search box and a count above the song list) ===== */
+(()=>{const lc=document.getElementById('lc'),ls=document.getElementById('ls');if(!lc||!ls||document.getElementById('lhd'))return;
+ const h=document.createElement('div');h.id='lhd';h.innerHTML='<span id="lcn">MY MUTAPS</span><input id="lsq" type="search" placeholder="Search mutaps" autocomplete="off" spellcheck="false" enterkeyhint="search">';lc.insertBefore(h,ls);
+ document.getElementById('lsq').addEventListener('input',()=>{lsf();ctr(0)})})();
+function lsf(){const q=(document.getElementById('lsq')||{value:''}).value.trim().toLowerCase(),a=[...document.querySelectorAll('#ls .sc')];let n=0;
+ a.forEach(e=>{const ok=!q||e.textContent.toLowerCase().includes(q);e.classList.toggle('hid',!ok);if(ok)n++});
+ const c=document.getElementById('lcn');if(c)c.textContent='MY MUTAPS · '+(q?n+' of '+a.length:a.length)}
+{const _rm=rm;rm=function(){_rm();lsf()}}
 
 
 /* ===================== desktop edition: keys, display, sound output, folders ===================== */

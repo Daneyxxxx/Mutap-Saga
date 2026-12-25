@@ -20,6 +20,8 @@ Mutap Saga is also designed with customization and accessibility in mind. Player
 
 The project also continues to evolve, with improvements to its online connectivity, platform support, and update experience. Its automatic update system is designed to make keeping the game current more convenient across supported platforms, including Android, Windows, and macOS, with update notifications and available download or installation options depending on the platform.
 
+Instead of notes falling in the same key, it falls in any direction so it's like raining notes. 
+
 ✨ What Makes Mutap Saga Special?
 
 - 🎮 Rhythm-Based Gameplay — Play along with your favorite music by following notes and hitting them with accurate timing.

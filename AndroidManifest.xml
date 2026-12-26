@@ -18,11 +18,111 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
+            android:launchMode="singleTask"
             android:screenOrientation="sensorLandscape"
             android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- "Open with" for .mts (mutap) and .msr (replay) files: by file name, for file managers that give the app a file name -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="file" android:host="*" android:pathPattern=".*\\.mts" />
+                <data android:scheme="file" android:host="*" android:pathPattern=".*\\..*\\.mts" />
+                <data android:scheme="file" android:host="*" android:pathPattern=".*\\..*\\..*\\.mts" />
+                <data android:scheme="file" android:host="*" android:pathPattern=".*\\..*\\..*\\..*\\.mts" />
+                <data android:scheme="file" android:host="*" android:pathPattern=".*\\.MTS" />
+                <data android:scheme="file" android:host="*" android:pathPattern=".*\\..*\\.MTS" />
+                <data android:scheme="file" android:host="*" android:pathPattern=".*\\..*\\..*\\.MTS" />
+                <data android:scheme="file" android:host="*" android:pathPattern=".*\\..*\\..*\\..*\\.MTS" />
+                <data android:scheme="file" android:host="*" android:pathPattern=".*\\.msr" />
+                <data android:scheme="file" android:host="*" android:pathPattern=".*\\..*\\.msr" />
+                <data android:scheme="file" android:host="*" android:pathPattern=".*\\..*\\..*\\.msr" />
+                <data android:scheme="file" android:host="*" android:pathPattern=".*\\..*\\..*\\..*\\.msr" />
+                <data android:scheme="file" android:host="*" android:pathPattern=".*\\.MSR" />
+                <data android:scheme="file" android:host="*" android:pathPattern=".*\\..*\\.MSR" />
+                <data android:scheme="file" android:host="*" android:pathPattern=".*\\..*\\..*\\.MSR" />
+                <data android:scheme="file" android:host="*" android:pathPattern=".*\\..*\\..*\\..*\\.MSR" />
+                <data android:scheme="content" android:host="*" android:pathPattern=".*\\.mts" />
+                <data android:scheme="content" android:host="*" android:pathPattern=".*\\..*\\.mts" />
+                <data android:scheme="content" android:host="*" android:pathPattern=".*\\..*\\..*\\.mts" />
+                <data android:scheme="content" android:host="*" android:pathPattern=".*\\..*\\..*\\..*\\.mts" />
+                <data android:scheme="content" android:host="*" android:pathPattern=".*\\.MTS" />
+                <data android:scheme="content" android:host="*" android:pathPattern=".*\\..*\\.MTS" />
+                <data android:scheme="content" android:host="*" android:pathPattern=".*\\..*\\..*\\.MTS" />
+                <data android:scheme="content" android:host="*" android:pathPattern=".*\\..*\\..*\\..*\\.MTS" />
+                <data android:scheme="content" android:host="*" android:pathPattern=".*\\.msr" />
+                <data android:scheme="content" android:host="*" android:pathPattern=".*\\..*\\.msr" />
+                <data android:scheme="content" android:host="*" android:pathPattern=".*\\..*\\..*\\.msr" />
+                <data android:scheme="content" android:host="*" android:pathPattern=".*\\..*\\..*\\..*\\.msr" />
+                <data android:scheme="content" android:host="*" android:pathPattern=".*\\.MSR" />
+                <data android:scheme="content" android:host="*" android:pathPattern=".*\\..*\\.MSR" />
+                <data android:scheme="content" android:host="*" android:pathPattern=".*\\..*\\..*\\.MSR" />
+                <data android:scheme="content" android:host="*" android:pathPattern=".*\\..*\\..*\\..*\\.MSR" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="file" android:host="*" android:mimeType="*/*" android:pathPattern=".*\\.mts" />
+                <data android:scheme="file" android:host="*" android:mimeType="*/*" android:pathPattern=".*\\..*\\.mts" />
+                <data android:scheme="file" android:host="*" android:mimeType="*/*" android:pathPattern=".*\\..*\\..*\\.mts" />
+                <data android:scheme="file" android:host="*" android:mimeType="*/*" android:pathPattern=".*\\..*\\..*\\..*\\.mts" />
+                <data android:scheme="file" android:host="*" android:mimeType="*/*" android:pathPattern=".*\\.MTS" />
+                <data android:scheme="file" android:host="*" android:mimeType="*/*" android:pathPattern=".*\\..*\\.MTS" />
+                <data android:scheme="file" android:host="*" android:mimeType="*/*" android:pathPattern=".*\\..*\\..*\\.MTS" />
+                <data android:scheme="file" android:host="*" android:mimeType="*/*" android:pathPattern=".*\\..*\\..*\\..*\\.MTS" />
+                <data android:scheme="file" android:host="*" android:mimeType="*/*" android:pathPattern=".*\\.msr" />
+                <data android:scheme="file" android:host="*" android:mimeType="*/*" android:pathPattern=".*\\..*\\.msr" />
+                <data android:scheme="file" android:host="*" android:mimeType="*/*" android:pathPattern=".*\\..*\\..*\\.msr" />
+                <data android:scheme="file" android:host="*" android:mimeType="*/*" android:pathPattern=".*\\..*\\..*\\..*\\.msr" />
+                <data android:scheme="file" android:host="*" android:mimeType="*/*" android:pathPattern=".*\\.MSR" />
+                <data android:scheme="file" android:host="*" android:mimeType="*/*" android:pathPattern=".*\\..*\\.MSR" />
+                <data android:scheme="file" android:host="*" android:mimeType="*/*" android:pathPattern=".*\\..*\\..*\\.MSR" />
+                <data android:scheme="file" android:host="*" android:mimeType="*/*" android:pathPattern=".*\\..*\\..*\\..*\\.MSR" />
+                <data android:scheme="content" android:host="*" android:mimeType="*/*" android:pathPattern=".*\\.mts" />
+                <data android:scheme="content" android:host="*" android:mimeType="*/*" android:pathPattern=".*\\..*\\.mts" />
+                <data android:scheme="content" android:host="*" android:mimeType="*/*" android:pathPattern=".*\\..*\\..*\\.mts" />
+                <data android:scheme="content" android:host="*" android:mimeType="*/*" android:pathPattern=".*\\..*\\..*\\..*\\.mts" />
+                <data android:scheme="content" android:host="*" android:mimeType="*/*" android:pathPattern=".*\\.MTS" />
+                <data android:scheme="content" android:host="*" android:mimeType="*/*" android:pathPattern=".*\\..*\\.MTS" />
+                <data android:scheme="content" android:host="*" android:mimeType="*/*" android:pathPattern=".*\\..*\\..*\\.MTS" />
+                <data android:scheme="content" android:host="*" android:mimeType="*/*" android:pathPattern=".*\\..*\\..*\\..*\\.MTS" />
+                <data android:scheme="content" android:host="*" android:mimeType="*/*" android:pathPattern=".*\\.msr" />
+                <data android:scheme="content" android:host="*" android:mimeType="*/*" android:pathPattern=".*\\..*\\.msr" />
+                <data android:scheme="content" android:host="*" android:mimeType="*/*" android:pathPattern=".*\\..*\\..*\\.msr" />
+                <data android:scheme="content" android:host="*" android:mimeType="*/*" android:pathPattern=".*\\..*\\..*\\..*\\.msr" />
+                <data android:scheme="content" android:host="*" android:mimeType="*/*" android:pathPattern=".*\\.MSR" />
+                <data android:scheme="content" android:host="*" android:mimeType="*/*" android:pathPattern=".*\\..*\\.MSR" />
+                <data android:scheme="content" android:host="*" android:mimeType="*/*" android:pathPattern=".*\\..*\\..*\\.MSR" />
+                <data android:scheme="content" android:host="*" android:mimeType="*/*" android:pathPattern=".*\\..*\\..*\\..*\\.MSR" />
+            </intent-filter>
+            <!-- ...and by file type, for file managers that hide the file name (these files show up as "unknown" or as a video type) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:mimeType="application/octet-stream" />
+                <data android:mimeType="video/mp2t" />
+                <data android:mimeType="video/mp2ts" />
+                <data android:mimeType="video/vnd.dlna.mpeg-tts" />
+                <data android:mimeType="application/x-mutap" />
+                <data android:mimeType="application/x-mutap-replay" />
+            </intent-filter>
+            <!-- Share / Send to Mutap Saga from a chat or file app -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/octet-stream" />
+                <data android:mimeType="video/mp2t" />
+                <data android:mimeType="video/mp2ts" />
+                <data android:mimeType="video/vnd.dlna.mpeg-tts" />
+                <data android:mimeType="application/x-mutap" />
+                <data android:mimeType="application/x-mutap-replay" />
             </intent-filter>
         </activity>
     </application>

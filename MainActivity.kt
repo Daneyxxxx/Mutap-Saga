@@ -21,12 +21,17 @@ import android.webkit.WebChromeClient
 import android.webkit.WebView
 import org.json.JSONArray
 import java.io.File
+import java.util.ArrayList
 import java.io.FileOutputStream
 import java.io.RandomAccessFile
 
 class MainActivity : Activity() {
     private lateinit var web: WebView
     private var chooser: ValueCallback<Array<Uri>>? = null
+
+    // files the player opened with "Open with" / share (.mts mutaps, .msr replays): copied here, then the game reads them through the bridge
+    private class Inc(val name: String, val f: File)
+    private val pend = ArrayList<Inc>()
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(b: Bundle?) {
@@ -55,6 +60,52 @@ class MainActivity : Activity() {
         }
         web.loadUrl("file:///android_asset/mutap-saga.html")
         goFullScreen()
+        try { File(cacheDir, "incoming").listFiles()?.forEach { it.delete() } } catch (e: Exception) { }
+        takeIntent(intent)
+    }
+
+    // the app is already open and the player taps another .mts / .msr file
+    override fun onNewIntent(intent: Intent?) {
+        if (intent == null) return
+        super.onNewIntent(intent)
+        setIntent(intent)
+        takeIntent(intent)
+    }
+
+    // copies the file of an "Open with" (view) or share (send) intent into the app's cache, then tells the game to pick it up
+    @Suppress("DEPRECATION")
+    private fun takeIntent(i: Intent?) {
+        if (i == null) return
+        val act = i.action
+        if (act != Intent.ACTION_VIEW && act != Intent.ACTION_SEND) return
+        val u: Uri? = if (act == Intent.ACTION_VIEW) i.data else i.getParcelableExtra<Uri>(Intent.EXTRA_STREAM)
+        if (u == null) return
+        i.action = null
+        Thread {
+            try {
+                var name = ""
+                if (u.scheme == "content") {
+                    try {
+                        contentResolver.query(u, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
+                            if (c.moveToFirst()) { name = c.getString(0) ?: "" }
+                        }
+                    } catch (e: Exception) { }
+                }
+                if (name.isEmpty()) name = u.lastPathSegment ?: "incoming"
+                name = name.substringAfterLast('/').replace(Regex("[\\\\/:*?\"<>|]"), "_")
+                if (name.isEmpty()) name = "incoming"
+                val dir = File(cacheDir, "incoming")
+                dir.mkdirs()
+                val f = File(dir, System.currentTimeMillis().toString() + "_" + name)
+                val ins = contentResolver.openInputStream(u) ?: throw java.io.IOException("no data")
+                ins.use { s -> FileOutputStream(f).use { o -> s.copyTo(o) } }
+                synchronized(pend) { pend.add(Inc(name, f)) }
+                runOnUiThread {
+                    try { web.evaluateJavascript("window.mtIncoming&&window.mtIncoming()", null) } catch (e: Exception) { }
+                }
+            } catch (e: Throwable) {
+            }
+        }.start()
     }
 
     // asks Android to run this app at the screen's fastest refresh rate (90, 120, 144 Hz...) instead of the usual 60 Hz.
@@ -212,6 +263,37 @@ class MainActivity : Activity() {
         } catch (e: Exception) { false }
 
         @JavascriptInterface fun remove(p: String): Boolean = try { f(p)?.delete() == true } catch (e: Exception) { false }
+
+        // files opened from outside (Open with / share): a list of [name, size], then the bytes in pieces as base64, then "done" for the ones that were read
+        @JavascriptInterface
+        fun incoming(): String {
+            val a = JSONArray()
+            synchronized(pend) { for (x in pend) a.put(JSONArray().put(x.name).put(x.f.length())) }
+            return a.toString()
+        }
+
+        @JavascriptInterface
+        fun incomingRead(i: Double, off: Double, len: Double): String = try {
+            val inc = synchronized(pend) { pend[i.toInt()] }
+            RandomAccessFile(inc.f, "r").use { r ->
+                r.seek(off.toLong())
+                val buf = ByteArray(len.toInt())
+                val n = r.read(buf)
+                if (n <= 0) "" else Base64.encodeToString(buf, 0, n, Base64.NO_WRAP)
+            }
+        } catch (e: Exception) { "" }
+
+        @JavascriptInterface
+        fun incomingDone(n: Double) {
+            synchronized(pend) {
+                var k = n.toInt()
+                while (k > 0 && pend.isNotEmpty()) {
+                    try { pend[0].f.delete() } catch (e: Exception) { }
+                    pend.removeAt(0)
+                    k--
+                }
+            }
+        }
 
         // update: downloads the new APK with Android's download manager (it shows a notification, the player taps it to install)
         @JavascriptInterface

@@ -40,6 +40,18 @@ jobs:
             if [ -z "$d" ]; then echo "::error::The zip has no MainActivity.kt to replace"; exit 1; fi
             put MainActivity.kt "$d"
           else missing MainActivity.kt; fi
+      # A new app icon: the pictures in mutap-saga-icons.zip (main page of the repo) replace the old launcher icon
+      - name: Use the new app icon
+        run: |
+          if [ -f mutap-saga-icons.zip ]; then
+            res=project/app/src/main/res
+            mkdir -p "$res"
+            find "$res" -type f -name 'ic_launcher*' -delete
+            unzip -q -o mutap-saga-icons.zip -d "$res"
+            echo "::notice::Using the new app icon (mutap-saga-icons.zip)"
+          else
+            echo "::warning::mutap-saga-icons.zip is not on the main page of the repo, so the old app icon is used"
+          fi
       # The same signing key every build, so a new APK installs over the old one
       - name: Use the saved signing key
         run: |

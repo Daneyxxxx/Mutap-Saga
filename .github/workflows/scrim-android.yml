@@ -1,0 +1,59 @@
+name: Build Mutap Scrim Spectator APK
+
+# Builds the Android app from:
+#   mutap-scrim-android.zip      the Android project (main page of the repo)
+#   mutap-scrim-spectator.html   the Scrim Spectator page (main page of the repo)
+# The finished APK is attached to the release "android-latest" (Releases, right side of the repo page).
+on:
+  push:
+    paths:
+      - 'mutap-scrim-spectator.html'
+      - 'mutap-scrim-android.zip'
+      - '.github/workflows/scrim-android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+      - name: Unzip project and put the page in
+        run: |
+          if [ ! -f mutap-scrim-android.zip ]; then echo "::error::mutap-scrim-android.zip is not on the main page of the repo"; exit 1; fi
+          if [ ! -f mutap-scrim-spectator.html ]; then echo "::error::mutap-scrim-spectator.html is not on the main page of the repo"; exit 1; fi
+          unzip -q mutap-scrim-android.zip -d project
+          mkdir -p project/app/src/main/assets
+          cp mutap-scrim-spectator.html project/app/src/main/assets/mutap-scrim-spectator.html
+      - name: Build APK
+        run: gradle assembleDebug --no-daemon
+        working-directory: project
+      - name: Check the APK
+        run: |
+          apk=project/app/build/outputs/apk/debug/app-debug.apk
+          if unzip -p $apk assets/mutap-scrim-spectator.html | grep -q '<title>Mutap Scrim Spectator</title>'; then echo "::notice::The APK contains the Scrim Spectator page"; else echo "::error::The APK does not contain the Scrim Spectator page"; exit 1; fi
+          aapt=$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools" -name aapt2 2>/dev/null | sort | tail -n 1 || true)
+          if [ -n "$aapt" ]; then "$aapt" dump badging $apk | grep -E "^package:|application-label:" || true; fi
+          cp $apk Mutap-Scrim-Spectator.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MutapScrimSpectator-APK
+          path: Mutap-Scrim-Spectator.apk
+          if-no-files-found: error
+      - name: Publish on the Releases page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete android-latest --yes --cleanup-tag --repo "$GITHUB_REPOSITORY" || true
+          gh release create android-latest Mutap-Scrim-Spectator.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Mutap Scrim Spectator for Android" \
+            --notes "Newest Android build ($(date -u +'%Y-%m-%d %H:%M') UTC). Download Mutap-Scrim-Spectator.apk, open it and allow installs from this source."

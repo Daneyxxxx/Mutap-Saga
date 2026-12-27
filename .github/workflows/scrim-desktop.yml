@@ -1,0 +1,130 @@
+name: Build Mutap Scrim Spectator Desktop
+
+# Builds the Windows (8 and up) and macOS Scrim Spectator apps from:
+#   mutap-scrim-desktop.zip       the app project (main page of the repo)
+#   mutap-scrim-spectator-desktop.html    the newest desktop Scrim Spectator page (optional, replaces the one inside the zip)
+# The finished files are attached to the release "desktop-latest" (Releases, right side of the repo page).
+on:
+  push:
+    paths:
+      - 'mutap-scrim-desktop.zip'
+      - 'mutap-scrim-spectator-desktop.html'
+      - '.github/workflows/scrim-desktop.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Electron 22 is the last version that still runs on Windows 8 / 8.1 (it also runs on Windows 10 and 11)
+          - name: Windows 8 and up
+            os: windows-latest
+            electron: 22.3.27
+            arch: x64
+            artifact: Mutap-Scrim-Spectator-Windows
+          # macOS uses the newest Electron, so it runs on the newest macOS
+          - name: macOS Apple Silicon
+            os: macos-latest
+            electron: latest
+            arch: arm64
+            artifact: Mutap-Scrim-Spectator-macOS-AppleSilicon
+          - name: macOS Intel
+            os: macos-latest
+            electron: latest
+            arch: x64
+            artifact: Mutap-Scrim-Spectator-macOS-Intel
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Unpack the desktop project
+        run: |
+          if [ ! -f mutap-scrim-desktop.zip ]; then echo "::error::mutap-scrim-desktop.zip is not on the main page of the repo"; exit 1; fi
+          mkdir -p work
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            powershell -NoProfile -Command "Expand-Archive -Force -Path mutap-scrim-desktop.zip -DestinationPath work"
+          else
+            unzip -q -o mutap-scrim-desktop.zip -d work
+          fi
+          PKG=$(find work -maxdepth 2 -name package.json | head -1)
+          if [ -z "$PKG" ]; then echo "::error::no package.json inside mutap-scrim-desktop.zip"; exit 1; fi
+          echo "PROJ=$(dirname "$PKG")" >> "$GITHUB_ENV"
+
+      - name: Use the newest Scrim Spectator page from the repo
+        run: |
+          mkdir -p "$PROJ/app"
+          if [ -f mutap-scrim-spectator-desktop.html ]; then cp mutap-scrim-spectator-desktop.html "$PROJ/app/mutap-scrim-spectator.html"; fi
+          if [ ! -f "$PROJ/app/mutap-scrim-spectator.html" ]; then echo "::error::no Scrim Spectator page (mutap-scrim-spectator-desktop.html)"; exit 1; fi
+
+      - name: Install (Electron ${{ matrix.electron }})
+        working-directory: ${{ env.PROJ }}
+        run: |
+          npm pkg set devDependencies.electron=${{ matrix.electron }}
+          npm install --no-audit --no-fund
+          EV=$(node -p "require('electron/package.json').version")
+          echo "Electron $EV"
+          echo "EV=$EV" >> "$GITHUB_ENV"
+
+      - name: Build Windows installer and portable
+        if: runner.os == 'Windows'
+        working-directory: ${{ env.PROJ }}
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npx electron-builder --win -c.electronVersion=$EV --publish never
+
+      - name: Build macOS app (zip)
+        if: runner.os == 'macOS'
+        working-directory: ${{ env.PROJ }}
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npx electron-builder --mac zip --${{ matrix.arch }} -c.electronVersion=$EV --publish never
+
+      - name: Build macOS disk image (dmg)
+        if: runner.os == 'macOS'
+        continue-on-error: true
+        working-directory: ${{ env.PROJ }}
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npx electron-builder --mac dmg --${{ matrix.arch }} -c.electronVersion=$EV --publish never
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: |
+            ${{ env.PROJ }}/dist/*.exe
+            ${{ env.PROJ }}/dist/*.dmg
+            ${{ env.PROJ }}/dist/*.zip
+          if-no-files-found: error
+
+  release:
+    name: Publish on the Releases page
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -R out
+          gh release delete desktop-latest --yes --cleanup-tag --repo "$GITHUB_REPOSITORY" || true
+          gh release create desktop-latest out/*/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Mutap Scrim Spectator for Windows and macOS" \
+            --notes "Newest PC and Mac builds ($(date -u +'%Y-%m-%d %H:%M') UTC). Windows: Setup or Portable .exe. macOS: .dmg or .zip (Apple Silicon = arm64, Intel = x64)."

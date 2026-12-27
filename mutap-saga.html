@@ -594,9 +594,17 @@ html.short .upat{max-height:30vh}
 #ivf{background:linear-gradient(90deg,#ff7aa8,#ffd1e3)}
 #ivp{left:30.3%;top:calc(83.4% + var(--u)*.275);font:600 calc(var(--u)*1.15)/1 system-ui,sans-serif;color:#fff;text-shadow:none;opacity:.85}
 #ivh{color:#fff;opacity:.6}
+/* build 39: email codes */
+input[type=email]{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:12px;padding:10px;font:inherit;min-width:0;flex:1;user-select:text}
+.emcd{letter-spacing:.45em;text-align:center;font-weight:800;font-size:22px}
+#emg{position:fixed;inset:0;z-index:9500;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(8,2,20,.86);overflow:auto}
+#emg .emb{width:min(440px,100%);max-height:100%;overflow:auto;padding:16px 18px;border-radius:20px;background:rgba(40,20,70,.96);border:1px solid rgba(255,255,255,.22);box-shadow:0 12px 40px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:10px}
+#emg .emt{font-size:22px;font-weight:900;background:linear-gradient(90deg,#ff6bb5,#9b6bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#emg .r{display:flex;gap:8px;flex-wrap:wrap}
+html.short #emg .emb{padding:10px 14px;gap:6px}
 </style></head><body><div id="iv"><div id="ivb"><video id="ivv" src="intro.mp4" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" preload="auto" playsinline webkit-playsinline disablepictureinpicture></video><div id="ivl"><div id="ivt"><i id="ivf"></i></div><div id="ivp">0%</div></div></div><div id="ivh">&#128263; tap for sound</div></div><div id="wn"><div class="wi">⚠</div><h2>WARNING</h2><p>This game has <b>flashing lights</b>, pulsing glows and fast-moving visuals. They can trigger <b>seizures</b> in people with photosensitive epilepsy, and may cause <b>eye strain, headaches, dizziness or eye twitching</b>.</p><p>If you have ever had a seizure, ask a doctor before playing. If you feel unwell at any point, stop playing right away. You can calm the effects down in Settings (Effect intensity).</p><button class="b" id="wk" disabled>Continue</button></div>
 <canvas id="c"></canvas><div id="mpb" onclick="mpc(0)"></div><div id="mp"></div><div id="vq"><div class="r"><b style="letter-spacing:.2em;flex:1">VOLUME</b><button class="b" onclick="vqClose()">Done</button></div><div>Music <span class="vmv"></span></div><input type="range" class="vmr" min="0" max="100" step="1" oninput="volIn('m',this.value)" onchange="volEnd('m')"><div>Effects <span class="vev"></span></div><input type="range" class="ver" min="0" max="100" step="1" oninput="volIn('e',this.value)" onchange="volEnd('e')"></div>
-<div class="s" id="sI" style="justify-content:center;align-items:center;text-align:center"><h1 id="ti"><span>Mutap</span><span>Saga!</span></h1><p style="opacity:.7;letter-spacing:.3em">TAP TO ENTER</p><small style="opacity:.45">build 38 · title, icon and open with</small></div>
+<div class="s" id="sI" style="justify-content:center;align-items:center;text-align:center"><h1 id="ti"><span>Mutap</span><span>Saga!</span></h1><p style="opacity:.7;letter-spacing:.3em">TAP TO ENTER</p><small style="opacity:.45">build 39 · email codes and recovery</small></div>
 <div id="vzo" onclick="vzClose()"><canvas id="vzc"></canvas><div id="vzh">tap anywhere to go back</div></div>
 <div class="s" id="sM"><div class="tb"><div class="wm"><canvas id="mlg" onclick="vzOpen()"></canvas></div><div id="md"></div><button class="b ib" onclick="prof()">👤</button><button class="b ib" onclick="olOpen()">🌐</button><button class="b ib" onclick="$('#imf').click()">📥</button><button class="b ib" onclick="dirs()">📁</button><button class="b ib" onclick="rset();mode='set';show('#sS')">⚙</button></div>
 <div id="sb"><div id="lc"><div id="ls"></div><button class="b" onclick="edit({id:Date.now()+'',name:'New Mutap',dn:'Normal',od:5,cs:5,drop:1.4,len:0,v:2,notes:[]})">＋ New mutap</button></div><div id="ip"></div></div><input type="file" id="imf" multiple hidden></div>
@@ -1675,12 +1683,12 @@ async function olOpen(){mode='onl';show('#sOn');OLS.view='home';olRender();if(ol
 function olRender(){const el=$('#sOn'),me=S.on.me;
  let h=`<div class="r"><h1 style="font-size:22px;flex:1">ONLINE</h1><button class="b" onclick="menu()">Back</button></div>
 <div class="oc"><div id="osm" class="olm">${OLS.pst||'Connecting to the server…'}</div></div>`;
- if(OLS.view=='up')h+=olUpHtml();else if(!S.on.t){
+ if(OLS.view=='up')h+=olUpHtml();else if(!S.on.t&&OLS.view=='mc')h+=emCode();else if(!S.on.t&&OLS.view=='mr1')h+=emRec1();else if(!S.on.t&&OLS.view=='mr2')h+=emRec2();else if(!S.on.t){
   h+=`<div class="oc"><div class="r"><button class="b${OLS.tab=='login'?' on':''}" style="flex:1" onclick="OLS.tab='login';olRender()">Log in</button><button class="b${OLS.tab=='reg'?' on':''}" style="flex:1" onclick="OLS.tab='reg';olRender()">Create account</button></div>
-<div class="olm">${OLS.tab=='login'?'Use the same name and password as on the website.':'This account also works on the website, on phone and PC.'}</div>
-<div class="r"><input type="text" id="oln" maxlength="20" placeholder="Name" autocapitalize="off" autocomplete="username"></div><div class="r"><input type="password" id="olp" placeholder="Password" autocomplete="current-password"></div>
+<div class="olm">${OLS.tab=='login'?'Use the same name (or email) and password as on the website.':'This account also works on the website, on phone and PC. We send a code to your email to confirm it.'}</div>
+<div class="r"><input type="text" id="oln" maxlength="${OLS.tab=='reg'?20:120}" placeholder="${OLS.tab=='reg'?'Name':'Name or email'}" autocapitalize="off" autocomplete="username"></div>${OLS.tab=='reg'?'<div class="r"><input type="email" id="ole" maxlength="120" placeholder="Email" autocapitalize="off" autocomplete="email"></div>':''}<div class="r"><input type="password" id="olp" placeholder="Password" autocomplete="current-password"></div>
 ${OLS.tab=='reg'?`<div class="r">${olCt('')}</div><label class="olk"><input type="checkbox" id="ola"> <span>I am 13 or older and I agree to the Terms of Service and Legal Privacy Notice (${esc(olU()||'your server')}/#/terms)</span></label>`:''}
-<button class="b pr" onclick="olAuth('${OLS.tab}')">${OLS.tab=='login'?'Log in':'Create account'}</button></div>`}
+<button class="b pr" onclick="olAuth('${OLS.tab}')">${OLS.tab=='login'?'Log in':'Send me a code'}</button>${OLS.tab=='login'?`<div class="r"><button class="b" onclick="OLS.view='mr1';olRender()">Forgot password?</button></div>`:''}</div>`}
  else{const m=me||{name:S.nm,tp:0,rank:{},rs:0,rg:0,acc:0,plays:0,maps:0,id:'?',country:'',bio:''},rk=m.rank||{};
   h+=`<div class="oc"><div class="r" style="flex-wrap:nowrap;gap:12px">${olAv(m)}<div style="flex:1;min-width:0"><div style="font-size:20px;font-weight:800;overflow:hidden;text-overflow:ellipsis">${esc(m.name)} ${olFl(m.country)}</div><div class="olm">UID #${esc(m.id)}${m.owner?' · Owner':''}</div><div style="opacity:.85;font-size:13px;white-space:pre-wrap">${esc(m.bio||'')}</div></div></div>
 <div class="kg" style="margin-top:8px">${[['TOTAL TP',(m.tp||0).toFixed(2)],['GLOBAL RANK',rk.tp?'#'+rk.tp:'—'],['COUNTRY RANK',rk.cc?'#'+rk.cc:'—'],['SCORE (STANDARD)',(m.rs||0).toLocaleString()],['SCORE (GAPPED)',(m.rg||0).toLocaleString()],['ACCURACY',(m.acc||0).toFixed(2)+'%'],['RANKED PLAYS',m.plays||0],['MUTAPS SCORED',m.maps||0]].map(([k,v])=>`<div class="kv"><small>${k}</small><b>${v}</b></div>`).join('')}</div></div>
@@ -1690,8 +1698,6 @@ ${OLS.tab=='reg'?`<div class="r">${olCt('')}</div><label class="olk"><input type
  el.innerHTML=h}
 async function olPing(){const e=$('#osm');if(!e||OLS.view=='up')return;try{const r=await olApi('/api/ping',{ms:8000});const x=$('#osm');OLS.pst=`<span style="color:#7bffb2">● Connected</span> · ${r.online} online · ${r.ranked} ranked mutaps`;if(x)x.innerHTML=OLS.pst}catch(x){OLS.pst=`<span style="color:#ff8a8a">● ${esc(x.message)}</span> <button class="b" style="padding:2px 12px;font-size:12px" onclick="olRetry()">Retry</button>`;const y=$('#osm');if(y)y.innerHTML=OLS.pst}}
 function olRetry(){OLF=null;OLS.base='';OLS.ft=0;OLS.ct=null;OLS.pst='';if(mode=='onl')olOpen();else olSync()}
-async function olAuth(k){const u=$('#oln').value.trim(),p=$('#olp').value;if(!u||!p)return toast('Type your name and password');try{const body=k=='reg'?{name:u,password:p,country:$('#olc').value,agree:$('#ola').checked}:{name:u,password:p};if(k=='reg'&&!body.agree)return toast('Please accept the Terms and Privacy Policy first');
- const r=await olApi(k=='reg'?'/api/register':'/api/login',{body});S.on.t=r.token;S.on.me=r.user;S.nm=r.user.name;sv();toast('Welcome, '+r.user.name+'!');olRender();olLook(1)}catch(e){toast(e.message,6000)}}
 async function olSave(){try{const me=await olApi('/api/profile',{body:{name:$('#opn').value.trim(),bio:$('#opb').value,country:$('#olc').value}});S.on.me=me;S.nm=me.name;sv();toast('Profile saved');olRender()}catch(e){toast(e.message,6000)}}
 function olOut(){olApi('/api/logout',{method:'POST',body:{}}).catch(()=>0);muClose();S.on.t='';S.on.me=null;sv();toast('Logged out');olRender()}
 
@@ -1934,7 +1940,7 @@ function muStands(){const m=MU.res,el=$('#sRs');if(!m)return;const old=$('#rss')
  d.innerHTML=`<div class="rsw"><div class="r"><b style="flex:1;letter-spacing:.16em">STANDINGS</b><button class="b" onclick="muStands()">Close</button></div><div class="olist">${m.r.map(x=>`<div class="mcp${x.u==MU.id?' self':''}"><span class="pl">${x.dnf?'—':x.rank}</span><span class="mn">${esc(x.n)} ${olFl(x.cc)}</span><span class="mmd">${muChips(x.mods||{k:[]})}</span><span class="ma">${x.dnf?'left':x.acc.toFixed(2)+'%'}</span><b class="ms">${rsN(x.sc)}</b></div>`).join('')}</div></div>`;el.appendChild(d)}
 
 /* ===================== UPDATES: Update Available popup, Find Update ===================== */
-const BUILD=38,UPD_REPO='https://github.com/Daneyxxxx/Mutap-Saga',UPD={later:0,pend:null,busy:0,open:0,dl:0,last:0,repo:''};
+const BUILD=39,UPD_REPO='https://github.com/Daneyxxxx/Mutap-Saga',UPD={later:0,pend:null,busy:0,open:0,dl:0,last:0,repo:''};
 /* which app is this: android, windows, mac, or '' for a plain browser (no updates there) */
 const olPf=()=>{try{const q=new URLSearchParams(location.search).get('pf');if(q=='android'||q=='windows'||q=='mac')return q}catch(e){}const D=window.MutapDesktop;if(D)return D.platform=='win32'?'windows':D.platform=='darwin'?'mac':'';return window.MutapNative||/Android/i.test(navigator.userAgent||'')?'android':''};
 const updMb=n=>(n/1048576).toFixed(n<10485760?2:1)+' MB',updName={android:'Android',windows:'Windows',mac:'macOS'};
@@ -2503,5 +2509,40 @@ function mtIncoming(){const N=window.MutapNative;if(!N||!N.incoming)return;let l
  try{N.incomingDone(l.length)}catch(e){}}
 try{if(window.MutapDesktop&&MutapDesktop.onOpenFile)MutapDesktop.onOpenFile(f=>{try{if(f&&f.data)MTQ.push(new File([f.data],String(f.name||'file.mts')))}catch(e){}})}catch(e){}
 setInterval(()=>{try{mtIncoming()}catch(e){}mtDrain()},1000);
+
+/* ---------- build 39: email, codes, forgot password (Online screen) ---------- */
+const EMS={rg:null,rc:null,ge:'',st:1,t:0};
+function emCool(id,sec){clearInterval(EMS.t);let n=Math.max(1,sec|0||60);const tick=()=>{const x=document.getElementById(id);if(!x){clearInterval(EMS.t);return}if(n>0){x.disabled=true;x.textContent='Send again in '+n+'s';n--}else{clearInterval(EMS.t);x.disabled=false;x.textContent='Send the code again'}};tick();EMS.t=setInterval(tick,1000)}
+const emBox=(to,id)=>`<div class="olm">We sent a 6 digit code to <b>${esc(to)}</b>. It can take a minute, and it may be in Spam.</div><div class="r"><input type="text" id="${id}" class="emcd" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code"></div>`;
+/* sign-up step 2: the code */
+function emCode(){const g=EMS.rg||{};return`<div class="oc"><div class="olh">STEP 2 OF 2</div><div style="font-size:20px;font-weight:800">Check your email</div>${emBox(g.to||'',"emc")}
+<button class="b pr" onclick="emRegDone()">Confirm</button><div class="r"><button class="b" id="emrs" onclick="emRegAgain()">Send the code again</button><button class="b" onclick="OLS.view='home';olRender()">Go back</button></div></div>`}
+async function emRegDone(){try{const r=await olApi('/api/register/confirm',{body:{ticket:(EMS.rg||{}).ticket,code:$('#emc').value}});EMS.rg=null;emIn(r,'Account created! Welcome, ')}catch(e){toast(e.message,6000)}}
+async function emRegAgain(){try{const r=await olApi('/api/register/resend',{body:{ticket:(EMS.rg||{}).ticket}});toast('A new code is on its way');emCool('emrs',r.wait)}catch(e){toast(e.message,6000)}}
+/* forgot password */
+function emRec1(){return`<div class="oc"><div class="olh">ACCOUNT RECOVERY · STEP 1 OF 2</div><div style="font-size:20px;font-weight:800">Forgot your password?</div><div class="olm">Type the email of your account. We send you a code, then you choose a new password.</div>
+<div class="r"><input type="email" id="emr" maxlength="120" placeholder="Email" autocapitalize="off" autocomplete="email"></div><button class="b pr" onclick="emRecGo()">Send me a code</button><div class="r"><button class="b" onclick="OLS.view='home';olRender()">Back to log in</button></div></div>`}
+function emRec2(){const e=(EMS.rc||{}).email||'';return`<div class="oc"><div class="olh">ACCOUNT RECOVERY · STEP 2 OF 2</div><div style="font-size:20px;font-weight:800">Choose a new password</div><div class="olm">If an account uses <b>${esc(e)}</b>, we sent a 6 digit code to it. It can take a minute, and it may be in Spam.</div>
+<div class="r"><input type="text" id="emc" class="emcd" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code"></div><div class="r"><input type="password" id="emp1" placeholder="New password (6 or more)" autocomplete="new-password"></div><div class="r"><input type="password" id="emp2" placeholder="New password again" autocomplete="new-password"></div>
+<button class="b pr" onclick="emRecDone()">Change password</button><div class="r"><button class="b" id="emrs" onclick="emRecAgain()">Send the code again</button><button class="b" onclick="OLS.view='mr1';olRender()">Use another email</button></div></div>`}
+async function emRecGo(){const e=$('#emr').value.trim();if(!e)return toast('Type your email');try{const r=await olApi('/api/recover/start',{body:{email:e}});EMS.rc={email:e};OLS.view='mr2';olRender();emCool('emrs',r.wait)}catch(x){toast(x.message,6000)}}
+async function emRecAgain(){try{const r=await olApi('/api/recover/start',{body:{email:(EMS.rc||{}).email}});toast('If that email has an account, a new code is on its way');emCool('emrs',r.wait)}catch(x){toast(x.message,6000)}}
+async function emRecDone(){const a=$('#emp1').value,b=$('#emp2').value;if(a!==b)return toast('The two passwords are not the same');try{await olApi('/api/recover/confirm',{body:{email:(EMS.rc||{}).email,code:$('#emc').value,password:a}});EMS.rc=null;OLS.view='home';OLS.tab='login';olRender();toast('Password changed. Please log in.',5000)}catch(x){toast(x.message,6000)}}
+function emIn(r,msg){S.on.t=r.token;S.on.me=r.user;S.nm=r.user.name;sv();OLS.view='home';toast((msg||'Welcome, ')+r.user.name+'!');olRender();olLook(1);emChk()}
+async function olAuth(k){const u=$('#oln').value.trim(),p=$('#olp').value;if(!u||!p)return toast(k=='reg'?'Type your name, email and password':'Type your name (or email) and password');
+ try{if(k=='reg'){const em=$('#ole').value.trim();if(!em)return toast('Type your email, we send you a code');if(!$('#ola').checked)return toast('Please accept the Terms and Privacy Policy first');
+   const r=await olApi('/api/register/start',{body:{name:u,email:em,password:p,country:$('#olc').value,agree:true}});EMS.rg={ticket:r.ticket,to:r.to};OLS.view='mc';olRender();emCool('emrs',r.wait);return}
+  emIn(await olApi('/api/login',{body:{name:u,password:p}}))}catch(e){toast(e.message,6000)}}
+/* players who signed up before emails existed: a pop up that cannot be closed (only Log out) until an email is confirmed */
+function emNeed(){const m=S.on&&S.on.t&&S.on.me;return !!(m&&m.mail&&!m.ev&&(mode=='menu'||mode=='onl'))}
+function emChk(){const g=document.getElementById('emg'),n=emNeed();if(!n){if(g)g.remove();return}if(g)return;const d=document.createElement('div');d.id='emg';d.innerHTML='<div class="emb" id="embx"></div>';document.body.appendChild(d);EMS.st=1;emG1()}
+function emG1(){const m=S.on.me||{};document.getElementById('embx').innerHTML=`<div class="olh">STEP 1 OF 2</div><div class="emt">Add your email</div><div class="olm">Hi ${esc(m.name||'')}! Accounts now need an email, so you can log in with it and get your password back. Type your email and we send you a code to confirm it.</div>
+<div class="r"><input type="email" id="emge" maxlength="120" placeholder="you@example.com" autocapitalize="off" autocomplete="email" value="${esc(EMS.ge)}"></div><button class="b pr" onclick="emGSend()">Send me a code</button><div class="r"><button class="b" onclick="emGOut()">Log out</button></div>`}
+function emG2(to,wait){document.getElementById('embx').innerHTML=`<div class="olh">STEP 2 OF 2</div><div class="emt">Check your email</div>${emBox(to,'emgc')}<button class="b pr" onclick="emGDone()">Confirm</button><div class="r"><button class="b" id="emgr" onclick="emGAgain()">Send the code again</button><button class="b" onclick="emG1()">Use another email</button></div>`;emCool('emgr',wait)}
+async function emGSend(){const e=document.getElementById('emge').value.trim();if(!e)return toast('Type your email');try{const r=await olApi('/api/email/start',{body:{email:e}});EMS.ge=e;emG2(r.to,r.wait)}catch(x){toast(x.message,6000)}}
+async function emGAgain(){try{const r=await olApi('/api/email/start',{body:{email:EMS.ge}});toast('A new code is on its way');emCool('emgr',r.wait)}catch(x){toast(x.message,6000)}}
+async function emGDone(){try{const me=await olApi('/api/email/confirm',{body:{code:document.getElementById('emgc').value}});S.on.me=me;sv();emChk();toast('Email confirmed. Thank you!',4000);if(mode=='onl')olRender()}catch(x){toast(x.message,6000)}}
+function emGOut(){document.getElementById('emg')&&document.getElementById('emg').remove();olOut()}
+setInterval(emChk,1500);
 
 </script></body></html>

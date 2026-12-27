@@ -111,6 +111,12 @@ Your Music. Your Rhythm. Your Saga.
 
 ---
 
+<img width="2048" height="2048" alt="70132" src="https://github.com/user-attachments/assets/7ac6cd97-3dce-4f19-81db-e8e31534a937" />
+
+Meet Musia! The Official Mutap Mascot made by @gingeruh
+
+---
+
 <img width="2048" height="2048" alt="69106" src="https://github.com/user-attachments/assets/228611dc-ef1c-461a-a5e2-a5a08897adac" />
 
 Made with Love by MSTK. Gaming Development

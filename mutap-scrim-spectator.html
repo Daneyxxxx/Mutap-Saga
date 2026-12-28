@@ -606,10 +606,10 @@ html.short #emg .emb{padding:10px 14px;gap:6px}
 #sqr{position:fixed;inset:0;z-index:8000;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#2a1360 0%,#120a2c 60%,#080414 100%);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:600;touch-action:pan-y;user-select:none}
 #sqr *{box-sizing:border-box}
 #sqr .sqbl{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-#sqr .sqbl i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(70px);opacity:.38;animation:sqfl 18s ease-in-out infinite alternate}
-#sqr .sqbl i:nth-child(1){left:-18vmax;top:-20vmax;background:#7a3cff}
-#sqr .sqbl i:nth-child(2){right:-20vmax;top:10vmax;background:#ff4d72;animation-duration:23s;animation-delay:-6s}
-#sqr .sqbl i:nth-child(3){left:20vmax;bottom:-28vmax;background:#1fa2ff;animation-duration:27s;animation-delay:-11s}
+#sqr .sqbl i{position:absolute;width:75vmax;height:75vmax;border-radius:50%;opacity:.45;animation:sqfl 18s ease-in-out infinite alternate;will-change:transform}
+#sqr .sqbl i:nth-child(1){left:-28vmax;top:-30vmax;background:radial-gradient(circle,rgba(122,60,255,.85) 0,rgba(122,60,255,0) 62%)}
+#sqr .sqbl i:nth-child(2){right:-30vmax;top:6vmax;background:radial-gradient(circle,rgba(255,77,114,.8) 0,rgba(255,77,114,0) 62%);animation-duration:23s;animation-delay:-6s}
+#sqr .sqbl i:nth-child(3){left:14vmax;bottom:-40vmax;background:radial-gradient(circle,rgba(31,162,255,.8) 0,rgba(31,162,255,0) 62%);animation-duration:27s;animation-delay:-11s}
 @keyframes sqfl{to{transform:translate(8vmax,6vmax) scale(1.18)}}
 #sqv{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));overflow:auto;touch-action:pan-y}
 #sqv.sqin{animation:sqvin .5s cubic-bezier(.2,.8,.2,1)}
@@ -772,23 +772,23 @@ img.sqav{object-fit:cover}
 .sqpf{position:relative;border-radius:12px;cursor:pointer;transition:transform .3s,box-shadow .4s}
 .sqpv.lead .sqpf{box-shadow:0 0 26px rgba(255,211,90,.28)}
 .sqpf canvas{position:static;inset:auto;display:block;width:100%;height:auto;border-radius:12px;background:#120a2c}
-.sqol{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);pointer-events:none;overflow:visible;display:none}
+.sqol{position:absolute;inset:-5px;pointer-events:none;display:none}
 #sqmat[data-d=out] .sqol,#sqmat[data-d=both] .sqol{display:block}
-.sqol rect{fill:none;stroke-width:4px}
-.sqol .sqot{stroke:rgba(255,255,255,.16)}
-.sqol .sqof{stroke:#6dffb0;stroke-dasharray:0 100;stroke-linecap:round;filter:drop-shadow(0 0 5px currentColor)}
+.sqol i{position:absolute;inset:0;border:5px solid;border-radius:17px}
+.sqol .sqot{border-color:rgba(255,255,255,.16)}
+.sqol .sqof{border-color:#6dffb0;clip-path:inset(0 100% 0 0);will-change:clip-path}
+.sqbp{display:flex;align-items:center;gap:10px;height:34px;background:rgba(20,10,48,.5);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:0 12px}
+.sqhb{flex:1;min-width:0;height:14px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.sqhb i{display:block;width:100%;height:100%;border-radius:99px;background:#6dffb0;transform:scaleX(0);transform-origin:left center;will-change:transform}
+.sqbi{display:flex;align-items:baseline;gap:7px;min-width:0;flex:none}
+.sqbn{font-size:clamp(14px,1.8vw,19px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sqbd{font-size:10px;letter-spacing:.08em;opacity:.75;font-weight:800;white-space:nowrap}
 .sqpo{position:absolute;inset:0;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:10px;background:rgba(10,5,26,.78);opacity:0;pointer-events:none;transition:opacity .35s}
 .sqpo.on{opacity:1}
 .sqpo b{font-size:14px}.sqpo small{font-size:11px;opacity:.75}
 .sqlf{position:absolute;left:50%;top:6px;transform:translate(-50%,-14px) scale(.8);background:linear-gradient(135deg,#ffd35a,#ff9f5a);color:#2a1360;font-size:10px;font-weight:900;letter-spacing:.12em;padding:2px 12px;border-radius:99px;opacity:0;transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1.4);pointer-events:none}
 .sqlf.on{opacity:1;transform:translate(-50%,0) scale(1)}
-.sqbp{display:flex;align-items:flex-end;justify-content:center;gap:12px;height:clamp(54px,12vh,100px);background:rgba(20,10,48,.5);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:6px 10px}
 #sqmat[data-d=out] .sqbp{display:none}
-.sqbt{width:30px;height:100%;border-radius:10px;background:rgba(255,255,255,.1);overflow:hidden;display:flex;align-items:flex-end;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-.sqbt i{display:block;width:100%;height:0;border-radius:10px;background:linear-gradient(0deg,var(--bc,#6dffb0),color-mix(in srgb,var(--bc,#6dffb0) 60%,#fff));box-shadow:0 0 14px var(--bc,#6dffb0)}
-.sqbi{display:flex;flex-direction:column;gap:2px;min-width:0;align-self:center}
-.sqbn{font-size:clamp(15px,2vw,22px);font-variant-numeric:tabular-nums;white-space:nowrap}
-.sqbd{font-size:10px;letter-spacing:.1em;opacity:.75;font-weight:800;white-space:nowrap}
 #sqwait{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;background:rgba(8,4,20,.82);border-radius:20px;opacity:0;pointer-events:none;transition:opacity .6s;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 #sqwait.on{opacity:1}
 #sqwait b{font-size:clamp(16px,2.6vw,24px);letter-spacing:.03em}
@@ -882,6 +882,92 @@ img.sqav{object-fit:cover}
  .sqrf .sqb.big{padding:8px 16px;font-size:14px}
  #sqres{padding-top:6px}
 }
+
+/* ---- v1.1: smoother play. No live blur while a round runs, and the app can lower the detail by itself ---- */
+#sqr.inm .sqbl,#sqr.q2 .sqbl,#sqr.q3 .sqbl{display:none}
+#sqr.inm *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#sqr.inm #sqmat .sqbx,#sqr.inm #sqmat .sqph,#sqr.inm #sqmat .sqbp{background:rgba(24,12,56,.9)}
+#sqr.q1 #sqmat .sqpv.lead .sqpf{box-shadow:none}
+#sqr.q2 #sqmat *{box-shadow:none!important;transition:none!important}
+#sqr.q2 #sqmat .sqau,#sqr.q2 #sqmat .sqar,#sqr.q2 #sqmat .sqlf{animation:none}
+#sqr.q2 #sqmat .sqbx.lead{transform:none}
+#sqr.q3 #sqmat .sqol{display:none!important}
+#sqr.q3 #sqmat .sqpv.sqnew,#sqr.q3 #sqmat .sqdf.pop{animation:none}
+
+/* ---- v1.1: settings, host a scrim, bracket ---- */
+#sqr .sqrg{display:flex;gap:8px;align-items:center}
+#sqr .sqtt{font-size:16px;letter-spacing:.04em}
+#sqr .sqcard h2{margin:6px 0 0;font-size:15px;text-align:center}
+#sqr .sqnote{background:rgba(255,211,90,.12);border:1px solid rgba(255,211,90,.4);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:13px;text-align:center}
+#sqr .sqnote small{opacity:.8;font-size:12px;line-height:1.4;font-weight:600}
+#sqr .sqrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#sqr .sqpath{font-size:12px;word-break:break-all;text-align:center;background:rgba(255,255,255,.08);border-radius:12px;padding:8px 10px;opacity:.9}
+#sqr select{width:100%;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:12px 14px;color:#fff;font:700 16px system-ui,sans-serif;outline:0}
+#sqr select option{color:#111}
+#sqr .sqsgb{display:flex;gap:6px;justify-content:center}
+#sqr .sqsgb button{flex:1;border:0;border-radius:99px;padding:9px 6px;font:800 13px system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);cursor:pointer}
+#sqr .sqsgb button.on{background:linear-gradient(135deg,#ff7a86,#d9545a 55%,#b53a6a);box-shadow:0 6px 18px rgba(217,84,90,.4)}
+#sqbkp{position:absolute;inset:0;z-index:40;display:none}
+#sqbkp.on{display:flex;justify-content:flex-end}
+#sqbkp .sqbkb{position:absolute;inset:0;background:rgba(6,3,16,.55)}
+#sqbkp .sqbkc{position:relative;width:min(460px,100%);height:100%;background:rgba(24,12,56,.97);border-left:1px solid rgba(255,255,255,.2);display:flex;flex-direction:column;animation:sqslide .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes sqslide{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.sqbkh{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.14);letter-spacing:.16em}
+.sqbks{flex:1;min-height:0;overflow:auto;padding:10px 12px 18px;display:flex;flex-direction:column;gap:8px;touch-action:pan-y}
+.sqbkl{font-size:11px;letter-spacing:.18em;opacity:.65;font-weight:900;margin-top:8px}
+.sqbke{font-size:12px;opacity:.7;text-align:center;padding:10px}
+.sqser{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.sqser.two{background:rgba(255,255,255,.07);border-radius:18px;padding:10px;gap:10px}
+.sqser.two b{flex:1;font-size:13px;text-align:center;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sqser i{opacity:.5;font-style:normal}
+.sqsn{font-size:30px;font-weight:900;color:#ffd35a;font-variant-numeric:tabular-nums}
+.sqsc{display:flex;flex-direction:column;align-items:center;background:rgba(255,255,255,.07);border-radius:14px;padding:6px 12px;min-width:80px}
+.sqsc b{font-size:12px}
+.sqbr{display:flex;gap:10px;align-items:stretch}
+.sqbn1{width:34px;flex:none;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;background:rgba(255,255,255,.1);border-radius:12px}
+.sqbr.live .sqbn1{background:#d9545a}
+.sqbr.next .sqbn1{background:rgba(255,211,90,.2);color:#ffd35a}
+.sqbrb{flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.sqbr.live .sqbrb{border-color:#ff8a94;box-shadow:0 0 18px rgba(217,84,90,.3)}
+.sqbr.empty .sqbrb{border-style:dashed;justify-content:center}
+.sqbm{display:flex;gap:8px;align-items:center;min-width:0}
+.sqbmb{width:54px;height:36px;flex:none;border-radius:9px;background-size:cover;background-position:center}
+.sqbmi{min-width:0}
+.sqbmi b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sqbmi small{font-size:11px;opacity:.8;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.sqbmi .sqdn,.sqpl2i .sqdn{background:rgba(255,255,255,.14);border-radius:99px;padding:0 7px;font-size:10px}
+.sqbmi .sqsr,.sqpl2i .sqsr{color:var(--c);font-size:10px}
+.sqbsc{display:flex;gap:6px;flex-wrap:wrap}
+.sqbsc span{flex:1;min-width:90px;background:rgba(255,255,255,.07);border-radius:10px;padding:4px 8px;display:flex;flex-direction:column;font-size:11px}
+.sqbsc span.w{background:rgba(255,211,90,.2);box-shadow:inset 0 0 0 1px rgba(255,211,90,.5)}
+.sqbsc i{font-style:normal;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sqbsc b{font-size:14px;font-variant-numeric:tabular-nums}
+.sqbsc em{font-size:9px;color:#ff8a8a;font-style:normal}
+.sqbw{font-size:12px;font-weight:900;letter-spacing:.06em;opacity:.9}
+.sqbw.lv{color:#ff8a94;animation:sqpul 1.2s ease-in-out infinite}
+.sqmbar{display:flex;gap:6px;flex-wrap:wrap}
+.sqsrch{display:flex;gap:6px}
+.sqsrch input{padding:9px 12px;font-size:14px;border-radius:12px}
+.sqres1{background:rgba(255,255,255,.06);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:5px}
+.sqres1 b{font-size:13px}.sqres1 small{font-size:11px;opacity:.7}
+.sqchips{display:flex;gap:5px;flex-wrap:wrap}
+.sqchip{border:0;border-radius:99px;padding:4px 10px;font:800 11px system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.14);cursor:pointer}
+.sqchip.on,.sqchip:disabled{background:rgba(109,255,176,.25);color:#6dffb0;cursor:default}
+.sqpool{display:flex;flex-direction:column;gap:8px}
+.sqpl2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px}
+.sqpl2.cur{border-color:#ffd35a}
+.sqpl2.banned{opacity:.55}.sqpl2.banned b{text-decoration:line-through}
+.sqpl2b{width:64px;height:44px;flex:none;border-radius:9px;background-size:cover;background-position:center}
+.sqpl2i{flex:1;min-width:120px}
+.sqpl2i b{display:block;font-size:13px}
+.sqpl2i small{font-size:11px;opacity:.8;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.sqtgs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:2px}
+.sqtg{font-size:9px;font-weight:900;letter-spacing:.08em;border-radius:99px;padding:1px 8px;background:rgba(255,255,255,.16)}
+.sqtg.ban{background:#d9545a}.sqtg.lv{background:#d9545a}.sqtg.lk{background:rgba(255,211,90,.25);color:#ffd35a}.sqtg.pl{background:rgba(109,255,176,.2);color:#6dffb0}
+.sqpa2{display:flex;gap:5px;flex:none}
+.sqbanw{width:100%;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sqbanw small{opacity:.7;font-size:11px}
+.sqrser{font-size:12px;letter-spacing:.1em;opacity:.9;margin-top:2px}.sqrser b{color:#ffd35a;font-size:15px}
 
 </style></head><body><div id="iv"><div id="ivb"><video id="ivv" preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" preload="auto" playsinline webkit-playsinline disablepictureinpicture></video><div id="ivl"><div id="ivt"><i id="ivf"></i></div><div id="ivp">0%</div></div></div><div id="ivh">&#128263; tap for sound</div></div><div id="wn"><div class="wi">⚠</div><h2>WARNING</h2><p>This game has <b>flashing lights</b>, pulsing glows and fast-moving visuals. They can trigger <b>seizures</b> in people with photosensitive epilepsy, and may cause <b>eye strain, headaches, dizziness or eye twitching</b>.</p><p>If you have ever had a seizure, ask a doctor before playing. If you feel unwell at any point, stop playing right away. You can calm the effects down in Settings (Effect intensity).</p><button class="b" id="wk" disabled>Continue</button></div>
 <canvas id="c"></canvas><div id="mpb" onclick="mpc(0)"></div><div id="mp"></div><div id="vq"><div class="r"><b style="letter-spacing:.2em;flex:1">VOLUME</b><button class="b" onclick="vqClose()">Done</button></div><div>Music <span class="vmv"></span></div><input type="range" class="vmr" min="0" max="100" step="1" oninput="volIn('m',this.value)" onchange="volEnd('m')"><div>Effects <span class="vev"></span></div><input type="range" class="ver" min="0" max="100" step="1" oninput="volIn('e',this.value)" onchange="volEnd('e')"></div>
@@ -2830,12 +2916,12 @@ setInterval(emChk,1500);
 /* ===================== MUTAP SCRIM SPECTATOR (a separate app, built from the same code) =====================
    Everything here starts with "sq" / "SQ". The game's own screens are never shown: the app has its own
    login, join (room code + room password), lobby, live match and round results screens. */
-const SQV='1.0';
-const SQ={v:'',cards:new Map(),lc:new Map(),raf:0,foc:null,dl:{},cd:{},ld:{},res:null,mv:0,late:0,joining:0,ref:1,dd:0,ldr:null,mk:'',bg:'',lh:'',t4:0,rt:0,pw:'',wl:''};
+const SQV='1.1';
+const SQ={v:'',cards:new Map(),lc:new Map(),raf:0,foc:null,dl:{},cd:{},ld:{},res:null,mv:0,late:0,joining:0,ref:1,dd:0,ldr:null,mk:'',bg:'',lh:'',t4:0,rt:0,pw:'',wl:'',q:0,qa:0,lt:0,gt:0,fa:0,fn:0,sq:null,bk:0,bs:{q:'',items:[],busy:0,open:0},bf:-1,fw:0};
 const SQC=['#5ab0ff','#ff6a88','#6dffb0','#ffd35a','#b58cff','#ff9f5a','#5affea','#ff7bd8'];
 const sqE=v=>esc(String(v==null?'':v));
 const sqN=v=>Math.round(+v||0).toLocaleString('en-US');
-const sqCfg=()=>S.sq40||(S.sq40={d:'bar',code:''});
+const sqCfg=()=>S.sq40||(S.sq40={d:'bar',code:'',pf:'auto'});
 const sqSr=sr=>{sr=+sr||0;return sr<2?'#5ab0ff':sr<3?'#6dffb0':sr<4?'#ffe36a':sr<5?'#ffa04a':sr<6?'#ff5d6c':'#b58cff'};
 const sqCol=(f,lead)=>lead?'#ffd35a':'hsl('+Math.round(Math.max(0,Math.min(1,f))*130)+',85%,58%)';
 const sqBase=()=>OLS.wb||OLS.base||'';
@@ -2849,8 +2935,9 @@ function sqView(k,html,cls){SQ.v=k;const v=$('#sqv');v.className=cls||'';v.inner
 function sqBoot(){IV=1;mode='sq';try{tstop()}catch(e){}
  document.querySelectorAll('.s,.pn,#hud').forEach(e=>e.classList.remove('on'));
  const c=$('#c');if(c)c.style.visibility='hidden';
- sqRoot();addEventListener('resize',()=>{sqLayout()});SQ.raf=requestAnimationFrame(sqLoop);
- if(olIn())sqCheck();else sqLogin()}
+ sqRoot();sqCls();addEventListener('resize',()=>{sqLayout()});SQ.raf=requestAnimationFrame(sqLoop);
+ addEventListener('visibilitychange',()=>{if(!document.hidden)sqFoldBack()});
+ if(olIn())sqCheck();else sqLogin();setTimeout(sqFirst,900)}
 /* the game's own home screens and update prompts are not part of this app */
 function menu(){sqHome()}function olOpen(){sqHome()}function muLobby(){}function muEnter(){}function updCheck(){}function mus(){try{if(TH)tstop()}catch(e){}}
 function sqHome(){if(SQ.v=='room')return;olIn()?sqJoin():sqLogin()}
@@ -2866,6 +2953,7 @@ function sqLogin(msg){sqView('login',`<div class="sqc sqcard"><div class="sqlogo
  <input id="sqn" placeholder="Name or email" autocomplete="username" autocapitalize="off" spellcheck="false">
  <input id="sqp" type="password" placeholder="Password" autocomplete="current-password">
  <button class="sqb pr big" id="sqgo" onclick="sqLoginGo()">Log in</button>
+ <button class="sqb sm" onclick="sqSetOpen()">⚙ Settings</button>
  <p class="sqmini">Use your Mutap: Saga account. To create an account or reset a password, visit <a href="https://mutapsagamstk.freesrv.com/" target="_blank" rel="noopener">mutapsagamstk.freesrv.com</a></p><div class="sqver">v${SQV}</div></div>`,'sqcen');
  const f=e=>{if(e.key=='Enter')sqLoginGo()};$('#sqn').onkeydown=f;$('#sqp').onkeydown=f}
 async function sqLoginGo(){const n=$('#sqn').value.trim(),p=$('#sqp').value;if(!n||!p)return toast('Type your name (or email) and your password');
@@ -2877,13 +2965,15 @@ async function sqLoginGo(){const n=$('#sqn').value.trim(),p=$('#sqp').value;if(!
 function sqLogout(){try{muClose()}catch(e){}S.on.t='';S.on.me=null;sv();sqLogin()}
 
 /* ---------- join: room code + room password ---------- */
-function sqJoin(msg){MU.room=null;MU.on=0;SQ.joining=0;SQ.mv=0;SQ.res=null;const me=S.on.me||{};
- sqView('join',`<div class="sqtb"><div class="sqme">${olAv(me,'sqav')}<div><b>${sqE(me.name||S.nm)}</b><small>${me.tp!=null?'TP '+(+me.tp).toFixed(2):'Logged in'}</small></div></div><button class="sqb sm" onclick="sqLogout()">Log out</button></div>
- <div class="sqc sqcard sqjoin"><div class="sqlogo sm">${SQLOGO}</div><h1>Join a scrim</h1><p class="sqsub">Type the room code and the room password. The Master of Scrimmage (the host of the room in Mutap: Saga) gives you both.</p>
+function sqJoin(msg){MU.room=null;MU.on=0;SQ.joining=0;SQ.mv=0;SQ.res=null;SQ.sq=null;const me=S.on.me||{};
+ sqView('join',`<div class="sqtb"><div class="sqme">${olAv(me,'sqav')}<div><b>${sqE(me.name||S.nm)}</b><small>${me.tp!=null?'TP '+(+me.tp).toFixed(2):'Logged in'}</small></div></div><div class="sqrg"><button class="sqb sm" onclick="sqSetOpen()">⚙ Settings</button><button class="sqb sm" onclick="sqLogout()">Log out</button></div></div>
+ <div class="sqc sqcard sqjoin"><div class="sqlogo sm">${SQLOGO}</div><h1>Join a scrim</h1><p class="sqsub">Type the room code and the room password. The Master of Scrimmage (the host of the room) gives you both.</p>
  ${msg?`<div class="sqmsg">${sqE(msg)}</div>`:''}
+ ${sqFoldAsk()?`<div class="sqnote"><b>Save maps in a folder</b><small>Then every map is downloaded only once, and Mutap: Saga's maps are found by the app.</small><div class="sqrow"><button class="sqb pr sm" onclick="sqFold('setup')">Set up</button><button class="sqb sm" onclick="sqFoldLater()">Later</button></div></div>`:''}
  <label>Room code</label><input id="sqjc" maxlength="8" placeholder="ABCD" autocapitalize="characters" autocomplete="off" spellcheck="false" value="${sqE(sqCfg().code||'')}">
  <label>Room password</label><input id="sqjp" type="password" maxlength="40" placeholder="Password" autocomplete="off">
  <button id="sqjb" class="sqb pr big" onclick="sqJoinGo()">Join and watch</button>
+ <button class="sqb big" onclick="sqHostView()">Host a scrim (Master of Scrimmage)</button>
  <p class="sqmini">Only rooms that have a password can be watched.</p></div>`,'sqcen');
  const f=e=>{if(e.key=='Enter')sqJoinGo()};$('#sqjc').onkeydown=f;$('#sqjp').onkeydown=f;
  $('#sqjc').oninput=e=>{e.target.value=e.target.value.toUpperCase()}}
@@ -2906,14 +2996,15 @@ function muMsg(m){switch(m.t){
  case'skipgo':{const d=Math.max(0,m.at-svNow());setTimeout(()=>spSkip(m),d);break}
  case'scores':MU.sc=m.s;spScores();break;
  case'results':spResults(m);break;
+ case'sq':SQ.sq=m.sq;sqBkUp();if(SQ.v=='room')sqLobbyUp();break;
  case'ev':spEvents(m);break;
- case'err':{SQ.joining=0;clearTimeout(SQ.jt);sqJoinBtn(1);toast(m.m,5000);
+ case'err':{SQ.joining=0;clearTimeout(SQ.jt);sqJoinBtn(1);{const hb=$('#sqhb');if(hb){hb.disabled=false;hb.textContent='Create the room'}}toast(m.m,5000);
   if(SQ.v=='join'&&/password/i.test(m.m||'')){const i=$('#sqjp');if(i){i.classList.add('sqshake');setTimeout(()=>i.classList.remove('sqshake'),500);i.select()}}
   if(m.fatal){MU.on=0;MU.room=null;if(/log in again/i.test(m.m||'')){S.on.t='';S.on.me=null;sv();sqLogin(m.m)}else sqJoin(m.m)}break}
  default:break}}
 function muLost(){MU.rcb=0;muStat('');if(SQ.v=='room')sqLeft({lost:1})}
 function muGone(){if(SQ.v=='room')sqLeft({gone:1})}
-function sqLeft(m){MU.room=null;MU.on=0;SPE.live=0;SPE.res=null;sqMusicOff();SQ.mv=0;SQ.res=null;SQ.cards.clear();SQ.lc.clear();SQ.lh='';
+function sqLeft(m){SQ.sq=null;SQ.bk=0;{const k=$('#sqbkp');if(k)k.classList.remove('on')}MU.room=null;MU.on=0;SPE.live=0;SPE.res=null;sqMusicOff();SQ.mv=0;SQ.res=null;SQ.cards.clear();SQ.lc.clear();SQ.lh='';
  const msg=m.closed?'The room was closed':m.kicked||m.t=='kicked'?'You were removed from the room':m.lost?'The connection was lost':m.gone?'The room is not there any more':'';
  if(SQ.v=='room'||SQ.v=='join')sqJoin(msg)}
 function sqLeave(){try{muSend({t:'leave'})}catch(e){}setTimeout(()=>{if(SQ.v=='room')sqLeft({})},700)}
@@ -2926,11 +3017,11 @@ function sqSync(first){const r=MU.room;if(!r)return;
  if(SQ.mv&&!SPE.live&&!SQ.res&&r.state=='lobby')sqBack();
  sqLobbyUp();if(SQ.mv)sqCardsRefresh()}
 function sqRoomOpen(){SQ.mv=0;SQ.lc.clear();SQ.lh='';SQ.bg='';
- sqView('room',`<div id="sqrt"><button class="sqb sm" onclick="sqLeave()">‹ Leave</button><div id="sqrc"></div><div class="sqrg"><button class="sqb sm" id="sqdm" onclick="sqDisp()"></button><button class="sqb sm" id="sqfs" onclick="sqFs()">⛶</button></div></div>
+ sqView('room',`<div id="sqrt"><button class="sqb sm" onclick="sqLeave()">‹ Leave</button><div id="sqrc"></div><div class="sqrg"><button class="sqb sm" id="sqbk" onclick="sqBracket()">Bracket</button><button class="sqb sm" id="sqpq" onclick="sqPerfCycle()"></button><button class="sqb sm" id="sqdm" onclick="sqDisp()"></button><button class="sqb sm" id="sqfs" onclick="sqFs()">⛶</button></div></div>
  <div id="sqlob"><div class="sqlbg" id="sqlbg"></div><div class="sqlin"><div id="sqlh"></div><div class="sqpls"><div id="sqlp" class="sqpl"></div><div id="sqle" class="sqempty">Waiting for players to join the room…</div></div><div class="sqlb"><div id="sqlst" class="sqstat"></div><div id="sqlm"></div></div></div></div>
- <div id="sqmat"></div><div id="sqres"></div>`,'sqroom');
- $('#sqv').dataset.s='l';$('#sqfs').style.display=document.documentElement.requestFullscreen&&!window.MutapNative&&!/Android/i.test(navigator.userAgent)?'':'none';sqDispSet()}
-function sqShow(){const v=$('#sqv');if(v)v.dataset.s=SQ.mv?'m':'l';sqLayout()}
+ <div id="sqmat"></div><div id="sqres"></div><div id="sqbkp"></div>`,'sqroom');
+ $('#sqv').dataset.s='l';$('#sqfs').style.display=document.documentElement.requestFullscreen&&!window.MutapNative&&!/Android/i.test(navigator.userAgent)?'':'none';sqDispSet();sqPerfLabel();sqBkShell()}
+function sqShow(){const v=$('#sqv');if(v)v.dataset.s=SQ.mv?'m':'l';sqCls();sqLayout()}
 function sqFs(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}}
 function sqFade(cb){const f=$('#sqfd');if(!f){cb();return}f.classList.add('on');setTimeout(()=>{try{cb()}catch(e){console.error(e)}setTimeout(()=>f.classList.remove('on'),140)},480)}
 
@@ -2948,7 +3039,7 @@ function sqEnsure(){const mp=MU.room&&MU.room.map;if(!mp)return;
  olDl(mp.id,null).then(done).catch(done)}
 function sqRetry(){SQ.rt=1;sqEnsure();sqLobbyUp()}
 function sqMapCap(mp,cls){
- if(!mp)return`<div class="sqmc empty ${cls||''}"><div class="sqmi"><div class="sqmn">No map locked in yet</div><div class="sqms">The Master of Scrimmage picks the map in Mutap: Saga</div></div></div>`;
+ if(!mp)return`<div class="sqmc empty ${cls||''}"><div class="sqmi"><div class="sqmn">No map locked in yet</div><div class="sqms">${sqMos()?'Open the Bracket and lock in a map from the pool':'The Master of Scrimmage locks in the next map'}</div></div></div>`;
  const st=muLocal(mp)?['ok','map ready']:SQ.dl[mp.id]=='fail'?['bad','download failed: tap to retry']:['busy','downloading map…'];
  return`<div class="sqmc ${cls||''}" ${st[0]=='bad'?'onclick="sqRetry()"':''}><div class="sqmb" style="background-image:url('${sqE(sqBgUrl(mp))}'),linear-gradient(135deg,#4a2a8c,#d9545a)"></div><div class="sqmi"><div class="sqmn">${sqE(mp.name)}</div><div class="sqms">${sqE(mp.art||'')}${mp.art?' · ':''}mapped by <b>${sqE(mp.by||'?')}</b></div>
  <div class="sqmx"><span class="sqdn">${sqE(mp.dn)}</span><span class="sqsr" style="--c:${sqSr(mp.sr)}">★ ${(+mp.sr||0).toFixed(2)}</span><span>${sqLen(mp.len)}</span><span>${+mp.n||0} notes</span><span class="sqdl ${st[0]}">${st[1]}</span></div></div></div>`}
@@ -2959,8 +3050,8 @@ function sqBg(mp){const u=mp&&mp.id?sqBgUrl(mp):'';if(u===SQ.bg)return;SQ.bg=u;c
 /* lobby */
 function sqLobbyUp(){const r=MU.room;if(!r||SQ.v!='room')return;
  const host=r.p.find(p=>p.h),watch=r.p.filter(p=>p.sp).length,md=r.mods&&(r.mods.k&&r.mods.k.length||+r.mods.sp>1&&+r.mods.sp!==1)?mlb(muMk(r.mods)):'';
- const hk=JSON.stringify([r.name,r.code,host&&host.n,watch,md,r.free]);
- if(hk!==SQ.lh){SQ.lh=hk;const h=$('#sqlh');if(h)h.innerHTML=`<div class="sqcap"><div class="sqcn">${sqE(r.name)}</div><div class="sqcs"><span>ROOM <b>${sqE(r.code)}</b></span><span>MASTER OF SCRIMMAGE <b>${sqE(host?host.n:'?')}</b></span><span><b>${watch}</b> watching</span>${md?`<span class="sqmod">${sqE(md)}</span>`:''}${r.free?'<span class="sqmod">FREE MODS</span>':''}</div></div>`;
+ const q=SQ.sq,rn=q?q.rounds.length+1:0,mos=sqMos(),hk=JSON.stringify([r.name,r.code,host&&host.n,watch,md,r.free,rn,mos]);
+ if(hk!==SQ.lh){SQ.lh=hk;const h=$('#sqlh');if(h)h.innerHTML=`<div class="sqcap"><div class="sqcn">${sqE(r.name)}</div><div class="sqcs"><span>ROOM <b>${sqE(r.code)}</b></span><span>MASTER OF SCRIMMAGE <b>${sqE(host?host.n:'?')}</b></span><span><b>${watch}</b> watching</span>${mos&&SQ.pw?`<span>PASSWORD <b>${sqE(SQ.pw)}</b></span>`:''}${rn>1||q&&q.pool.length?`<span>ROUND <b>${rn}</b></span>`:''}${md?`<span class="sqmod">${sqE(md)}</span>`:''}${r.free?'<span class="sqmod">FREE MODS</span>':''}</div></div>`;
   const c=$('#sqrc');if(c)c.innerHTML=`<span>${sqE(r.name)}</span><b>${sqE(r.code)}</b>`}
  const mp=r.map,g=$('#sqlp');if(!g)return;const pls=r.p.filter(p=>!p.sp).sort((a,b)=>(b.h?1:0)-(a.h?1:0)),seen=new Set();
  pls.forEach((p,i)=>{seen.add(p.u);let el=SQ.lc.get(p.u);
@@ -2977,17 +3068,17 @@ function sqLobbyUp(){const r=MU.room;if(!r||SQ.v!='room')return;
  g.dataset.n=pls.length;const em=$('#sqle');if(em)em.style.display=pls.length?'none':'';
  let t,need=0;
  if(r.state=='play'&&!SPE.live)t='A round is in progress. Syncing…';
- else if(!mp)t='Waiting for the Master of Scrimmage to lock in a map';
- else{need=pls.filter(p=>p.h?!p.hs:!(p.rd&&p.hs)).length;t=need?'Waiting for all players to be ready':'Everyone is ready. Waiting for the Master of Scrimmage to start'}
- const sk=t+'|'+(pls.length-need)+'/'+pls.length;
- if(sk!==SQ.wl){SQ.wl=sk;const s=$('#sqlst');if(s)s.innerHTML=`<span class="sqdots"><i></i><i></i><i></i></span><span>${sqE(t)}</span>${mp&&r.state!='play'&&pls.length?`<b>${pls.length-need}/${pls.length}</b>`:''}`}
+ else if(!mp)t=sqMos()?'Open the Bracket and lock in a map':'Waiting for the Master of Scrimmage to lock in a map';
+ else{need=pls.filter(p=>p.h?!p.hs:!(p.rd&&p.hs)).length;t=need?'Waiting for all players to be ready':sqMos()?'Everyone is ready. Press Start round':'Everyone is ready. Waiting for the Master of Scrimmage to start'}
+ const sk=t+'|'+(pls.length-need)+'/'+pls.length+'|'+sqMos()+'|'+(mp&&mp.id)+'|'+r.state+'|'+(need?1:0);
+ if(sk!==SQ.wl){SQ.wl=sk;const s=$('#sqlst');if(s)s.innerHTML=`<span class="sqdots"><i></i><i></i><i></i></span><span>${sqE(t)}</span>${mp&&r.state!='play'&&pls.length?`<b>${pls.length-need}/${pls.length}</b>`:''}${sqMos()&&mp&&r.state=='lobby'&&pls.length?`<button class="sqb pr sm" onclick="sqStart()">▶ Start round</button>`:''}`}
  const mk=JSON.stringify([mp&&[mp.id,mp.name,mp.dn,mp.sr,mp.by,mp.len,mp.n],mp&&SQ.dl[mp.id],mp&&!!muLocal(mp)]);
  if(mk!==SQ.mkk){SQ.mkk=mk;const m=$('#sqlm');if(m)m.innerHTML=sqMapCap(mp,'big');sqBg(mp)}}
 
 /* ---------- the match ---------- */
 function spStart(m){SPE.at=m.at;SPE.map=m.map;SPE.smods=m.mods||{};MU.at=m.at;MU.map=m.map;MU.smods=SPE.smods;MU.sc=[];SPE.sc={};SPE.ev={};SPE.sims.clear();SPE.res=null;SPE.lead=null;SPE.live=1;
  SPE.pl=(MU.room?MU.room.p:[]).filter(p=>SPE.smods[p.u]).map(p=>({u:p.u,n:p.n,cc:p.cc}));MU.pk=undefined;spv();SPE.mu=0;
- SQ.late=!!m.late;SQ.mk='';if(SQ.v!='room')sqRoomOpen();
+ SQ.late=!!m.late;SQ.mk='';if(SQ.v!='room')sqRoomOpen();sqPerfInit();
  const r=$('#sqres');if(r){r.className='';r.innerHTML=''}SQ.res=null;
  sqFade(()=>{SQ.mv=1;sqMatchBuild();sqShow()})}
 function spSkip(m){if(!SPE.live)return;const rt0=(m.at-SPE.at)/1000;if(m.tg-rt0<.5)return;SPE.at=m.at-m.tg*1000;SQ.mk='';spv();sqMusic()}
@@ -3001,10 +3092,10 @@ function sqMatchBuild(){const r=MU.room,pl=SPE.pl,n=pl.length,el=$('#sqmat');if(
  const g=$('#sqgrid');
  pl.forEach((p,i)=>{const e=document.createElement('div');e.className='sqpv sqnew';e.style.setProperty('--pc',SQC[i%8]);e.style.animationDelay=(i*90)+'ms';
   e.innerHTML=`<div class="sqph">${sqAv(p.u,p.n)}<div class="sqpt"><div class="sqpnm"><b>${sqE(p.n)}</b>${olFl(p.cc)}<span class="sqmd"></span></div><div class="sqpm"><span class="sqrk">#–</span><span class="sqtp">– TP</span></div></div><div class="sqps"><b class="sqpn2">0</b><small class="sqpac">100.00%</small></div><i class="sqau">🔊</i></div>
-  <div class="sqpf"><canvas></canvas><svg class="sqol" viewBox="0 0 100 100" preserveAspectRatio="none"><rect class="sqot" x="1" y="1" width="98" height="98" rx="3.5" vector-effect="non-scaling-stroke"/><rect class="sqof" x="1" y="1" width="98" height="98" rx="3.5" pathLength="100" vector-effect="non-scaling-stroke"/></svg><div class="sqpo"></div><div class="sqlf">▲ LEADING</div></div>
-  <div class="sqbp"><div class="sqbt"><i></i></div><div class="sqbi"><b class="sqbn">0</b><small class="sqbd"></small></div></div>`;
+  <div class="sqpf"><canvas></canvas><div class="sqol"><i class="sqot"></i><i class="sqof"></i></div><div class="sqpo"></div><div class="sqlf">▲ LEADING</div></div>
+  <div class="sqbp"><div class="sqhb"><i></i></div><div class="sqbi"><b class="sqbn">0</b><small class="sqbd"></small></div></div>`;
   g.appendChild(e);setTimeout(()=>e.classList.remove('sqnew'),1100+i*90);
-  const c={u:p.u,p,i,el:e,cv:e.querySelector('canvas'),po:e.querySelector('.sqpo'),ol:e.querySelector('.sqof'),bar:e.querySelector('.sqbt i'),bn:e.querySelector('.sqbn'),bd:e.querySelector('.sqbd'),pn:e.querySelector('.sqpn2'),ac:e.querySelector('.sqpac'),lf:e.querySelector('.sqlf'),rk:e.querySelector('.sqrk'),tp:e.querySelector('.sqtp'),md:e.querySelector('.sqmd'),ds:0,last:0,ok:'?'};
+  const c={u:p.u,p,i,el:e,cv:e.querySelector('canvas'),po:e.querySelector('.sqpo'),ol:e.querySelector('.sqof'),bar:e.querySelector('.sqhb i'),bn:e.querySelector('.sqbn'),bd:e.querySelector('.sqbd'),pn:e.querySelector('.sqpn2'),ac:e.querySelector('.sqpac'),lf:e.querySelector('.sqlf'),rk:e.querySelector('.sqrk'),tp:e.querySelector('.sqtp'),md:e.querySelector('.sqmd'),ds:0,last:0,ok:'?'};
   c.md.textContent=mlb(muMk(SPE.smods[p.u]));if(!c.md.textContent)c.md.style.display='none';
   e.querySelector('.sqpf').onclick=()=>sqFocus(p.u);
   SQ.cards.set(p.u,c);sqLoad(p)});
@@ -3015,14 +3106,14 @@ function sqMatchBuild(){const r=MU.room,pl=SPE.pl,n=pl.length,el=$('#sqmat');if(
  sqMusic()}
 function sqCardsRefresh(){for(const c of SQ.cards.values()){const d=SQ.cd[c.u];if(!d)continue;c.rk.textContent=d.rank&&d.rank.tp?'#'+d.rank.tp:'#–';c.tp.textContent=d.tp==null?'– TP':(+d.tp).toFixed(2)+' TP'}}
 function sqFocus(u){if(SQ.foc===u)return;SQ.foc=u;SQ.mk='';sqMusicOff();sqMusic()}
-function sqDispSet(){const d=sqCfg().d||'bar',b=$('#sqdm');if(b)b.textContent='Score: '+({bar:'Bars',out:'Outline',both:'Both'}[d]);const m=$('#sqmat');if(m)m.dataset.d=d}
+function sqDispSet(){const d=sqCfg().d||'bar',b=$('#sqdm');if(b)b.textContent='Score: '+({bar:'Bar',out:'Outline',both:'Both'}[d]);const m=$('#sqmat');if(m)m.dataset.d=d}
 function sqDisp(){const c=sqCfg(),o=['bar','out','both'];c.d=o[(o.indexOf(c.d)+1)%3];sv();sqDispSet();sqLayout()}
 function sqLayout(){const g=$('#sqgrid');if(!g||!SQ.cards.size||!W||!H||!g.clientWidth)return;
  const n=SQ.cards.size,asp=W/H,gap=n>4?10:14,f=[...SQ.cards.values()][0],h1=f.el.querySelector('.sqph').offsetHeight,bp=f.el.querySelector('.sqbp'),
   ex=h1+(bp.offsetParent?bp.offsetHeight:0)+16,aw=g.clientWidth-6,ah=g.clientHeight-6;let best=null;
  for(let c=1;c<=Math.min(n,4);c++){const rows=Math.ceil(n/c),w=Math.min((aw-(c-1)*gap)/c,((ah-(rows-1)*gap)/rows-ex)*asp);if(!best||w>best.w)best={c,w}}
  const w=Math.max(150,Math.floor(best.w));g.style.gridTemplateColumns=`repeat(${best.c},${w}px)`;g.style.gap=gap+'px';
- for(const c of SQ.cards.values()){const bw=Math.min(720,Math.round(w*Math.min(devicePixelRatio||1,1.5)));c.cv.style.aspectRatio=W+'/'+H;if(c.cv.width!=bw){c.cv.width=bw;c.cv.height=Math.max(1,Math.round(bw*H/W))}}}
+ for(const c of SQ.cards.values()){const bw=Math.min(SQCAP[SQ.q],Math.round(w*Math.min(devicePixelRatio||1,SQDPR[SQ.q])));c.cv.style.aspectRatio=W+'/'+H;if(c.cv.width!=bw){c.cv.width=bw;c.cv.height=Math.max(1,Math.round(bw*H/W))}}}
 
 /* what each POV says while it cannot show the play yet */
 function sqOvKey(c){if(!SPE.live)return'';if(SQ.late)return'late';const lm=SPE.map&&muLocal(SPE.map);if(!lm)return SQ.dl[SPE.map.id]=='fail'?'dlf':'dl';
@@ -3031,8 +3122,17 @@ function sqOvKey(c){if(!SPE.live)return'';if(SQ.late)return'late';const lm=SPE.m
 const SQOV={late:'<b>Joined during the song</b><small>The live view comes back with the next round</small>',dl:'<div class="sqring"></div><b>Downloading the map…</b>',dlf:'<b>Could not download the map</b><small>Tap to try again</small>',left:'<b>Left the match</b>',bad:'<b>Live view is not available</b><small>The scores still update</small>',fin:'<b>FINISHED</b>'};
 function sqOv(c,k){if(c.ok===k)return;c.ok=k;const o=c.po;if(!k||k=='load'){o.className='sqpo';o.innerHTML='';return}o.className='sqpo on '+k;o.innerHTML=SQOV[k]||''}
 
+const SQGAP=[0,33,40,50],SQCAP=[720,560,420,320],SQDPR=[1.5,1,1,1];
+function sqCls(){const r=$('#sqr');if(!r)return;r.classList.remove('q0','q1','q2','q3');r.classList.add('q'+SQ.q);r.classList.toggle('inm',!!SQ.mv)}
+function sqQ(l){l=Math.max(0,Math.min(3,l|0));if(SQ.q===l)return;SQ.q=l;sqCls();sqLayout();sqPerfLabel()}
+function sqPerfInit(){const pf=sqCfg().pf||'auto';SQ.fa=0;SQ.fn=0;SQ.gt=0;sqQ(pf=='low'?2:pf=='high'?0:SQ.qa);sqCls()}
+function sqPerfLabel(){const b=$('#sqpq');if(b){const pf=sqCfg().pf||'auto';b.textContent='Quality: '+({auto:'Auto',low:'Fast',high:'Best'}[pf]||'Auto')}}
+function sqPerfCycle(){const c=sqCfg(),o=['auto','low','high'];c.pf=o[(o.indexOf(c.pf||'auto')+1)%3];sv();SQ.qa=0;sqPerfInit();sqPerfLabel();toast('Quality: '+({auto:'Auto: lowers itself if the app lags',low:'Fast: smoother, less detail',high:'Best: full detail'}[c.pf]),2200)}
+/* if the screen cannot keep up, the app lowers the picture detail and the frame rate by itself (Auto) */
+function sqGov(t){if(SQ.lt){const d=t-SQ.lt;if(d<250){SQ.fa+=d;SQ.fn++}}SQ.lt=t;if(t-SQ.gt<1500)return;SQ.gt=t;
+ if((sqCfg().pf||'auto')=='auto'&&SPE.live&&SQ.fn>=5&&SQ.q<3&&spRt()>0&&SQ.fa/SQ.fn>27){SQ.qa=SQ.q+1;sqQ(SQ.q+1)}SQ.fa=0;SQ.fn=0}
 function sqLoop(t){SQ.raf=requestAnimationFrame(sqLoop);if(SQ.v!='room'||!SQ.mv)return;
- const n=SQ.cards.size,gap=n>4?40:n>2?30:16;
+ const n=SQ.cards.size,gap=Math.max(n>4?40:n>2?30:16,SQGAP[SQ.q]);sqGov(t);
  if(t-SQ.t4>250){SQ.t4=t;sqTick()}
  if(SPE.live||SPE.res){for(const c of SQ.cards.values()){const dt=t-c.last;if(dt<gap)continue;c.last=t;const k=SPE.live?sqOvKey(c):c.ok;sqOv(c,k);if((k===''||k==='fin')&&SPE.live){const s=spSim(c.p);if(s)spDraw(s,c.cv,dt)}}}
  sqBars()}
@@ -3044,14 +3144,14 @@ function sqBars(){const SC_=SPE.sc||{};let ref=1,lead=null,ls=0;
  for(const u in SC_){const s=SC_[u],p=s.f?1:Math.max(.1,s.p||0);ref=Math.max(ref,(s.sc||0)/p);if((s.sc||0)>ls){ls=s.sc;lead=u}}
  SQ.ref+=(ref-SQ.ref)*.08;const ra=Math.max(1,SQ.ref),show=SPE.live||SPE.res;
  for(const c of SQ.cards.values()){const s=SC_[c.u]||{},tg=s.sc||0;c.ds+=(tg-c.ds)*.25;if(Math.abs(tg-c.ds)<.5)c.ds=tg;
-  const f=Math.min(1,c.ds/ra),isL=lead===c.u&&ls>0&&show,col=sqCol(f,isL),pc=sqN(c.ds);
-  c.bar.style.height=(f*100).toFixed(2)+'%';c.bar.style.setProperty('--bc',col);
-  c.ol.style.strokeDasharray=(f*100).toFixed(2)+' 100';c.ol.style.stroke=col;
+  const f=Math.min(1,c.ds/ra),isL=lead===c.u&&ls>0&&show,col=sqCol(Math.round(f*20)/20,isL),pc=sqN(c.ds);
+  const fq=Math.round(f*1000);if(c.fq!==fq){c.fq=fq;const x=(fq/1000).toFixed(3);c.bar.style.transform='scaleX('+x+')';c.ol.style.clipPath='inset(0 '+((1-fq/1000)*100).toFixed(1)+'% 0 0)'}
+  if(c.col!==col){c.col=col;c.bar.style.background=col;c.bar.style.boxShadow='0 0 12px '+col;c.ol.style.borderColor=col}
   if(c.pc!==pc){c.pc=pc;c.pn.textContent=pc;c.bn.textContent=pc}
   const ac=((s.acc==null?100:s.acc)).toFixed(2)+'%';if(c.ac.textContent!==ac)c.ac.textContent=ac;
   const bd=isL?'LEADING':ls>0?'-'+sqN(ls-c.ds):'';if(c.bd.textContent!==bd)c.bd.textContent=bd;
   if(c.isl!==isL){c.isl=isL;c.lf.classList.toggle('on',isL);c.el.classList.toggle('lead',isL)}
-  c.el.classList.toggle('foc',SQ.foc===c.u)}
+  const fc=SQ.foc===c.u;if(c.fc!==fc){c.fc=fc;c.el.classList.toggle('foc',fc)}}
  const two=SQ.cards.size==2;
  if(two){const pl=SPE.pl;[['sqsa',0],['sqsb',1]].forEach(([k,i])=>{const e=$('#'+k),c=SQ.cards.get(pl[i].u);if(!e||!c)return;const s=SC_[c.u]||{},sc=e.querySelector('.sqbxs'),a=e.querySelector('.sqbxa'),tx=sqN(c.ds);if(sc.textContent!==tx)sc.textContent=tx;const at=(s.acc==null?100:s.acc).toFixed(2)+'%'+(s.c?' · '+s.c+'x':'');if(a.textContent!==at)a.textContent=at;e.classList.toggle('lead',lead===c.u&&ls>0&&show)})}
  const L=Object.values(SC_).sort((a,b)=>b.sc-a.sc),df=$('#sqdf');
@@ -3088,8 +3188,9 @@ function sqResShow(m){const el=$('#sqres');if(!el)return;const R=m.r.slice(),n=R
  const tot=R.reduce((a,x)=>a+Math.max(0,x.sc||0),0),col=x=>{const i=SPE.pl.findIndex(p=>p.u==x.u);return SQC[(i<0?R.indexOf(x):i)%8]};
  let cum=0;const segs=R.map(x=>{const sh=solo?Math.max(0,Math.min(100,x.acc||0)):tot>0?(x.sc||0)/tot*100:100/n;const o={x,sh,off:25-cum,c:col(x)};cum+=sh;return o});
  const d=n>1?R[0].sc-R[1].sc:0;
+ const lq=SQ.sq&&SQ.sq.rounds[SQ.sq.rounds.length-1],rn=lq&&mp&&lq.map.id==mp.id?lq.n:0,tl=rn?sqTally():[],ser=tl.length>1?`<div class="sqrser">SERIES ${tl.map(x=>sqE(x.n)+' <b>'+x.w+'</b>').join(' – ')}</div>`:'';
  el.className='on';
- el.innerHTML=`<canvas id="sqcf"></canvas><div class="sqrbox"><div class="sqrh"><small>ROUND COMPLETE</small><b>${sqE(mp&&mp.name||'')}</b>${mp&&mp.dn?`<span>${sqE(mp.dn)}</span>`:''}</div>
+ el.innerHTML=`<canvas id="sqcf"></canvas><div class="sqrbox"><div class="sqrh"><small>${rn?'ROUND '+rn+' COMPLETE':'ROUND COMPLETE'}</small><b>${sqE(mp&&mp.name||'')}</b>${mp&&mp.dn?`<span>${sqE(mp.dn)}</span>`:''}${ser}</div>
  ${win||solo&&!top.dnf?`<div class="sqwin"><div class="sqwt">${solo?'FINISHED':tie?'DRAW':'WINNER'}</div><div class="sqwn">${solo?sqE(top.n):tie?sqE(R[0].n)+' &amp; '+sqE(R[1].n):sqE(top.n)}</div></div>`:''}
  <div class="sqrm"><div class="sqrl">${R.map((x,i)=>`<div class="sqrr ${i==0&&win&&!tie?'win':''} ${x.dnf?'dnf':''}" style="--pc:${col(x)};animation-delay:${(.2+i*.13).toFixed(2)}s"><span class="sqrk2">${x.rank||i+1}</span>${sqAv(x.u,x.n)}
   <div class="sqrn"><b>${sqE(x.n)}</b>${olFl(x.cc)}${x.dnf?'<em>DNF</em>':''}<small>${sqE(mlb(muMk(x.mods))||'No mods')}</small></div>
@@ -3113,6 +3214,106 @@ function sqConfetti(){const cv=$('#sqcf');if(!cv)return;const x=cv.getContext('2
  const t0=performance.now(),f=t=>{const c2=$('#sqcf');if(!c2||c2!==cv)return;x.clearRect(0,0,cv.width,cv.height);const a=Math.max(0,Math.min(1,1-(t-t0-2600)/1400));
   for(const p of P){p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.vx*=.995;x.save();x.globalAlpha=a;x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}
   if(t-t0<4000)requestAnimationFrame(f);else x.clearRect(0,0,cv.width,cv.height)};requestAnimationFrame(f)}
+
+/* ===================== v1.1: maps folder settings, host a scrim, the bracket ===================== */
+const sqMos=()=>{const r=MU.room,me=S.on&&S.on.me;if(!r||!me)return false;const x=r.p.find(p=>p.u==r.host);return!!(x&&x.ap&&r.host==me.id)};
+const sqAN=()=>window.MutapNative||null,sqDK=()=>window.MutapDesktop||null;
+
+/* maps folder: the same Mutap/Songs folder the game uses. Maps are saved in it and read from it, so each one downloads once */
+function sqFoldAsk(){try{return!!(ST&&ST.sup)&&S.sd==null&&!ST.root}catch(e){return false}}
+function sqFoldLater(){S.sd=0;sv();sqJoin()}
+function sqFirst(){try{if(sqDK()&&sqAN()&&S.sd==null&&!ST.root)stSetup().then(()=>{if(SQ.v=='set')sqSetOpen();else if(SQ.v=='join')sqJoin()}).catch(()=>0)}catch(e){}}
+async function sqFold(a){try{const N=sqAN(),D=sqDK();
+  if(a=='setup'){if(N&&!N.hasAccess()){SQ.fw=1;N.requestAccess();toast('Turn on "Allow access to manage all files", then come back to the app',6000);return}await stSetup()}
+  else if(a=='ask'){SQ.fw=1;if(N)N.requestAccess();return}
+  else if(a=='typed')await stTyped('songs');
+  else if(a=='browse'){const p=await D.chooseFolder(ST.songs&&ST.songs.p);if(!p)return;if(!N.ensure(p))return toast('Could not use that folder');await stSwap('songs',new ND(p),1)}
+  else if(a=='pick')await stPick('songs');
+  else if(a=='scan')await stScan(1);
+  else if(a=='open'){if(D&&ST.songs)D.openFolder(ST.songs.p)}
+ }catch(e){toast('Could not use that folder')}
+ if(SQ.v=='set')sqSetOpen();else if(SQ.v=='join')sqJoin()}
+function sqFoldBack(){if(!SQ.fw)return;const N=sqAN();if(N&&N.hasAccess()){SQ.fw=0;const f=()=>{if(SQ.v=='set')sqSetOpen();else if(SQ.v=='join')sqJoin()};if(!ST.root)stSetup().then(f).catch(()=>0);else f()}}
+
+/* ---------- settings ---------- */
+function sqSetOpen(){sqView('set',sqSetHtml(),'sqcen')}
+function sqSetPf(v){sqCfg().pf=v;sv();SQ.qa=0;sqSetOpen()}
+function sqSetD(v){sqCfg().d=v;sv();sqSetOpen()}
+function sqSetHtml(){const c=sqCfg(),N=sqAN(),D=sqDK(),pf=c.pf||'auto',d=c.d||'bar';let n=0;try{n=new Set(maps.filter(m=>!m.demo).map(m=>sid(m))).size}catch(e){}
+ let fold;
+ if(!ST||!ST.sup)fold='<p class="sqmini">This browser cannot save into a folder. Maps are kept inside the app instead.</p>';
+ else if(N&&!N.hasAccess())fold=`<p class="sqsub">The app needs permission to use the Mutap folder. Turn on "Allow access to manage all files", then come back.</p><button class="sqb pr sm" onclick="sqFold('ask')">Allow file access</button>`;
+ else{let pth='';try{pth=stPath('songs')}catch(e){}const raw=ST.songs&&ST.songs.p||'';
+  fold=`<div class="sqpath">${sqE(pth||'No folder chosen yet')}</div>${N&&!D?`<input id="pthsongs" value="${sqE(raw)}" spellcheck="false" autocapitalize="off" autocomplete="off">`:''}
+  <div class="sqrow">${N&&D?`<button class="sqb sm" onclick="sqFold('browse')">Choose folder…</button><button class="sqb sm" onclick="sqFold('open')">Open</button>`:N?`<button class="sqb sm" onclick="sqFold('typed')">Use this folder</button>`:`<button class="sqb sm" onclick="sqFold('pick')">Choose folder…</button>`}<button class="sqb sm" onclick="sqFold('setup')">${ST.songs?'Use the Mutap folder':'Set up the Mutap folder'}</button><button class="sqb sm" onclick="sqFold('scan')">↻ Rescan</button></div>`}
+ const sg=(k,cur,o)=>`<div class="sqsgb">${o.map(([v,t])=>`<button class="${cur==v?'on':''}" onclick="${k}('${v}')">${t}</button>`).join('')}</div>`;
+ return`<div class="sqtb"><button class="sqb sm" onclick="sqHome()">‹ Back</button><b class="sqtt">Settings</b></div>
+ <div class="sqc sqcard sqjoin"><h2>Maps folder</h2><p class="sqsub"><b>${n}</b> map${n==1?'':'s'} saved. Maps are saved in this folder and read from it, so each one is downloaded only once. Use the same folder as Mutap: Saga and the maps you already have are found.</p>${fold}
+ <h2>Quality</h2><p class="sqsub">If the app lags, pick Fast. Auto lowers the detail by itself when the screen cannot keep up.</p>${sg('sqSetPf',pf,[['auto','Auto'],['low','Fast'],['high','Best']])}
+ <h2>Score display</h2><p class="sqsub">How the score fills during a round. It fills from left to right.</p>${sg('sqSetD',d,[['bar','Bar'],['out','Outline'],['both','Both']])}</div>`}
+
+/* ---------- host a scrim: the Master of Scrimmage creates the room from the app ---------- */
+function sqHostView(){const me=S.on.me||{},c=sqCfg();SQ.joining=0;
+ sqView('host',`<div class="sqtb"><button class="sqb sm" onclick="sqJoin()">‹ Back</button><b class="sqtt">Host a scrim</b></div>
+ <div class="sqc sqcard sqjoin"><div class="sqlogo sm">${SQLOGO}</div><h1>Host a scrim</h1><p class="sqsub">You become the Master of Scrimmage: you build the map pool, tap the bans, lock in each map and start the rounds. Players join from Mutap: Saga with the room code and password. Viewers join from this app.</p>
+ <label>Room name</label><input id="sqhn" maxlength="30" value="${sqE(c.hn||((me.name||'')+"'s scrim"))}">
+ <label>Room password</label><input id="sqhp" maxlength="20" placeholder="Password" autocomplete="off">
+ <label>Players</label><select id="sqhm">${[2,3,4,6,8].map(n=>`<option value="${n}" ${(c.hm||2)==n?'selected':''}>${n}</option>`).join('')}</select>
+ <button class="sqb pr big" id="sqhb" onclick="sqHostGo()">Create the room</button></div>`,'sqcen');
+ const f=e=>{if(e.key=='Enter')sqHostGo()};$('#sqhp').onkeydown=f;$('#sqhn').onkeydown=f}
+async function sqHostGo(){const n=($('#sqhn').value||'').trim(),pw=($('#sqhp').value||'').trim(),mx=+$('#sqhm').value||2,b=$('#sqhb');
+ if(!pw)return toast('Choose a room password. The app only works with password rooms');
+ if(SQ.joining)return;SQ.joining=1;b.disabled=true;b.textContent='Creating…';const c=sqCfg();c.hn=n;c.hm=mx;sv();
+ const fail=m=>{SQ.joining=0;const x=$('#sqhb');if(x){x.disabled=false;x.textContent='Create the room'}if(m)toast(m,6000)};
+ try{await au()}catch(e){}
+ try{await muConn()}catch(e){return fail(e.message||'Could not connect')}
+ SQ.pw=pw;muSend({t:'create',name:n,pw,max:mx,spec:1});
+ clearTimeout(SQ.jt);SQ.jt=setTimeout(()=>{if(SQ.joining&&SQ.v=='host')fail('No answer from the server. Try again')},9000)}
+
+/* ---------- the bracket: rounds and maps, map pool and bans ---------- */
+const sqOp=o=>{try{muSend(Object.assign({t:'sq'},o))}catch(e){}};
+function sqStart(){muSend({t:'start'})}
+function sqBkShell(){const k=$('#sqbkp');if(!k)return;k.innerHTML='<div class="sqbkb" onclick="sqBracket(0)"></div><div class="sqbkc"><div class="sqbkh"><b>BRACKET</b><button class="sqb sm" onclick="sqBracket(0)">✕</button></div><div class="sqbks" id="sqbks"></div></div>';SQ.bm=null;sqBkUp()}
+function sqBracket(on){const k=$('#sqbkp');if(!k)return;if(on===undefined)on=!k.classList.contains('on');k.classList.toggle('on',!!on);SQ.bk=on?1:0;if(on)sqBkUp(1)}
+function sqTally(){const q=SQ.sq||{rounds:[]},t=new Map();for(const r of q.rounds)for(const x of r.sc)if(!t.has(x.u))t.set(x.u,{u:x.u,n:x.n,w:0});
+ if(MU.room)for(const p of MU.room.p)if(!p.sp&&!t.has(p.u))t.set(p.u,{u:p.u,n:p.n,w:0});
+ for(const r of q.rounds)if(r.win&&t.has(r.win))t.get(r.win).w++;return[...t.values()]}
+function sqBkTally(){const t=sqTally();if(!t.length)return'<div class="sqbke">No players in the room yet</div>';
+ if(t.length==2)return`<div class="sqser two"><b>${sqE(t[0].n)}</b><span class="sqsn">${t[0].w}</span><i>–</i><span class="sqsn">${t[1].w}</span><b>${sqE(t[1].n)}</b></div>`;
+ return`<div class="sqser">${t.map(x=>`<div class="sqsc"><b>${sqE(x.n)}</b><span class="sqsn">${x.w}</span></div>`).join('')}</div>`}
+const sqMapRow=m=>`<div class="sqbm"><div class="sqbmb" style="background-image:url('${sqE(sqBgUrl(m))}'),linear-gradient(135deg,#4a2a8c,#d9545a)"></div><div class="sqbmi"><b>${sqE(m.name)}</b><small><span class="sqdn">${sqE(m.dn)}</span><span class="sqsr" style="--c:${sqSr(m.sr)}">★ ${(+m.sr||0).toFixed(2)}</span>${m.by?' · '+sqE(m.by):''}</small></div></div>`;
+function sqBkRounds(){const q=SQ.sq||{rounds:[]},r=MU.room;let h='<div class="sqbkl">ROUNDS</div>';
+ for(const R of q.rounds){const w=R.win&&R.sc.find(x=>x.u==R.win);
+  h+=`<div class="sqbr done"><div class="sqbn1">R${R.n}</div><div class="sqbrb">${sqMapRow(R.map)}<div class="sqbsc">${R.sc.map(x=>`<span class="${R.win==x.u?'w':''}"><i>${sqE(x.n)}</i><b>${sqN(x.sc)}</b>${x.dnf?'<em>DNF</em>':''}</span>`).join('')}</div><div class="sqbw">${R.solo?'FINISHED':R.tie?'DRAW':w?'🏆 '+sqE(w.n):''}</div></div></div>`}
+ const n=q.rounds.length+1,lr=q.rounds[q.rounds.length-1],redo=!!(r&&r.map&&r.state=='lobby'&&lr&&lr.map.id==r.map.id&&lr.map.d==r.map.d);
+ if(r&&r.state=='play'&&r.map)h+=`<div class="sqbr live"><div class="sqbn1">R${n}</div><div class="sqbrb">${sqMapRow(r.map)}<div class="sqbw lv">● LIVE</div></div></div>`;
+ else if(r&&r.map&&!redo)h+=`<div class="sqbr next"><div class="sqbn1">R${n}</div><div class="sqbrb">${sqMapRow(r.map)}<div class="sqbw">NEXT UP · locked in</div></div></div>`;
+ else h+=`<div class="sqbr next empty"><div class="sqbn1">R${n}</div><div class="sqbrb"><div class="sqbw">${sqMos()?(redo?'Pick the next map from the pool':'Pick a map from the pool'):(redo?'Waiting for the next map':'Waiting for the Master of Scrimmage to lock in a map')}</div></div></div>`;
+ return h}
+function sqBanMenu(i){SQ.bf=SQ.bf===i?-1:i;sqBkUp(1)}
+function sqBan(i,u){SQ.bf=-1;sqOp({op:'ban',i,u})}
+function sqBkPool(){const q=SQ.sq||{pool:[],bans:[],rounds:[]},r=MU.room,mos=sqMos();
+ if(!q.pool.length)return mos?'<div class="sqbkl">MAP POOL</div><div class="sqbke">The pool is empty. Search for maps above and add them.</div>':'';
+ const pls=r?r.p.filter(p=>!p.sp):[];
+ return'<div class="sqbkl">MAP POOL</div><div class="sqpool">'+q.pool.map((e,i)=>{const k=e.id+':'+e.d,ban=q.bans.find(b=>b.k==k),pl=q.rounds.filter(x=>x.map.id==e.id&&x.map.d==e.d).map(x=>x.n),lr=q.rounds[q.rounds.length-1],cur0=!!(r&&r.map&&r.map.id==e.id&&r.map.d==e.d),live=cur0&&r.state=='play',cur=cur0&&!(r.state=='lobby'&&lr&&lr.map.id==e.id&&lr.map.d==e.d);
+  const st=ban?`<span class="sqtg ban">BANNED${ban.n?' · '+sqE(ban.n):''}</span>`:live?'<span class="sqtg lv">LIVE</span>':cur?'<span class="sqtg lk">LOCKED IN</span>':pl.length?`<span class="sqtg pl">PLAYED R${pl.join(', R')}</span>`:'';
+  const ctl=mos?`<div class="sqpa2">${ban?`<button class="sqb sm" onclick="sqOp({op:'ban',i:${i}})">Unban</button>`:`<button class="sqb pr sm" ${r&&r.state=='lobby'?'':'disabled'} onclick="sqOp({op:'pick',i:${i}})">Pick</button><button class="sqb sm" onclick="sqBanMenu(${i})">Ban</button>`}<button class="sqb sm" onclick="sqOp({op:'rm',i:${i}})">✕</button></div>${SQ.bf===i&&!ban?`<div class="sqbanw"><small>Banned by</small>${pls.map(p=>`<button class="sqb sm" onclick="sqBan(${i},'${sqE(p.u)}')">${sqE(p.n)}</button>`).join('')}<button class="sqb sm" onclick="sqBan(${i},'')">MoS</button></div>`:''}`:'';
+  return`<div class="sqpl2 ${ban?'banned':''} ${cur?'cur':''}"><div class="sqpl2b" style="background-image:url('${sqE(sqBgUrl(e))}'),linear-gradient(135deg,#4a2a8c,#d9545a)"></div><div class="sqpl2i"><div class="sqtgs">${e.tag?`<span class="sqtg">${sqE(e.tag)}</span>`:''}${st}</div><b>${sqE(e.name)}</b><small><span class="sqdn">${sqE(e.dn)}</span><span class="sqsr" style="--c:${sqSr(e.sr)}">★ ${(+e.sr||0).toFixed(2)}</span> · ${sqE(e.by||'')}</small></div>${ctl}</div>`}).join('')+'</div>'}
+function sqBkMos(){const e=$('#sqbkmos');if(!e)return;if(!sqMos()){e.innerHTML='';return}
+ e.innerHTML=`<div class="sqbkl">MASTER OF SCRIMMAGE</div><div class="sqmbar"><button class="sqb pr sm" onclick="sqStart()">▶ Start round</button><button class="sqb sm" onclick="sqCf(this,'series')">New series</button><button class="sqb sm" onclick="sqCf(this,'bans')">Clear bans</button><button class="sqb sm" onclick="sqCf(this,'clear')">Clear pool</button></div>
+ <div class="sqsrch"><input id="sqbq" placeholder="Search maps to add to the pool" autocomplete="off" spellcheck="false" onkeydown="if(event.key=='Enter')sqBkFind()"><button class="sqb sm" onclick="sqBkFind()">Search</button></div><div id="sqbres"></div>`;sqBkRes()}
+function sqCf(b,op){if(b.dataset.c){clearTimeout(b._t);b.textContent=b.dataset.l;delete b.dataset.c;return sqOp({op})}b.dataset.l=b.textContent;b.dataset.c=1;b.textContent='Tap again';b._t=setTimeout(()=>{if(b.dataset.c){b.textContent=b.dataset.l;delete b.dataset.c}},2500)}
+async function sqBkFind(){const S2=SQ.bs;S2.q=(($('#sqbq')||{}).value||'').trim();S2.busy=1;sqBkRes();
+ try{const g=st=>olApi(`/api/maps?status=${st}&q=${encodeURIComponent(S2.q)}&page=1&per=8`).catch(()=>({items:[]}));const[a,b]=await Promise.all([g('ranked'),g('pending')]);const seen=new Set();S2.items=[...(a.items||[]),...(b.items||[])].filter(m=>!seen.has(m.id)&&seen.add(m.id)).slice(0,12)}
+ catch(e){S2.items=[]}S2.busy=0;sqBkRes()}
+function sqBkRes(){const e=$('#sqbres');if(!e)return;const S2=SQ.bs;if(S2.busy){e.innerHTML='<div class="sqbke">Searching…</div>';return}
+ if(!S2.items.length){e.innerHTML=S2.q?'<div class="sqbke">Nothing found</div>':'';return}
+ const q=SQ.sq||{pool:[]};e.innerHTML=S2.items.map(m=>`<div class="sqres1"><b>${sqE(m.name)}</b><small>${sqE(m.art||'')}${m.art?' · ':''}${sqE(m.by||'')}</small><div class="sqchips">${(m.diffs||[]).map(d=>{const has=q.pool.some(x=>x.id==m.id&&x.d==d.i);return`<button class="sqchip ${has?'on':''}" ${has?'disabled':''} onclick="sqOp({op:'add',id:'${sqE(m.id)}',d:${d.i}})">${sqE(d.dn)} ★${(+d.sr||0).toFixed(1)}</button>`}).join('')}</div></div>`).join('')}
+function sqBkUp(force){const q=SQ.sq,b=$('#sqbk');if(b)b.textContent='Bracket'+(q&&q.rounds.length?' · R'+(q.rounds.length+1):'');
+ if(!SQ.bk&&!force)return;const s=$('#sqbks');if(!s)return;const mos=sqMos();
+ if(SQ.bm!==mos||!$('#sqbkmos')){SQ.bm=mos;s.innerHTML='<div id="sqbkt"></div><div id="sqbkr"></div><div id="sqbkmos"></div><div id="sqbkpool"></div>';sqBkMos()}
+ const sc=s.scrollTop;$('#sqbkt').innerHTML=sqBkTally();$('#sqbkr').innerHTML=sqBkRounds();$('#sqbkpool').innerHTML=sqBkPool();sqBkRes();s.scrollTop=sc}
+
 
 sqBoot();
 

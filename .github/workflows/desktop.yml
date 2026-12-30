@@ -4,12 +4,14 @@ name: Build Mutap Saga Desktop
 #   mutap-saga-desktop.zip   the app project (main page of the repo)
 #   mutap-saga-desktop.html  the newest desktop game file (optional, replaces the one inside the zip)
 #   intro.mp4                the intro video (the same file the phone app uses)
+#   discord.json             your Discord Application ID for Rich Presence (optional, see DISCORD-SETUP.txt)
 on:
   push:
     paths:
       - 'mutap-saga-desktop.zip'
       - 'mutap-saga-desktop.html'
       - 'intro.mp4'
+      - 'discord.json'
       - '.github/workflows/desktop.yml'
   workflow_dispatch:
 
@@ -67,6 +69,7 @@ jobs:
           mkdir -p "$PROJ/app"
           if [ -f mutap-saga-desktop.html ]; then cp mutap-saga-desktop.html "$PROJ/app/mutap-saga.html"; fi
           if [ -f intro.mp4 ]; then cp intro.mp4 "$PROJ/app/intro.mp4"; fi
+          if [ -f discord.json ]; then cp discord.json "$PROJ/discord.json"; echo "Discord Rich Presence: discord.json found"; else echo "::notice::no discord.json in the repo, Discord Rich Presence stays off"; fi
           if [ ! -f "$PROJ/app/mutap-saga.html" ]; then echo "::error::no desktop game file (mutap-saga-desktop.html)"; exit 1; fi
           if [ ! -f "$PROJ/app/intro.mp4" ]; then echo "::warning::intro.mp4 not found, the game will start without the intro video"; fi
           echo "Game label: $(grep -o '>build [0-9][^<]*' "$PROJ/app/mutap-saga.html" | head -1)"

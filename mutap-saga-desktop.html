@@ -602,13 +602,112 @@ input[type=email]{background:rgba(255,255,255,.08);border:1px solid rgba(255,255
 #emg .emt{font-size:22px;font-weight:900;background:linear-gradient(90deg,#ff6bb5,#9b6bff);-webkit-background-clip:text;background-clip:text;color:transparent}
 #emg .r{display:flex;gap:8px;flex-wrap:wrap}
 html.short #emg .emb{padding:10px 14px;gap:6px}
-#ivh{display:none!important}.kbb{min-width:150px}.kbb b{color:#fff}html,body{cursor:default}</style></head><body><div id="iv"><div id="ivb"><video id="ivv" src="intro.mp4" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" preload="auto" playsinline webkit-playsinline disablepictureinpicture></video><div id="ivl"><div id="ivt"><i id="ivf"></i></div><div id="ivp">0%</div></div></div><div id="ivh">&#128263; tap for sound</div></div><div id="wn"><div class="wi">⚠</div><h2>WARNING</h2><p>This game has <b>flashing lights</b>, pulsing glows and fast-moving visuals. They can trigger <b>seizures</b> in people with photosensitive epilepsy, and may cause <b>eye strain, headaches, dizziness or eye twitching</b>.</p><p>If you have ever had a seizure, ask a doctor before playing. If you feel unwell at any point, stop playing right away. You can calm the effects down in Settings (Effect intensity).</p><button class="b" id="wk" disabled>Continue</button></div>
+#ivh{display:none!important}.kbb{min-width:150px}.kbb b{color:#fff}html,body{cursor:default}/* ===== build 40: main menu, new lobby layout, profile, settings tabs, black fades ===== */
+:root{--pn:8,18,40}
+/* black fade between screens: 0.3 s to black + 0.3 s back = 0.6 s */
+#fdk{position:fixed;inset:0;z-index:80;background:#000;opacity:0;pointer-events:none;transition:opacity .3s linear}
+#fdk.on{opacity:1;pointer-events:auto}
+/* ---- main menu: the Mutap disc splits into four floating shapes ---- */
+#sHm{padding:0;align-items:center;justify-content:center;overflow:hidden;text-shadow:0 1px 10px rgba(0,0,0,.45);cursor:default}
+#sHm.on{animation:none}
+#sI{transition:opacity .35s}#sI.hs{opacity:0;pointer-events:none}
+#mzb{--bw:clamp(104px,calc(var(--w)*.205),300px);--bh:clamp(118px,calc(var(--h)*.42),330px);--gp:clamp(10px,calc(var(--w)*.016),30px);display:flex;align-items:center;justify-content:center;gap:var(--gp);margin-top:-5%}
+.mzw{flex:none;animation:mzf 4.6s ease-in-out infinite;animation-delay:calc(var(--i)*-1.15s)}
+.mzw:nth-child(odd){margin-bottom:calc(var(--bh)*.16)}
+.mzw:nth-child(even){margin-top:calc(var(--bh)*.16)}
+@keyframes mzf{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.mzn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--bh)*.05);width:var(--bw);height:var(--bh);padding:0 8px;box-sizing:border-box;border-radius:calc(var(--bw)*.22);border:1px solid rgba(255,255,255,.34);color:#fff;font:inherit;cursor:pointer;overflow:hidden;
+ background:linear-gradient(160deg,rgba(var(--ar),.96),rgba(var(--ar),.62) 58%,rgba(var(--pn),.82));box-shadow:0 14px 38px rgba(var(--ar),.34),inset 0 1px 0 rgba(255,255,255,.4);
+ -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+ transform:translateX(calc((1.5 - var(--i))*(var(--bw) + var(--gp)))) scale(.2);opacity:0;border-radius:50%;
+ transition:transform .5s cubic-bezier(.6,0,.4,1),opacity .28s .12s,border-radius .5s}
+.mzn:before{content:"";position:absolute;left:-10%;right:-10%;top:-30%;height:62%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0));pointer-events:none}
+#mzb.go .mzn{transform:none;opacity:1;border-radius:calc(var(--bw)*.22);transition:transform .8s cubic-bezier(.2,1.2,.4,1) calc(var(--i)*.055s),opacity .3s calc(var(--i)*.055s),border-radius .7s ease calc(var(--i)*.055s)}
+#mzb.nt .mzn{transition:none!important}
+#mzb.go .mzn:active{transform:scale(.95);transition:transform .12s}
+.mzn svg{width:calc(var(--bh)*.27);height:calc(var(--bh)*.27);flex:none;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;position:relative}
+.mzn b{position:relative;font-size:clamp(12px,calc(var(--bw)*.083),25px);letter-spacing:.07em;text-transform:uppercase;font-weight:900;line-height:1.1}
+.mzn small{position:relative;font-size:clamp(9px,calc(var(--bw)*.058),16px);font-weight:600;opacity:.85;line-height:1.25;max-width:94%}
+.mzn.s1{--ar:255,93,115}.mzn.s2{--ar:30,170,235}.mzn.s3{--ar:140,120,255}.mzn.s4{--ar:240,170,50}
+#mzl{position:absolute;top:max(14px,env(safe-area-inset-top));left:0;right:0;text-align:center;font-size:11px;letter-spacing:.5em;font-weight:800;opacity:0;transition:opacity .6s .4s;pointer-events:none}
+#sHm.on #mzl{opacity:.6}
+#mzc{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));width:clamp(214px,calc(var(--w)*.27),380px);box-sizing:border-box;padding:10px 12px;border-radius:20px;border:1px solid rgba(255,255,255,.22);background:rgba(var(--pn),.66);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(0,0,0,.35);cursor:pointer;
+ opacity:0;transform:translateY(16px);transition:opacity .5s,transform .6s cubic-bezier(.22,1,.36,1)}
+#mzc.in{opacity:1;transform:none;transition-delay:.5s}
+#mzc:active{transform:scale(.97);transition-delay:0s}
+.mc1{display:flex;align-items:center;gap:10px;min-width:0}
+.mc1 .hav{width:42px;height:42px;font-size:19px}
+.mcn{min-width:0;flex:1}.mcn b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mcn small{display:block;font-size:11px;opacity:.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mcs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}
+.mcs div{padding:5px 8px;border-radius:11px;background:rgba(255,255,255,.08)}
+.mcs small{display:block;font-size:8px;letter-spacing:.14em;opacity:.6;font-weight:800}.mcs b{font-size:14px;font-variant-numeric:tabular-nums}
+html.short #mzc{padding:7px 10px;border-radius:16px}html.short .mc1 .hav{width:34px;height:34px;font-size:16px}html.short .mcs{margin-top:6px}html.short .mcs div{padding:3px 7px}
+.hav{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;background:linear-gradient(135deg,#ff5d73,#8c78ff);border:2px solid rgba(255,255,255,.55);box-sizing:border-box}
+.hav.big{width:88px;height:88px;font-size:40px;border-width:3px}
+/* ---- Solo lobby ---- */
+#sM{--lp:rgba(var(--pn),var(--sa))}
+#sM .tb{padding:6px 8px;gap:10px;border-radius:18px;background:rgba(var(--pn),calc(var(--sa)*.85))}
+#sM .bkb{flex:none;height:42px;padding:0 15px;border-radius:13px;font-size:14px;font-weight:800;letter-spacing:.03em}
+#sM .wm{flex:1}
+#sM .sc{background:var(--lp)}
+#sM .sc.sel{background:rgba(217,84,90,calc(.14 + var(--sa)*.3))}
+#sM #ip{background:var(--lp)}
+#lhd{gap:8px}
+#lsq{order:1;height:36px;border-radius:12px;padding:0 12px 0 34px;background-color:rgba(var(--pn),calc(var(--sa)*.9));background-repeat:no-repeat;background-position:11px 50%;background-size:15px;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-opacity='.55' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M16 16l5 5'/%3E%3C/svg%3E")}
+#lcn{order:2;flex:none;font-size:10px;letter-spacing:.14em;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.1);opacity:.85}
+.lac{display:flex;gap:8px;flex:none}
+.lac .b{flex:1;padding:11px 10px;font-size:13px;border-radius:14px;background:rgba(var(--pn),calc(var(--sa)*.8));letter-spacing:.03em}
+.lac .b:first-child{border-color:rgba(255,255,255,.34)}
+#sM .ph{padding:14px 16px 8px}
+#sM .kg{grid-template-columns:repeat(3,1fr)}
+.kv.bpc.bpt{width:auto;height:auto;flex:none;border-radius:12px;border:0;padding:7px 10px;text-align:left;display:block;font:inherit;color:#fff;background:rgba(255,255,255,.07);line-height:normal;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
+.kv.bpc.bpt small{font-size:9px;letter-spacing:.12em;opacity:.6;font-weight:700}.kv.bpc.bpt b{font-size:15px}
+.kv.bpc.bpt.pl{background:#d9545a;animation:bpp var(--bl,.5s) ease-out infinite}
+html.short #sM .kv.bpc.bpt{padding:4px 8px}
+#sM .rps{margin:0}
+.rps summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.16em;font-weight:800;opacity:.85;padding:6px 2px;-webkit-tap-highlight-color:transparent}
+.rps summary::-webkit-details-marker{display:none}
+.rps summary:before{content:"\25B8";display:inline-block;transition:transform .2s;opacity:.7}
+.rps[open] summary:before{transform:rotate(90deg)}
+.rps summary span{margin-left:auto;background:rgba(255,255,255,.12);border-radius:999px;padding:2px 9px;letter-spacing:0;font-size:11px}
+/* ---- Profile ---- */
+#sP{gap:12px}
+.mpf{display:flex;gap:16px;align-items:center;padding:14px 16px;border-radius:20px;background:rgba(var(--pn),calc(var(--sa)*.85));border:1px solid rgba(255,255,255,.16)}
+.mpi{min-width:0;flex:1}.mpi .nm{font-size:24px;font-weight:800;line-height:1.15;overflow:hidden;text-overflow:ellipsis}
+.mpi .olm{margin-top:3px}.mpi input{margin-top:6px;width:100%;box-sizing:border-box}
+.mpb{opacity:.85;font-size:13px;white-space:pre-wrap;margin-top:4px}
+.mpg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.mpg .kv{padding:10px 14px;border-radius:16px;background:rgba(var(--pn),calc(var(--sa)*.8));border:1px solid rgba(255,255,255,.12)}
+.mpg .kv small{font-size:10px}.mpg .kv b{font-size:22px;font-variant-numeric:tabular-nums}
+.mpg .kv.big{background:linear-gradient(135deg,rgba(217,84,90,.5),rgba(var(--pn),.8))}.mpg .kv.big b{font-size:28px}
+.mph{font-size:11px;letter-spacing:.18em;font-weight:800;opacity:.7;margin-top:4px}
+html.short .mpf{padding:10px 12px;gap:12px}html.short .hav.big{width:64px;height:64px;font-size:28px}html.short .mpi .nm{font-size:20px}html.short .mpg .kv{padding:7px 12px}html.short .mpg .kv b{font-size:18px}html.short .mpg .kv.big b{font-size:22px}
+/* ---- Settings: tabs ---- */
+.mzs{position:sticky;top:-14px;z-index:4;display:flex;flex-direction:column;gap:8px;margin:-14px -14px 0;padding:14px 14px 8px;background:linear-gradient(180deg,rgba(6,12,30,.94) 70%,rgba(6,12,30,0))}
+html.rot .mzs{margin:-14px -14px 0}
+.mzt{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x;padding:1px 0}
+.mzt::-webkit-scrollbar{display:none}
+.mzt .b{flex:none;padding:8px 15px;font-size:13px;border-radius:999px}
+.mzp{display:none}
+.mzp.cur{display:flex;flex-direction:column;gap:10px;animation:f .35s cubic-bezier(.22,1,.36,1)}
+.mzp>div:not(.r):not([class]):not([id]){font-weight:700}
+html.short .mzt .b{padding:6px 13px}
+.mzp.cur{padding:12px 14px;border-radius:18px;background:rgba(var(--pn),.62);border:1px solid rgba(255,255,255,.1)}
+</style></head><body><div id="iv"><div id="ivb"><video id="ivv" src="intro.mp4" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" preload="auto" playsinline webkit-playsinline disablepictureinpicture></video><div id="ivl"><div id="ivt"><i id="ivf"></i></div><div id="ivp">0%</div></div></div><div id="ivh">&#128263; tap for sound</div></div><div id="wn"><div class="wi">⚠</div><h2>WARNING</h2><p>This game has <b>flashing lights</b>, pulsing glows and fast-moving visuals. They can trigger <b>seizures</b> in people with photosensitive epilepsy, and may cause <b>eye strain, headaches, dizziness or eye twitching</b>.</p><p>If you have ever had a seizure, ask a doctor before playing. If you feel unwell at any point, stop playing right away. You can calm the effects down in Settings (Effect intensity).</p><button class="b" id="wk" disabled>Continue</button></div>
 <canvas id="c"></canvas><div id="mpb" onclick="mpc(0)"></div><div id="mp"></div><div id="vq"><div class="r"><b style="letter-spacing:.2em;flex:1">VOLUME</b><button class="b" onclick="vqClose()">Done</button></div><div>Music <span class="vmv"></span></div><input type="range" class="vmr" min="0" max="100" step="1" oninput="volIn('m',this.value)" onchange="volEnd('m')"><div>Effects <span class="vev"></span></div><input type="range" class="ver" min="0" max="100" step="1" oninput="volIn('e',this.value)" onchange="volEnd('e')"></div>
-<div class="s" id="sI" style="justify-content:center;align-items:center;text-align:center"><h1 id="ti"><span>Mutap</span><span>Saga!</span></h1><p style="opacity:.7;letter-spacing:.3em">CLICK OR PRESS ANY KEY TO ENTER</p><small style="opacity:.45">build 39 · desktop edition</small></div>
+<div class="s" id="sI" style="justify-content:center;align-items:center;text-align:center"><h1 id="ti"><span>Mutap</span><span>Saga!</span></h1><p style="opacity:.7;letter-spacing:.3em">CLICK OR PRESS ANY KEY TO ENTER</p><small style="opacity:.45">build 40 · new main menu · desktop edition</small></div>
+<div class="s" id="sHm" onclick="hubClose(event)"><div id="mzl">MUTAP SAGA</div>
+<div id="mzb">
+<div class="mzw" style="--i:0"><button class="mzn s1" onclick="hubGo('solo')"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M20.5 17l12 7-12 7z" style="fill:#fff;stroke:none"/></svg><b>Solo</b><small>Play your mutaps</small></button></div>
+<div class="mzw" style="--i:1"><button class="mzn s2" onclick="hubGo('mp')"><svg viewBox="0 0 48 48"><circle cx="17" cy="17" r="6"/><circle cx="33" cy="19" r="5"/><path d="M5 40c0-8 5-12 12-12s12 4 12 12M30 30c6-2 13 1 13 9"/></svg><b>Multiplayer</b><small>Rooms and duels</small></button></div>
+<div class="mzw" style="--i:2"><button class="mzn s3" onclick="hubGo('prof')"><svg viewBox="0 0 48 48"><circle cx="24" cy="16" r="8"/><path d="M8 41c0-9 7-14 16-14s16 5 16 14"/></svg><b>Profile</b><small>Your stats and rank</small></button></div>
+<div class="mzw" style="--i:3"><button class="mzn s4" onclick="hubGo('set')"><svg viewBox="0 0 48 48"><path d="M7 14h34M7 24h34M7 34h34"/><circle cx="30" cy="14" r="4.5" style="fill:#fff"/><circle cx="17" cy="24" r="4.5" style="fill:#fff"/><circle cx="31" cy="34" r="4.5" style="fill:#fff"/></svg><b>Settings</b><small>Audio, gameplay, graphics</small></button></div>
+</div><div id="mzc" onclick="hubGo('prof')"></div></div><div id="fdk"></div>
 <div id="vzo" onclick="vzClose()"><canvas id="vzc"></canvas><div id="vzh">tap anywhere to go back</div></div>
-<div class="s" id="sM"><div class="tb"><div class="wm"><canvas id="mlg" onclick="vzOpen()"></canvas></div><div id="md"></div><button class="b ib" onclick="prof()">👤</button><button class="b ib" onclick="olOpen()">🌐</button><button class="b ib" onclick="$('#imf').click()">📥</button><button class="b ib" onclick="dirs()">📁</button><button class="b ib" onclick="rset();mode='set';show('#sS')">⚙</button></div>
-<div id="sb"><div id="lc"><div id="ls"></div><button class="b" onclick="edit({id:Date.now()+'',name:'New Mutap',dn:'Normal',od:5,cs:5,drop:1.4,len:0,v:2,notes:[]})">＋ New mutap</button></div><div id="ip"></div></div><input type="file" id="imf" multiple hidden></div>
-<div class="s" id="sS"><div class="r"><h1 style="font-size:22px;flex:1">SETTINGS</h1><button class="b" onclick="sv();menu()">Back</button></div><div class="r" id="fur" style="flex-wrap:nowrap;align-items:center"><button class="b" onclick="updCheck(1)">🔄 Find Update</button><span id="fus" style="opacity:.7;font-size:12px">Build 28</span></div><button class="b" onclick="sv();crOpen()">ⓘ Credits &amp; Legal</button><button class="b" onclick="sv();dirs()">📁 Directory settings</button><div style="font-weight:800;letter-spacing:.2em;margin-top:8px">DESKTOP</div><div>Display mode <span id="dkm" style="opacity:.6;font-size:13px"></span></div><div class="r" id="dkd"></div><div>Window size</div><div class="r" id="dkw"></div><div style="opacity:.6;font-size:12px">In full screen the game uses your screen's own resolution. Pick a window size to play smaller. F11 or Alt+Enter switches full screen.</div><div>Refresh rate <span id="dkh" style="opacity:.6;font-size:13px"></span></div><div class="r" id="cc"></div><div style="opacity:.6;font-size:12px">Monitor follows your screen. A number limits the game to that many frames per second.</div><div>Sound output</div><div class="r" id="dka"></div><div style="opacity:.6;font-size:12px">Mono plays the same mix in both ears.</div><div>Keybinds</div><div class="r" id="dkk" style="flex-wrap:wrap"></div><div class="r"><button class="b" onclick="kbReset()">Reset keybinds</button></div><div style="opacity:.6;font-size:12px">Click a key, then press the new key. Esc cancels. If the key is already used the two swap places.</div><div>Music volume <span class="vmv"></span></div><input type="range" class="vmr" min="0" max="100" step="1" oninput="volIn('m',this.value)" onchange="volEnd('m')"><div>Effects volume <span class="vev"></span></div><input type="range" class="ver" min="0" max="100" step="1" oninput="volIn('e',this.value)" onchange="volEnd('e')"><div style="opacity:.6;font-size:12px">Music is the song and the menu theme. Effects are hitsounds and button sounds. 100% is the normal loudness.</div><div>Hitsounds</div><div class="r" id="hsr"></div><div style="opacity:.6;font-size:12px">Sounds play only on circles you hit, never on a miss. Synced: a slightly early tap plays on the beat so it matches the music. Instant: plays the moment you tap.</div><div>Approach circles</div><div class="r" id="apx"></div><div>Optimizer presets</div><div class="r" id="pt"></div><div>Graphics intensity</div><div class="r" id="gg"></div><div>Resolution</div><div class="r" id="qq"></div><div class="r" id="oo"></div><div>Fountain intensity</div><div class="r" id="fti"></div><div>Parallax strength</div><div class="r" id="pxi"></div><div>Button layout</div><div class="r" id="ll"></div><div>Button height</div><input type="range" id="hh" min=".14" max=".36" step=".01" oninput="S.h=+this.value"><div>Lyric faintness <span id="lfv"></span></div><input type="range" id="lf" min="0" max=".85" step=".05" oninput="S.lf=+this.value;$('#lfv').textContent=Math.round(S.lf*100)+'%'"><div>Effect intensity <span id="fev"></span></div><input type="range" id="fe" min="0" max="150" step="5" oninput="S.fe=+this.value;$('#fev').textContent=S.fe+'%'"><div style="opacity:.6;font-size:12px">How strong the beat pulse and glowing side lights are inside an effect range. 0% turns the effect off, 100% is the normal strength.</div><div>Hitsound delay <span id="hxv"></span></div><input type="range" id="hx" min="0" max="150" step="5" oninput="S.hx=+this.value;$('#hxv').textContent=S.hx+' ms'"><div style="opacity:.6;font-size:12px">A hitsound can never play before your tap, and the phone adds its own audio delay. If sounds feel early next to the picture, raise this a little.</div><div>Selection transparency <span id="sav"></span></div><input type="range" id="sa" min="0" max="100" step="5" oninput="S.sa=+this.value;$('#sav').textContent=S.sa+'%';sta()"><div class="sc" style="pointer-events:none"><div class="st"><div class="tt">Preview song</div><div class="su">1 difficulty · 2:30</div></div><span class="sp" style="background:hsl(120,80%,58%)">★ 2.3</span></div><div style="opacity:.6;font-size:12px">How see-through the song list and the song details are. 0% is solid, 100% shows only the outline.</div><div>Scoring</div><div class="r" id="scr"></div><div style="opacity:.6;font-size:12px">Default: no limit. The multiplier starts at 1x, gains +0.3x at a combo of 2 and +0.3x for every 4 combo, and resets on a miss. Gapped: every map is scored out of 500,000 (1,000,000 with a difficulty-increase mod) no matter how many notes it has, no combo multiplier.</div></div>
+<div class="s" id="sM"><div class="tb"><button class="b bkb" onclick="hub()">‹ Back</button><div class="wm"><canvas id="mlg" onclick="vzOpen()"></canvas></div><div id="md"></div></div>
+<div id="sb"><div id="lc"><div id="ls"></div><div class="lac"><button class="b" onclick="fdDo(()=>edit({id:Date.now()+'',name:'New Mutap',dn:'Normal',od:5,cs:5,drop:1.4,len:0,v:2,notes:[]}))">＋ New mutap</button><button class="b" onclick="$('#imf').click()">⤓ Import</button></div></div><div id="ip"></div></div><input type="file" id="imf" multiple hidden></div>
+<div class="s" id="sS"><div class="r"><h1 style="font-size:22px;flex:1">SETTINGS</h1><button class="b" onclick="sv();hub()">‹ Back</button></div><div class="r" id="fur" style="flex-wrap:nowrap;align-items:center"><button class="b" onclick="updCheck(1)">🔄 Find Update</button><span id="fus" style="opacity:.7;font-size:12px">Build 28</span></div><button class="b" onclick="sv();crOpen()">ⓘ Credits &amp; Legal</button><button class="b" onclick="sv();DRS=1;dirs()">📁 Directory settings</button><div>Discord Rich Presence <span id="dcs" style="opacity:.6;font-size:13px"></span></div><div class="r" id="dcr"></div><div style="opacity:.6;font-size:12px">Shows on your Discord profile what you are doing in the game: the lobby, the mutap you play, the room or duel, or the editor. Needs the Discord app running on this computer.</div><div style="font-weight:800;letter-spacing:.2em;margin-top:8px">DESKTOP</div><div>Display mode <span id="dkm" style="opacity:.6;font-size:13px"></span></div><div class="r" id="dkd"></div><div>Window size</div><div class="r" id="dkw"></div><div style="opacity:.6;font-size:12px">In full screen the game uses your screen's own resolution. Pick a window size to play smaller. F11 or Alt+Enter switches full screen.</div><div>Refresh rate <span id="dkh" style="opacity:.6;font-size:13px"></span></div><div class="r" id="cc"></div><div style="opacity:.6;font-size:12px">Monitor follows your screen. A number limits the game to that many frames per second.</div><div>Sound output</div><div class="r" id="dka"></div><div style="opacity:.6;font-size:12px">Mono plays the same mix in both ears.</div><div>Keybinds</div><div class="r" id="dkk" style="flex-wrap:wrap"></div><div class="r"><button class="b" onclick="kbReset()">Reset keybinds</button></div><div style="opacity:.6;font-size:12px">Click a key, then press the new key. Esc cancels. If the key is already used the two swap places.</div><div>Music volume <span class="vmv"></span></div><input type="range" class="vmr" min="0" max="100" step="1" oninput="volIn('m',this.value)" onchange="volEnd('m')"><div>Effects volume <span class="vev"></span></div><input type="range" class="ver" min="0" max="100" step="1" oninput="volIn('e',this.value)" onchange="volEnd('e')"><div style="opacity:.6;font-size:12px">Music is the song and the menu theme. Effects are hitsounds and button sounds. 100% is the normal loudness.</div><div>Hitsounds</div><div class="r" id="hsr"></div><div style="opacity:.6;font-size:12px">Sounds play only on circles you hit, never on a miss. Synced: a slightly early tap plays on the beat so it matches the music. Instant: plays the moment you tap.</div><div>Approach circles</div><div class="r" id="apx"></div><div>Optimizer presets</div><div class="r" id="pt"></div><div>Graphics intensity</div><div class="r" id="gg"></div><div>Resolution</div><div class="r" id="qq"></div><div class="r" id="oo"></div><div>Fountain intensity</div><div class="r" id="fti"></div><div>Parallax strength</div><div class="r" id="pxi"></div><div>Button layout</div><div class="r" id="ll"></div><div>Button height</div><input type="range" id="hh" min=".14" max=".36" step=".01" oninput="S.h=+this.value"><div>Lyric faintness <span id="lfv"></span></div><input type="range" id="lf" min="0" max=".85" step=".05" oninput="S.lf=+this.value;$('#lfv').textContent=Math.round(S.lf*100)+'%'"><div>Effect intensity <span id="fev"></span></div><input type="range" id="fe" min="0" max="150" step="5" oninput="S.fe=+this.value;$('#fev').textContent=S.fe+'%'"><div style="opacity:.6;font-size:12px">How strong the beat pulse and glowing side lights are inside an effect range. 0% turns the effect off, 100% is the normal strength.</div><div>Hitsound delay <span id="hxv"></span></div><input type="range" id="hx" min="0" max="150" step="5" oninput="S.hx=+this.value;$('#hxv').textContent=S.hx+' ms'"><div style="opacity:.6;font-size:12px">A hitsound can never play before your tap, and the phone adds its own audio delay. If sounds feel early next to the picture, raise this a little.</div><div>Selection transparency <span id="sav"></span></div><input type="range" id="sa" min="0" max="100" step="5" oninput="S.sa=+this.value;$('#sav').textContent=S.sa+'%';sta()"><div class="sc" style="pointer-events:none"><div class="st"><div class="tt">Preview song</div><div class="su">1 difficulty · 2:30</div></div><span class="sp" style="background:hsl(120,80%,58%)">★ 2.3</span></div><div style="opacity:.6;font-size:12px">How see-through the song list and the song details are. 0% is solid, 100% shows only the outline.</div><div>Scoring</div><div class="r" id="scr"></div><div style="opacity:.6;font-size:12px">Default: no limit. The multiplier starts at 1x, gains +0.3x at a combo of 2 and +0.3x for every 4 combo, and resets on a miss. Gapped: every map is scored out of 500,000 (1,000,000 with a difficulty-increase mod) no matter how many notes it has, no combo multiplier.</div></div>
 <div class="s" id="sD"></div><div class="s" id="sR"></div><div class="s" id="sP"></div><div class="s" id="sOn"></div><div class="s" id="sBr"></div><div class="s" id="sLb"></div><div class="s" id="sRm"></div><div class="s" id="sRs"></div><div id="mpx"><canvas id="mpxc"></canvas></div>
 <div class="s" id="sL"><div id="lbx"></div><div id="lbv"></div><div id="lci"><div id="lcr"></div></div><div id="lmt"><h1 id="lt"></h1><div id="lar"></div></div><div id="lst"><div class="lsh">SETTINGS</div>
 <div class="r"><span style="flex:1">Offset</span><input type="range" id="lo" min="-300" max="300" step="5" style="flex:2"><span id="lov" style="min-width:62px;text-align:right"></span></div>
@@ -669,7 +768,7 @@ for(let i=0;i<32;i++){K(104+i,[2,0,3,1,4,2,0,3][i%8]);if(i>=16&&i%2){const k=(i*
 for(const[a,b,tx]of [[1, 6, "Hey, welcome to Mutap Saga."], [6.5, 12.5, "I'll show you the basics. Won't take long."], [13, 18.5, "Circles fall down toward the red line."], [19, 26.5, "See the number in the circle? Tap that key as it lands."], [27, 34, "Nice. Don't worry about missing a few at the start."], [35, 42, "Take your time. Slow ones first."], [43, 50, "The closer you tap to the line, the better it scores."], [50.5, 58, "You'll see 300, 100 or 30 pop up. 300 is the best one."], [58.5, 65, "Miss one and your combo goes back to zero."], [65, 72, "Hit a bunch in a row and the combo number builds up."], [72.5, 80, "Every four combo, your score multiplier goes up too."], [80.5, 87, "So try not to break it if you can help it."], [87, 93.5, "Top left there's a thin health bar. Hits fill it, misses drain it."], [94, 101, "Tap the wrong key and that counts as a miss too."], [102, 109, "Now watch the circles and the glow on the sides."], [109.5, 117, "They pulse with the music. Louder beat, bigger pulse."], [117.5, 125, "If it's too much, turn Effect intensity down in Settings."], [125.5, 135, "It goes all the way to zero if you don't want it at all."], [137, 144, "Before you start a song there's a Mods button."], [144.5, 152, "Hidden, Double Time and Hard Rock make it tougher."], [152.5, 159, "Easy and No Fail are there if you just want to chill."], [159.5, 167, "Scoring has two styles in Settings. Pick whichever you like."], [168, 175, "That's pretty much it."], [175.5, 183, "You can make your own maps in the editor, with your own music."], [183.5, 192, "Have fun, and don't stress about the score."]]){const w=tx.split(' '),tot=w.reduce((s,x)=>s+x.length+2,0),dur=(b-a)*B;let t=a*B;ly.push(w.map((x,i)=>{const d=dur*(x.length+2)/tot,r=[x+(i<w.length-1?' ':''),t,t+d];t+=d;return r}))}
 return{id:'tutorial',name:'Tutorial',dn:'Basics',od:3,cs:4,drop:1.8,len:200*B,demo:1,tut:1,sbn:200,tm:[{t:0,bpm:128,sig:4}],fxr:[[104*B,136*B]],notes:n,ly}})();
 function toast(t,ms){const e=$('#tz');e.textContent=t;e.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.opacity=0,ms||3000)}
-const ml=()=>[D,TUT,...maps],show=(...q)=>{document.querySelectorAll('.s,.pn,#hud').forEach(e=>e.classList.remove('on'));q.forEach(s=>$(s).classList.add('on'))};
+const ml=()=>[D,TUT,...maps],show0=(...q)=>{document.querySelectorAll('.s,.pn,#hud').forEach(e=>e.classList.remove('on'));q.forEach(s=>$(s).classList.add('on'))},show=(...q)=>fdShow(q);
 /* W x H is the game's own (landscape) size. ROT = the screen is upright, so the page is rotated. PW = width of the editor panel, VW = width of the note area */
 let ROT=false,PW=0,VW=0;const TOUCH=matchMedia('(pointer:coarse)'),EJ=()=>H*(PW?.8:.55),XY=e=>ROT?[e.clientY,innerWidth-e.clientX]:[e.clientX,e.clientY],
 vwu=()=>{VW=mode=='edit'?W-PW:W};
@@ -808,11 +907,11 @@ const mk=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h
 gs=(r,g,b)=>mk(64,64,x=>{const q=x.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,`rgba(${r},${g},${b},1)`);q.addColorStop(.3,`rgba(${r},${g},${b},.45)`);q.addColorStop(1,`rgba(${r},${g},${b},0)`);x.fillStyle=q;x.fillRect(0,0,64,64)}),
 sg=(r,g,b)=>mk(128,256,x=>{const q=x.createLinearGradient(0,0,128,0);[[0,1],[.12,.7],[.35,.3],[.65,.08],[1,0]].forEach(([p,a])=>q.addColorStop(p,`rgba(${r},${g},${b},${a})`));x.fillStyle=q;x.fillRect(0,0,128,256);
 x.globalCompositeOperation='destination-in';const v=x.createLinearGradient(0,0,0,256);[[0,.15],[.3,1],[.75,1],[1,.4]].forEach(([p,a])=>v.addColorStop(p,`rgba(0,0,0,${a})`));x.fillStyle=v;x.fillRect(0,0,128,256)}),
-SGA=sg(255,80,96),SGW=sg(255,225,228),
+SGA=sg(70,215,255),SGW=sg(225,250,255),
 RG=mk(128,128,x=>{const q=x.createRadialGradient(64,64,0,64,64,64);[[0,0],[.32,0],[.5,.75],[.68,.18],[1,0]].forEach(([p,a])=>q.addColorStop(p,`rgba(255,200,205,${a})`));x.fillStyle=q;x.fillRect(0,0,128,128)}),
-SP=[gs(255,255,255),gs(255,106,112),gs(255,190,140)],SC=[gs(80,170,255),gs(170,110,255),gs(90,240,200),gs(255,120,200)],hs=i=>{const v=Math.sin(i*127.1+1.7)*43758.5453;return v-Math.floor(v)},
+SP=[gs(255,255,255),gs(90,235,215),gs(140,170,255)],SC=[gs(40,130,255),gs(120,90,255),gs(30,225,185),gs(90,205,255)],hs=i=>{const v=Math.sin(i*127.1+1.7)*43758.5453;return v-Math.floor(v)},
 OR=Array.from({length:20},(_,i)=>({x:hs(i),y:hs(i+40),z:.2+.8*hs(i+80),b:i*5%48,c:i%3}));
-const RS=[[255,150,170],[170,190,255],[255,215,160]].map(([r,g,b])=>mk(128,128,x=>{x.strokeStyle=`rgba(${r},${g},${b},.28)`;x.lineWidth=10;x.beginPath();x.arc(64,64,54,0,6.2832);x.stroke();x.strokeStyle=`rgba(${Math.min(255,r+40)},${Math.min(255,g+40)},${Math.min(255,b+40)},.95)`;x.lineWidth=3;x.beginPath();x.arc(64,64,54,0,6.2832);x.stroke()}));
+const RS=[[130,235,240],[170,175,255],[170,255,205]].map(([r,g,b])=>mk(128,128,x=>{x.strokeStyle=`rgba(${r},${g},${b},.28)`;x.lineWidth=10;x.beginPath();x.arc(64,64,54,0,6.2832);x.stroke();x.strokeStyle=`rgba(${Math.min(255,r+40)},${Math.min(255,g+40)},${Math.min(255,b+40)},.95)`;x.lineWidth=3;x.beginPath();x.arc(64,64,54,0,6.2832);x.stroke()}));
 let BGG=null,BGH=0,VGG=null,VGH=0;const AU=[[.2,.3,0,.00035,1.1],[.8,.25,1,.00027,1.05],[.5,.8,2,.0003,1.15],[.1,.82,3,.0004,.9]];
 const cl=(v,a)=>Math.max(-a,Math.min(a,v));
 addEventListener('deviceorientation',e=>{if(e.gamma==null||e.beta==null)return;const o=ROT?90:(screen.orientation&&screen.orientation.angle)||window.orientation||0,a=e.gamma,b=e.beta;let x,y;if(o==90){x=b;y=-a}else if(o==270||o==-90){x=-b;y=a}else if(o==180){x=-a;y=-b}else{x=a;y=b}
@@ -886,7 +985,7 @@ if(y1>-10&&y1<H+10){X.strokeStyle=X.fillStyle='#7fe3a0';X.beginPath();X.moveTo(0
 if(y2>-10&&y2<H+10){X.strokeStyle=X.fillStyle='#ff8a8f';X.beginPath();X.moveTo(0,y2);X.lineTo(VW,y2);X.stroke();X.fillText('EFFECT END',8,y2+u*.036)}}
 if(E.fs!=null&&E.fm===m){const y=Y(E.fs);if(y>-10&&y<H+10){X.globalAlpha=.9;X.strokeStyle=X.fillStyle='#7fe3a0';X.setLineDash([10,7]);X.beginPath();X.moveTo(0,y);X.lineTo(VW,y);X.stroke();X.setLineDash([]);X.fillText('✨ EFFECT START… (tap Effect end)',8,y-5)}}X.globalAlpha=1}
 function bg(d){const u=Math.min(W,H),t=performance.now(),fa=mode=='play'?.7:1,ox=-px*u*.1,oy=-py*u*.07,ey=mode=='edit'?EJ():H,gl=Math.min(1.2,.1+lv/170+bp*.3+dp*.7+fxp*.35);
-X.globalCompositeOperation='source-over';X.globalAlpha=1;if(BGH!=H){BGH=H;BGG=X0.createLinearGradient(0,0,0,H);BGG.addColorStop(0,'#3b2f9e');BGG.addColorStop(.5,'#8a3aa8');BGG.addColorStop(1,'#e24f7a')}X.fillStyle=BGG;X.fillRect(0,0,W,H);
+X.globalCompositeOperation='source-over';X.globalAlpha=1;if(BGH!=H){BGH=H;BGG=X0.createLinearGradient(0,0,0,H);BGG.addColorStop(0,'#06143a');BGG.addColorStop(.5,'#0b4f7e');BGG.addColorStop(1,'#12a5a6')}X.fillStyle=BGG;X.fillRect(0,0,W,H);
 const has=(mode=='play'||mode=='edit'||mode=='res'||mode=='load'||mode=='free'||mode=='menu')&&dbg();
 X.globalCompositeOperation='lighter';
 /* slow colour clouds drifting across the screen */
@@ -902,19 +1001,19 @@ fph+=dk*(1+bp*.9+fxp*.7);const em=mode=='edit'?.55:1,nr=[6,10,16][S.g-1];for(let
 /* fountain */
 const cap=[70,220,420][S.g-1];if(S.ft&&dp>.02)fo(Math.floor(dp*cap/45*dk+Math.random()),-1);
 const gr=H*.0006*dk;let w2=0;for(let i=0;i<FPN;i++){const o=i*7;FPA[o+3]+=gr;FPA[o]+=FPA[o+2]*dk;FPA[o+1]+=FPA[o+3]*dk;const l=FPA[o+5]-.01*dk;FPA[o+5]=l;if(l>0&&FPA[o+1]<ey+30){const s=FPA[o+4]*(.6+l*.6);X.globalAlpha=Math.min(1,l*1.3)*.85*fa;X.drawImage(SP[FPA[o+6]],FPA[o]+ox*.9-s/2,FPA[o+1]+oy*.9-s/2,s,s);if(w2!=i)FPA.copyWithin(w2*7,o,o+7);w2++}}FPN=w2;
-for(let i=SW.length-1;i>=0;i--){const s=SW[i];s.r+=W*.025*dk;s.a-=.02*dk;if(s.a<=0){SW.splice(i,1);continue}X.globalAlpha=s.a*.8*fa;X.strokeStyle='#ff8a8f';X.lineWidth=4+s.a*8;X.beginPath();X.arc(W/2+ox*.3,ey,s.r,0,PI*2);X.stroke()}
+for(let i=SW.length-1;i>=0;i--){const s=SW[i];s.r+=W*.025*dk;s.a-=.02*dk;if(s.a<=0){SW.splice(i,1);continue}X.globalAlpha=s.a*.8*fa;X.strokeStyle='#8af0ff';X.lineWidth=4+s.a*8;X.beginPath();X.arc(W/2+ox*.3,ey,s.r,0,PI*2);X.stroke()}
 dp*=Math.pow(.985,dk);df*=Math.pow(.9,dk);
 X.globalCompositeOperation='source-over';X.globalAlpha=1;
-if(VGH!=W+H){VGH=W+H;VGG=X0.createRadialGradient(W/2,H*.45,Math.min(W,H)*.35,W/2,H*.45,Math.hypot(W,H)*.6);VGG.addColorStop(0,'rgba(15,5,40,0)');VGG.addColorStop(1,'rgba(15,5,40,.4)')}X.fillStyle=VGG;X.fillRect(0,0,W,H);const n=[8,16,28][S.g-1];const km=Math.max(0,Math.min(1,(kiai-.3)/.4)),lc=`rgb(255,${255-149*km|0},${255-143*km|0})`;
+if(VGH!=W+H){VGH=W+H;VGG=X0.createRadialGradient(W/2,H*.45,Math.min(W,H)*.35,W/2,H*.45,Math.hypot(W,H)*.6);VGG.addColorStop(0,'rgba(2,8,24,0)');VGG.addColorStop(1,'rgba(2,8,24,.4)')}X.fillStyle=VGG;X.fillRect(0,0,W,H);const n=[8,16,28][S.g-1];const km=Math.max(0,Math.min(1,(kiai-.3)/.4)),lc=`rgb(${255-155*km|0},${255-20*km|0},255)`;
 /* flying lines: streaks slide along their own direction and wrap around, length and brightness follow the music */
 for(let i=0;i<n;i++){const v=sfd[i*2%64]/255,k=i%4,t=[0,90,62,-35][k]*PI/180,q=((((hs(i+200)+(.0014+.002*hs(i+210))*fph)%1.3)+1.3)%1.3-.65)*Math.max(W,H);ln((Math.sin(i*12.9)*.5+.5)*W*.9+W*.05+ox*1.6+Math.cos(t)*q,(Math.sin(i*78.2)*.5+.5)*H*.85+H*.05+oy*1.6+Math.sin(t)*q,k,u*(.03+v*.2),lc,(.13+v*.5+fxp*.12)*d*em,u*.012*(1+bp))}
-if(df>.02){X.globalCompositeOperation='lighter';X.globalAlpha=Math.min(1,df*.18)*fa;X.fillStyle='#ffb0b4';X.fillRect(0,0,W,H);X.globalCompositeOperation='source-over';X.globalAlpha=1}
+if(df>.02){X.globalCompositeOperation='lighter';X.globalAlpha=Math.min(1,df*.18)*fa;X.fillStyle='#b4f2ff';X.fillRect(0,0,W,H);X.globalCompositeOperation='source-over';X.globalAlpha=1}
 dvis()}
 function nm(x,y,k,sz,col,a){X.globalAlpha=a;X.fillStyle=col;X.font=`800 ${sz}px system-ui`;X.textAlign='center';X.textBaseline='middle';X.fillText(k+1,x,y+sz*.04);X.textBaseline='alphabetic';X.globalAlpha=1}
 /* spectrum: ring around the title on the start screen, mirrored bars everywhere else */
 /* spectrum colour: taken from the map's background (the most colourful part of the picture; video is re-read about every 1.5 s) and eased towards it.
    No background (or backgrounds switched off) = yellowish green. */
-const VD=[170,230,50],VD2=[238,250,105],VC=[170,230,50],VC2=[238,250,105];let VCS='rgb(170,230,50)',VCS2='rgb(238,250,105)',VCc=null;
+const VD=[140,240,255],VD2=[225,255,252],VC=[140,240,255],VC2=[225,255,252];let VCS='rgb(140,240,255)',VCS2='rgb(225,255,252)',VCc=null;
 /* picture colours -> vivid spectrum colours (hue kept, pushed to strong saturation and a bright-but-not-white lightness; greys become pale white-blue) */
 function lift(c,dh,L2){let r=c[0]/255,g=c[1]/255,b=c[2]/255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;let h=0,sa=0;
 if(d>1e-4){sa=d/(1-Math.abs(2*l-1));h=mx==r?((g-b)/d+6)%6:mx==g?(b-r)/d+2:(r-g)/d+4}
@@ -962,7 +1061,7 @@ if(S.vis&&SA){g.lineCap='round';g.strokeStyle=VCS;g.lineWidth=2.1;g.globalAlpha=
 g.globalAlpha=1;g.shadowColor=VCS;g.shadowBlur=3+bp*9;g.fillStyle='rgba(22,9,14,.82)';g.beginPath();g.arc(cx,cx,R,0,PI*2);g.fill();g.shadowBlur=0;g.strokeStyle=VCS;g.lineWidth=1.4;g.stroke();
 g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.font='800 6.4px system-ui';g.letterSpacing='0px';g.fillText('MUTAP',cx,cx-3.6);g.fillStyle=VCS;g.fillText('SAGA',cx,cx+4.2)}
 function dvis(){vcol();mlg();vzd();if(mode[0]=='i')ttl();if(!S.vis||!SA)return;const u=Math.min(W,H),intro=mode[0]=='i',game=mode=='play'||mode=='free'||mode=='lyr'||mode=='edit';X.save();X.lineCap='round';X.strokeStyle=VCS;X.beginPath();
-if(intro){const R=u*.2*ttk()*1.27,n=NB*2;X.strokeStyle='#ffe3ec';X.lineWidth=Math.max(2,R*PI/n*.78);for(let j=0;j<n;j++){const v=VB[j<NB?j:n-1-j],a=(j+.5)/n*PI*2-PI/2+ttr(),c=Math.cos(a),s=Math.sin(a),L=3+v*u*.095;X.moveTo(W/2+c*R,H/2+s*R);X.lineTo(W/2+c*(R+L),H/2+s*(R+L))}X.globalAlpha=.22;X.lineWidth*=2.8;X.stroke();X.lineWidth/=2.8;X.globalAlpha=.96}
+if(intro){const R=u*.2*ttk()*HK()*1.27,n=NB*2;X.strokeStyle='#ffe3ec';X.lineWidth=Math.max(2,R*PI/n*.78);for(let j=0;j<n;j++){const v=VB[j<NB?j:n-1-j],a=(j+.5)/n*PI*2-PI/2+ttr(),c=Math.cos(a),s=Math.sin(a),L=3+v*u*.095;X.moveTo(W/2+c*R,H/2+s*R);X.lineTo(W/2+c*(R+L),H/2+s*(R+L))}X.globalAlpha=.22;X.lineWidth*=2.8;X.stroke();X.lineWidth/=2.8;X.globalAlpha=.96}
 else{const base=mode=='edit'?EJ():game?H*(1-S.h):H,top=H*(game?.18:.2),st=VW/(NB*2),gr=X.createLinearGradient(0,base,0,base-top);gr.addColorStop(0,VCS);gr.addColorStop(1,VCS2);X.strokeStyle=gr;X.lineWidth=Math.max(2,st*.62);for(let i=0;i<NB;i++){const L=1+VB[i]*top;for(const d of[-1,1]){const x=VW/2+d*(i+.5)*st;X.moveTo(x,base);X.lineTo(x,base-L)}}X.globalAlpha=.2;X.lineWidth*=2.6;X.stroke();X.lineWidth/=2.6;X.globalAlpha=game?.72:.84}
 X.stroke();X.restore()}
 /* circle size 1-10 uses a radius curve; 5 is the size the game had before */
@@ -1290,7 +1389,7 @@ X.fillStyle='#d9545a';X.fillRect(0,0,W*Math.max(0,Math.min(1,now/L.buf.duration)
 function lye(keep){const L=LY;if(!L)return;LY=null;try{L.s.stop()}catch(e){}let n=0;if(keep){L.m.ly=L.L;n=L.U.filter(q=>q[1]!=null).length}
 E.pos=L.a;E.pl=0;$('#ps').value=E.pos;mode='edit';show('#sE');$('#fdn').style.display='none';$('#pz').style.display='';commit();toast(keep?n+' / '+L.U.length+' syllables timed':'Discarded')}
 /* player profile */
-function prof(){mode='prof';show('#sP');const p=S.pf,tp=tpw(),c=(l,v)=>`<div class="cd"><div style="opacity:.7;font-size:13px">${l}</div><div style="font-size:28px;font-weight:800">${v}</div></div>`;
+function prof_old(){mode='prof';show('#sP');const p=S.pf,tp=tpw(),c=(l,v)=>`<div class="cd"><div style="opacity:.7;font-size:13px">${l}</div><div style="font-size:28px;font-weight:800">${v}</div></div>`;
 $('#sP').innerHTML=`<div class="r"><h1 style="font-size:22px;flex:1">PLAYER PROFILE</h1><button class="b" onclick="S.nm=$('#pn').value||'Player';sv();menu()">Back</button></div><input type="text" id="pn" maxlength="20" value="${esc(S.nm)}" style="flex:none" ${olIn()?'disabled':''}>${olProf()}`+c('Total TP',tp.toFixed(2))+c('Total Score'+(S.sg?' (Gapped)':''),Math.floor(S.sg?(p.sg||0):p.sc).toLocaleString())+c('Overall Average',p.n?(p.ac/p.n).toFixed(2)+'%':'—')+c('Plays',p.n)+(tpr().length?'<div style="opacity:.7">Best performances (weighted)</div>':'')+tpr().slice(0,100).map(([k,b],i)=>{const w=Math.pow(.95,i),m=ml().find(m=>m.id==k);return`<div class="cd" style="padding:10px 14px"><b>${i+1}. ${esc(m?m.name:b.nm||'Deleted map')}</b><div style="opacity:.75;font-size:13px">${(b.tp||0).toFixed(1)} TP × ${(w*100).toFixed(0)}% = ${((b.tp||0)*w).toFixed(1)} · ${b.r}</div></div>`}).join('')}
 /* loading screen: offset + background dim */
 let LM=null;
@@ -1299,7 +1398,7 @@ $('#lo').oninput=e=>{if(!LM)return;LM.off=+e.target.value;$('#lov').textContent=
 $('#ld').oninput=e=>{if(!LM)return;LM.dim=+e.target.value;$('#ldv').textContent=Math.round(LM.dim*100)+'%'};
 $('#lf2').oninput=e=>{S.lf=+e.target.value;$('#lf2v').textContent=Math.round(S.lf*100)+'%'};
 /* menu + settings */
-function menu(){if(!S.tt&&!S.pf.n){S.tt=1;sv();sel=1;setTimeout(()=>toast('New here? Try the Tutorial first.'),1200)}sta();mode='menu';show('#sM');IDL=performance.now();rm();mbg();ctr(0);pv(sel);if(NP){NP=0;toast('Tap 📁 to reconnect your Mutap folder')}try{olSync()}catch(e){}}
+function menu(){if(!S.tt&&!S.pf.n){S.tt=1;sv();sel=1;setTimeout(()=>toast('New here? Try the Tutorial first.'),1200)}sta();mode='menu';show('#sM');IDL=performance.now();rm();mbg();ctr(0);pv(sel);if(NP){NP=0;toast('Open Settings > General > Directory settings to reconnect your Mutap folder',6000)}try{olSync()}catch(e){}}
 const fl=v=>{v=Math.round(v||0);return Math.floor(v/60)+':'+String(v%60).padStart(2,'0')},sta=()=>document.documentElement.style.setProperty('--sa',(.9*(1-(S.sa==null?40:S.sa)/100)).toFixed(3));
 let ET=1;function etab(n){ET=n;document.querySelectorAll('#edt .b').forEach((b,i)=>b.classList.toggle('on',i==n));document.querySelectorAll('.edp').forEach((p,i)=>p.classList.toggle('cur',i==n));const b=$('.edb');if(b)b.scrollTop=0}
 let LSH='';
@@ -1324,7 +1423,7 @@ $('#qq').innerHTML=bs(['Low','Normal','Sharp'].map((t,i)=>[t,S.q==i,'S.q='+i+';r
 $('#cc').innerHTML=bs([30,60,0].map(v=>[v||'Unlimited',S.cap==v,'S.cap='+v]));
 $('#oo').innerHTML=bs([['FPS counter',S.fp,'S.fp^=1'],['Auto-optimizer',S.ao,'S.ao^=1'],['Parallax',S.px,'S.px^=1'],['Spectrum visualizer',S.vis,'S.vis^=1'],['Side lights',S.sl,'S.sl^=1'],['Fountain',S.ft,'S.ft^=1'],['Background picture/video',S.bm,'S.bm^=1']]);$('#scr').innerHTML=bs(['Default','Gapped'].map((t,i)=>[t,(S.sg|0)==i,'S.sg='+i]));syncVol();$('#hh').value=S.h;$('#lf').value=S.lf||0;$('#lfv').textContent=Math.round((S.lf||0)*100)+'%';{const e=S.fe==null?100:S.fe;$('#fe').value=e;$('#fev').textContent=e+'%';$('#hx').value=S.hx||0;{const a=S.sa==null?40:S.sa;$('#sa').value=a;$('#sav').textContent=a+'%';sta()}$('#hxv').textContent=(S.hx||0)+' ms'}}
 const pre=i=>{Object.assign(S,[{g:1,q:0,cap:30},{g:2,q:1,cap:0},{g:3,q:2,cap:0}][i]);rs()};
-$('#sI').onclick=async()=>{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>0)}catch(e){}try{DeviceOrientationEvent.requestPermission&&DeviceOrientationEvent.requestPermission().catch(()=>0)}catch(e){}if(mode=='intro'){await au();mode='intro2';TT0=performance.now();$('#sI p').textContent='';setTimeout(()=>{if(mode=='intro2')go()},6000)}else if(mode=='intro2')go()};
+$('#sI').onclick=async()=>{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>0)}catch(e){}try{DeviceOrientationEvent.requestPermission&&DeviceOrientationEvent.requestPermission().catch(()=>0)}catch(e){}if(mode=='intro'){await au();mode='intro2';TT0=performance.now();$('#sI p').textContent='';clearTimeout(HUBT);HUBT=setTimeout(()=>{if(mode=='intro2'&&!HUBO)hubOpen()},620)}else if(mode=='intro2'&&!HUBO)hubOpen()};
 $('#sI').classList.add('on');
 /* ===== song sets: a set shares music, background, lyrics and fountains; each difficulty has its own notes/OD/CS/drop ===== */
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),cid=x=>String(x==null?'':x).replace(/[^\w-]/g,'').slice(0,40),num=(v,d,a,b)=>Number.isFinite(+v)?Math.max(a,Math.min(b,+v)):d,safe=x=>String(x||'Untitled').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_').trim().slice(0,60)||'Untitled';
@@ -1387,10 +1486,10 @@ function rend(){const N=G.n.length,[a,b,c]=G.h,acc=N?(a*300+b*100+c*30)/(N*300)*
 /* info panel: shown at the side after a mutap is tapped */
 function ri(){const m=ml()[sel],p=$('#ip');$('#sb').classList.toggle('sel',!!m);if(!m)return;const all=ml(),ds=all.filter(x=>sid(x)==sid(m)).sort((a,b)=>stars(a)-stars(b)),rs=R.filter(r=>r.mid==m.id).sort((a,b)=>rsv(b)-rsv(a)).slice(0,50),b=S.b[m.id]&&S.b[m.id].rk?S.b[m.id]:null,cs=m.cs==null?5:m.cs,kv=(k,v)=>`<div class="kv"><small>${k}</small><b>${v}</b></div>`;
 p.innerHTML=`<div class="ph"><h2>${esc(m.name)}</h2>${m.art?`<div class="pa">${esc(m.art)}</div>`:''}<div class="dcs">${ds.map(x=>{const q=stars(x);return`<button class="dc${x==m?' cur':''}" onclick="${x==m?'':'pick('+all.indexOf(x)+')'}"><span class="sp" style="background:${scol(q)}">★ ${q.toFixed(2)}</span>${esc(x.dn||'Normal')}</button>`}).join('')}</div></div>
-<div class="pbd"><div class="kg">${kv('NOTES',m.notes.length)}${kv('LENGTH',fl(m.len))}${kv('BPM',tmTxt(m).replace(/^ · | BPM$/g,'')||'—')}${kv('OD',m.od)}${kv('CS',cs.toFixed(1))}${kv('DROP',m.drop+'s')}</div>
+<div class="pbd"><div class="kg">${kv('NOTES',m.notes.length)}${kv('LENGTH',fl(m.len))}${bpk(m,tmTxt(m).replace(/^ · | BPM$/g,'')||'')}${kv('OD',m.od)}${kv('CS',cs.toFixed(1))}${kv('DROP',m.drop+'s')}</div>
 <div class="bst"><div class="rk">${b?b.r:'–'}</div><div class="bt"><b>${b?'Best TP '+b.tp.toFixed(1):olRk(m)=='ranked'?'No ranked score yet':'Unranked · no TP'}</b><small>SS TP ${sst(m).toFixed(1)}${olTag(m)}</small></div></div>
-<div class="rps"><h3>REPLAYS</h3>${rs.length?rs.map(r=>`<div class="rp"><b>${esc(r.player)}</b> · ${rsv(r).toLocaleString()} · ${r.acc.toFixed(2)}% · ${r.r}<div class="mu">${new Date(r.date).toLocaleDateString()} · TP ${r.tp.toFixed(1)}${mlb(r.mods)?' · '+mlb(r.mods):''}</div><div class="r"><button class="b" style="flex:1" onclick="watch('${r.id}')">▶ Watch</button><button class="b" onclick="xrp('${r.id}')">⤓ .msr</button><button class="b" onclick="drp('${r.id}')">🗑</button></div></div>`).join(''):'<div style="opacity:.6;font-size:13px">No replays yet. Finish a play to record one.</div>'}</div>${tmDom(m)}</div>
-<div class="pf"><button class="b pr" style="flex:2" onclick="load(ml()[sel])">▶ Play</button><button class="b" style="flex:1" onclick="edit(ml()[sel])">✎ Edit</button><button class="b" onclick="del()">🗑</button></div>`}
+<details class="rps"><summary>REPLAYS<span>${rs.length}</span></summary>${rs.length?rs.map(r=>`<div class="rp"><b>${esc(r.player)}</b> · ${rsv(r).toLocaleString()} · ${r.acc.toFixed(2)}% · ${r.r}<div class="mu">${new Date(r.date).toLocaleDateString()} · TP ${r.tp.toFixed(1)}${mlb(r.mods)?' · '+mlb(r.mods):''}</div><div class="r"><button class="b" style="flex:1" onclick="watch('${r.id}')">▶ Watch</button><button class="b" onclick="xrp('${r.id}')">⤓ .msr</button><button class="b" onclick="drp('${r.id}')">🗑</button></div></div>`).join(''):'<div style="opacity:.6;font-size:13px">No replays yet. Finish a play to record one.</div>'}</details></div>
+<div class="pf"><button class="b pr" style="flex:2" onclick="fdDo(()=>load(ml()[sel]))">▶ Play</button><button class="b" style="flex:1" onclick="fdDo(()=>edit(ml()[sel]))">✎ Edit</button><button class="b" onclick="del()">🗑</button></div>`}
 $('#imf').onchange=async e=>{const fs=[...e.target.files];e.target.value='';let m=0,r=0,bad=0,last=null;toast('Importing…');for(const f of fs){try{if(/\.msr$/i.test(f.name))r+=await impR(f);else{last=await impM(f);m++}}catch(x){bad++}}
 if(last){sel=ml().indexOf(last[0]);hv=1;pv(sel,1)}rm();toast([m&&m+' mutap'+(m>1?'s':''),r&&r+' replay'+(r>1?'s':''),bad&&bad+' file'+(bad>1?'s':'')+' not readable'].filter(Boolean).join(' · ')||'Nothing new to import')};
 /* ===== storage: Mutap / Songs + Replays, chosen once through the browser's folder permission ===== */
@@ -1456,7 +1555,7 @@ const stPath=k=>AN&&ST[k]?ST[k].p:!ST[k]?'Inside the game (no folder chosen)':!S
 function dirs(f){mode='dir';show('#sD');rd(f)}
 function go(){if(DK&&S.sd==null){menu();stSetup();return}if(ST.sup&&S.sd==null)dirs(1);else menu()}
 async function rd(f){const on=!!ST.root,ok=on&&await stOK('songs'),row=(t,k)=>`<div class="cd"><b>${t}</b>`+(AN&&!DK?`<input type="text" id="pth${k}" value="${esc(ST[k].p)}" style="width:100%;margin:6px 0;flex:none">`:`<div style="opacity:.75;font-size:13px;word-break:break-all;margin:4px 0 8px">${esc(stPath(k))}</div>`)+`<div class="r">`+(AN&&!DK?`<button class="b" style="flex:1" onclick="stTyped('${k}')">Set folder</button>`:DK?`<button class="b" style="flex:1" onclick="stBrowse('${k}')">Choose folder…</button><button class="b" onclick="stOpen('${k}')">Open</button>`:`<button class="b" style="flex:1" onclick="stPick('${k}')">Change folder</button>`)+`<button class="b" onclick="stRst('${k}')">Reset</button></div></div>`;
-$('#sD').innerHTML=`<div class="r"><h1 style="font-size:22px;flex:1">${f?'STORAGE':'DIRECTORY SETTINGS'}</h1><button class="b" onclick="if(S.sd==null)S.sd=0;sv();menu()">${f&&!ok?'Not now':'Done'}</button></div>`+(!ST.sup?'<div class="cd">This version of the game cannot reach phone storage, so mutaps and replays stay inside the game. To get the Mutap folder, run it from the Android app that comes with the game (the android folder). Until then, use Export and 📥 Import to share.</div>':`<div class="cd"><div style="opacity:.85;font-size:14px;margin-bottom:8px">${f&&!ok?'Mutap Saga keeps your mutaps and replays in a folder called Mutap (Songs and Replays). Allow the game to manage your files to create it.':ok?'Allowed. Mutap Saga manages the folders below.':on?'Permission expired. Allow access again.':'Not allowed yet.'}</div><button class="b" style="width:100%" onclick="${on&&!ok?'stAsk()':'stSetup()'}">${on&&!ok?'Allow access again':ok?(DK?'Use the default folder again':'Choose a different location'):(DK?'Create the Mutap folder':'Allow Mutap Saga to manage files')}</button></div>`+(on?row('Mutap directory (Songs)','songs')+row('Replay directory (Replays)','reps')+'<button class="b" onclick="stScan(1)">↻ Rescan folders</button>':''))}
+$('#sD').innerHTML=`<div class="r"><h1 style="font-size:22px;flex:1">${f?'STORAGE':'DIRECTORY SETTINGS'}</h1><button class="b" onclick="if(S.sd==null)S.sd=0;sv();bkd()">${f&&!ok?'Not now':'Done'}</button></div>`+(!ST.sup?'<div class="cd">This version of the game cannot reach phone storage, so mutaps and replays stay inside the game. To get the Mutap folder, run it from the Android app that comes with the game (the android folder). Until then, use Export and 📥 Import to share.</div>':`<div class="cd"><div style="opacity:.85;font-size:14px;margin-bottom:8px">${f&&!ok?'Mutap Saga keeps your mutaps and replays in a folder called Mutap (Songs and Replays). Allow the game to manage your files to create it.':ok?'Allowed. Mutap Saga manages the folders below.':on?'Permission expired. Allow access again.':'Not allowed yet.'}</div><button class="b" style="width:100%" onclick="${on&&!ok?'stAsk()':'stSetup()'}">${on&&!ok?'Allow access again':ok?(DK?'Use the default folder again':'Choose a different location'):(DK?'Create the Mutap folder':'Allow Mutap Saga to manage files')}</button></div>`+(on?row('Mutap directory (Songs)','songs')+row('Replay directory (Replays)','reps')+'<button class="b" onclick="stScan(1)">↻ Rescan folders</button>':''))}
 const BOOT=(async()=>{try{if(AN){if(AN.hasAccess())await mig();const q=S.np;if(q&&q.root){ST.root=new ND(q.root);ST.songs=new ND(q.songs);ST.reps=new ND(q.reps);if(AN.hasAccess())stScan().then(()=>qq(()=>stPush('songs'))).then(()=>qq(()=>stPush('reps')));else if(S.sd)NP=1}return}if(!ST.sup)return;for(const k of['root','songs','reps']){const h=await ida('h:'+k);if(h)ST[k]=h}if(ST.songs){if(await stOK('songs'))stScan().then(()=>qq(()=>stPush('songs')));else if(S.sd)NP=1}}catch(e){}})();
 
 /* editor */
@@ -1610,7 +1709,7 @@ for(let i=i1;i>=i0;i--){const y=jy-((i+.5)/100-E.pos)*sp;X.lineTo(cx+Math.min(1,
 /* main loop */
 function ao(dt){if(!S.ao||!(mode=='play'||mode=='menu'||mode=='free'||mode=='edit')||!(dt>0)){lowT=0;return}if(fp<Math.min(S.cap||60,60)*.82)lowT+=dt;else lowT=0;if(lowT>2000){lowT=0;fp=60;if(S.g>1){S.g--;toast('Auto-optimizer: graphics '+['Low','Medium'][S.g-1]);sv()}else if(S.q>0){S.q--;rs();toast('Auto-optimizer: lower resolution');sv()}}}
 let wm=0,wv=0,wt=0,jm=0,jv=0;
-function fr(t){requestAnimationFrame(fr);if(IV)return;const dt=t-lt;if(DK){const r=t-(fr.r||t);fr.r=t;if(r>2&&r<40)MI+=(r-MI)*.05}if(S.cap&&dt<1000/S.cap-(DK?MI*.5:3))return;lt=t;frT=t;const j0=performance.now();vwu();if(dt<500)wm=Math.max(wm,dt);if(t-wt>1000){wv=wm;wm=0;jv=jm;jm=0;wt=t}fdt=Math.max(1,Math.min(100,dt||16.7));dk=Math.max(.1,Math.min(3,dt/16.67||1));if(dt>0&&dt<500)fp+=(1000/dt-fp)*.1;par(t);ax+=dt;if(ax>=14||!(ax>=0)){const sd=fdt,sk=dk;fdt=Math.max(1,Math.min(100,ax));dk=Math.max(.1,Math.min(3,ax/16.67));fx();fdt=sd;dk=sk;ax=0}fxu();bgc(mode=='play'?.35+(G.bk||0)*.3:1);if(mode=='play')gp();else if(mode=='edit')ed();else if(mode=='free')fm();else if(mode=='lyr')lym();else{mus();pvt();if(mode=='set')btns(H*(1-S.h));if(mode[0]=='i'){const t=$('#ti');t.style.transform=`scale(${ttk()})`}}
+function fr(t){requestAnimationFrame(fr);if(IV)return;const dt=t-lt;if(DK){const r=t-(fr.r||t);fr.r=t;if(r>2&&r<40)MI+=(r-MI)*.05}if(S.cap&&dt<1000/S.cap-(DK?MI*.5:3))return;lt=t;frT=t;const j0=performance.now();vwu();if(dt<500)wm=Math.max(wm,dt);if(t-wt>1000){wv=wm;wm=0;jv=jm;jm=0;wt=t}fdt=Math.max(1,Math.min(100,dt||16.7));dk=Math.max(.1,Math.min(3,dt/16.67||1));if(dt>0&&dt<500)fp+=(1000/dt-fp)*.1;par(t);ax+=dt;if(ax>=14||!(ax>=0)){const sd=fdt,sk=dk;fdt=Math.max(1,Math.min(100,ax));dk=Math.max(.1,Math.min(3,ax/16.67));fx();fdt=sd;dk=sk;ax=0}fxu();bgc(mode=='play'?.35+(G.bk||0)*.3:1);if(mode=='play')gp();else if(mode=='edit')ed();else if(mode=='free')fm();else if(mode=='lyr')lym();else{mus();pvt();if(mode=='set'&&stTab.k=='g')btns(H*(1-S.h));if(mode[0]=='i'){const t=$('#ti');t.style.transform=`scale(${ttk()})`}}
 if(S.fp){X.font='600 12px monospace';X.textAlign='right';X.fillStyle=fp>=50?'#7f7':fp>=30?'#fd5':'#f66';X.fillText(Math.round(fp)+' FPS · slowest '+Math.round(wv)+' ms · game '+jv.toFixed(1)+' ms',W-8,H-6)}
 ao(dt);const jd=performance.now()-j0;if(jd>jm)jm=jd}
 requestAnimationFrame(fr);
@@ -1681,7 +1780,7 @@ const olAv=(me,c)=>me&&me.avatar?`<img class="${c||'oav'}" src="${me.avatar}">`:
 const olCt=v=>`<select id="olc" style="flex:1;min-width:0;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:10px"><option value="">Country (optional)</option>${Object.entries(OLS.ct||{}).sort((a,b)=>a[1].localeCompare(b[1])).map(([k,n])=>`<option value="${k}" ${k==v?'selected':''} style="color:#000">${esc(n)}</option>`).join('')}</select>`;
 async function olOpen(){mode='onl';show('#sOn');OLS.view='home';olRender();if(olU()){olPing();if(!OLS.ct)try{OLS.ct=await olApi('/api/countries');olRender()}catch(e){}if(olIn()){olMe().then(()=>{if(mode=='onl'&&OLS.view=='home')olRender()}).catch(()=>{if(mode=='onl')olRender()})}}}
 function olRender(){const el=$('#sOn'),me=S.on.me;
- let h=`<div class="r"><h1 style="font-size:22px;flex:1">ONLINE</h1><button class="b" onclick="menu()">Back</button></div>
+ let h=`<div class="r"><h1 style="font-size:22px;flex:1">ONLINE</h1><button class="b" onclick="hub()">‹ Back</button></div>
 <div class="oc"><div id="osm" class="olm">${OLS.pst||'Connecting to the server…'}</div></div>`;
  if(OLS.view=='up')h+=olUpHtml();else if(!S.on.t&&OLS.view=='mc')h+=emCode();else if(!S.on.t&&OLS.view=='mr1')h+=emRec1();else if(!S.on.t&&OLS.view=='mr2')h+=emRec2();else if(!S.on.t){
   h+=`<div class="oc"><div class="r"><button class="b${OLS.tab=='login'?' on':''}" style="flex:1" onclick="OLS.tab='login';olRender()">Log in</button><button class="b${OLS.tab=='reg'?' on':''}" style="flex:1" onclick="OLS.tab='reg';olRender()">Create account</button></div>
@@ -1787,7 +1886,7 @@ function muMsg(m){switch(m.t){
 /* ---------- multiplayer: lobby with global chat ---------- */
 async function muOpen(){if(!olIn()){toast('Log in on the Online screen first');return}try{toast('Connecting…',2500);await muConn()}catch(e){return toast(e.message,6000)}MU.room?muShowRoom():muLobby()}
 function muLobby(){mode='mlb';show('#sLb');clearInterval(MU.rp);
- $('#sLb').innerHTML=`<div class="r"><h1 style="font-size:20px;flex:1">MULTIPLAYER</h1><button class="b pr" onclick="duelOpen()">⚔ Duel Matchmake</button><button class="b" onclick="muClose();olOpen()">← Back</button></div>
+ $('#sLb').innerHTML=`<div class="r"><h1 style="font-size:20px;flex:1">MULTIPLAYER</h1><button class="b pr" onclick="duelOpen()">⚔ Duel Matchmake</button><button class="b" onclick="muClose();hub()">← Back</button></div>
 <div class="cols"><div class="lf"><div class="oc"><div class="olh">CREATE A ROOM</div><div class="r" style="flex-wrap:nowrap"><input type="text" id="mcn" maxlength="30" placeholder="Room name"><select id="mcm" style="width:70px;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:10px">${[2,3,4,5,6,7,8].map(n=>`<option value="${n}" ${n==8?'selected':''} style="color:#000">${n}</option>`).join('')}</select></div><div class="r" style="flex-wrap:nowrap"><input type="text" id="mcp" maxlength="20" placeholder="Password (optional, also used to join locked rooms)"><button class="b pr" onclick="muCreate()">Create</button></div></div>
 <div class="oc"><div class="olh">JOIN WITH A CODE</div><div class="r" style="flex-wrap:nowrap"><input type="text" id="mjc" maxlength="8" placeholder="ABCD" autocapitalize="characters"><button class="b" onclick="muJoin($('#mjc').value.trim())">Join</button></div></div>
 <div class="r"><div class="olh" style="flex:1">ROOMS <span id="mon" style="text-transform:none;letter-spacing:0"></span></div><button class="b" onclick="muSend({t:'rooms'})">↻</button></div><div id="mrl" class="olist"><div class="olm" style="padding:16px;text-align:center">Loading rooms…</div></div></div>
@@ -1940,11 +2039,11 @@ function muStands(){const m=MU.res,el=$('#sRs');if(!m)return;const old=$('#rss')
  d.innerHTML=`<div class="rsw"><div class="r"><b style="flex:1;letter-spacing:.16em">STANDINGS</b><button class="b" onclick="muStands()">Close</button></div><div class="olist">${m.r.map(x=>`<div class="mcp${x.u==MU.id?' self':''}"><span class="pl">${x.dnf?'—':x.rank}</span><span class="mn">${esc(x.n)} ${olFl(x.cc)}</span><span class="mmd">${muChips(x.mods||{k:[]})}</span><span class="ma">${x.dnf?'left':x.acc.toFixed(2)+'%'}</span><b class="ms">${rsN(x.sc)}</b></div>`).join('')}</div></div>`;el.appendChild(d)}
 
 /* ===================== UPDATES: Update Available popup, Find Update ===================== */
-const BUILD=39,UPD_REPO='https://github.com/Daneyxxxx/Mutap-Saga',UPD={later:0,pend:null,busy:0,open:0,dl:0,last:0,repo:''};
+const BUILD=40,UPD_REPO='https://github.com/Daneyxxxx/Mutap-Saga',UPD={later:0,pend:null,busy:0,open:0,dl:0,last:0,repo:''};
 /* which app is this: android, windows, mac, or '' for a plain browser (no updates there) */
 const olPf=()=>{try{const q=new URLSearchParams(location.search).get('pf');if(q=='android'||q=='windows'||q=='mac')return q}catch(e){}const D=window.MutapDesktop;if(D)return D.platform=='win32'?'windows':D.platform=='darwin'?'mac':'';return window.MutapNative||/Android/i.test(navigator.userAgent||'')?'android':''};
 const updMb=n=>(n/1048576).toFixed(n<10485760?2:1)+' MB',updName={android:'Android',windows:'Windows',mac:'macOS'};
-const updSafe=()=>mode=='menu'||mode=='set'||mode=='onl'||mode=='prof'||mode=='dir'||mode=='obr';
+const updSafe=()=>mode=='menu'||mode=='hub'||mode=='set'||mode=='onl'||mode=='prof'||mode=='dir'||mode=='obr';
 const updIs=()=>!!UPD.open;
 function updSt(t){const e=$('#fus');if(e)e.textContent=t}
 async function updCheck(man){const pf=olPf();if(!pf){if(man)toast('Updates are for the Android, Windows and macOS apps');return}
@@ -2473,7 +2572,7 @@ let TT0=0;
 /* the disc breathes, jumps with the beat and pops when the player taps */
 const ttk=()=>{const n=performance.now(),p=TT0?Math.max(0,1-(n-TT0)/650):0;return 1+bp*.03+Math.sin(n/1000*1.7)*.008+Math.sin(p*Math.PI)*.07};
 const ttr=()=>performance.now()/1000*.05;
-function ttl(){const u=Math.min(W,H),cx=W/2,cy=H/2,n=performance.now(),t=n/1000,k=ttk(),R=u*.2*k;
+function ttl(){const u=Math.min(W,H),cx=W/2,cy=H/2,n=performance.now(),t=n/1000,k=ttk(),R=u*.2*k*HK();if(R<2)return;
  X.save();X.lineCap='round';
  /* glow behind everything */
  let g=X.createRadialGradient(cx,cy,R*.7,cx,cy,R*2.3);g.addColorStop(0,'rgba(255,70,100,.6)');g.addColorStop(1,'rgba(255,70,100,0)');
@@ -2599,4 +2698,101 @@ function stOpen(k){try{MutapDesktop.openFolder(ST[k].p)}catch(e){}}
 addEventListener('dragover',e=>{e.preventDefault()});
 addEventListener('drop',e=>{e.preventDefault();const fs=[...((e.dataTransfer&&e.dataTransfer.files)||[])].filter(f=>/\.(mts|msr)$/i.test(f.name));
  if(!fs.length)return toast('Drop .mts (mutap) or .msr (replay) files here');const f=$('#imf').onchange;if(f)f({target:{files:fs,value:''}})});
+
+/* ===== build 40: main menu hub, black fades, profile, settings tabs ===== */
+let HUBO=0,HUBT=0,HSt=0,HSd=0,HSv=0,FDA=0,FDB=0,FDQ=null,DRS=0;
+const HEA=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+/* how much of the disc is left (1 = whole, 0 = split into the four shapes); the clock only moves while it is changing */
+function HK(){if(HSd){const p=Math.min(1,(performance.now()-HSt)/700);HSv=HSd>0?p:1-p;if(p>=1)HSd=0}return Math.max(0,1-HEA(HSv))}
+function hsDir(d){HK();const v=HSv;HSd=d;HSt=performance.now()-(d>0?v:1-v)*700}
+/* ---- black fade: 0.3 s to black, the screen changes, 0.3 s back = 0.6 s. Only button presses that change the screen use it. ---- */
+const FDOK=new Set(['#sHm','#sM','#sS','#sP','#sOn','#sD','#sCr','#sLb','#sRm','#sBr','#sE']);
+let FDP=0;
+function fdShow(q){
+ if(FDP){FDQ=q;return}
+ if(FDB||!(performance.now()-FDA<350&&FDOK.has(q[0]))){show0(...q);return}
+ FDB=1;FDP=1;FDQ=q;FDA=0;const o=$('#fdk');o.classList.add('on');
+ setTimeout(()=>{FDP=0;show0(...FDQ);if(mode=='menu')ctr(0);o.classList.remove('on');setTimeout(()=>{FDB=0},300)},300)}
+function fdDo(fn){
+ if(FDB)return;FDB=1;const o=$('#fdk');o.classList.add('on');
+ setTimeout(()=>{try{fn()}catch(e){toast('Error: '+e.message)}o.classList.remove('on');setTimeout(()=>{FDB=0},300)},300)}
+document.addEventListener('click',e=>{const t=e.target&&e.target.closest&&e.target.closest('button,.b,[onclick]');if(t)FDA=performance.now()},true);
+/* ---- player numbers for the menu card and the profile screen ---- */
+function pinfo(){const m=olIn()&&S.on.me?S.on.me:null,p=S.pf||{};
+ if(m){const rk=m.rank||{};return{on:1,id:m.id,name:m.name,av:m.avatar||'',country:m.country||'',bio:m.bio||'',tp:+m.tp||0,acc:+m.acc||0,place:rk.tp||0,cc:rk.cc||0,rs:+m.rs||0,rg:+m.rg||0,plays:+m.plays||0,maps:+m.maps||0}}
+ return{on:0,id:'',name:S.nm||'Player',av:'',country:'',bio:'',tp:tpw(),acc:p.n?p.ac/p.n:0,place:0,cc:0,rs:+p.sc||0,rg:+p.sg||0,plays:p.n||0,maps:tpr().length}}
+const hAv=(p,c)=>p.av?`<img class="hav ${c||''}" src="${esc(p.av)}" alt="">`:`<div class="hav ${c||''}">${esc(String(p.name||'?').charAt(0).toUpperCase())}</div>`;
+function hubCard(){const p=pinfo(),e=$('#mzc');if(!e)return;
+ e.innerHTML=`<div class="mc1">${hAv(p)}<div class="mcn"><b>${esc(String(p.name))}</b><small>${p.on?'Online · UID #'+esc(String(p.id)):'Offline player'}</small></div></div><div class="mcs"><div><small>TP</small><b>${p.tp.toFixed(1)}</b></div><div><small>ACCURACY</small><b>${p.acc?p.acc.toFixed(1)+'%':'—'}</b></div><div><small>PLACE</small><b>${p.place?'#'+p.place:'—'}</b></div></div>`}
+/* ---- the menu: tap the disc, it splits into Solo / Multiplayer / Profile / Settings ---- */
+function hubOpen(){if(HUBO)return;HUBO=1;clearTimeout(HUBT);hubCard();$('#sHm').classList.add('on');hsDir(1);$('#sI').classList.add('hs');
+ const b=$('#mzb');b.classList.remove('go');void b.offsetWidth;requestAnimationFrame(()=>{b.classList.add('go');$('#mzc').classList.add('in')});
+ HUBT=setTimeout(()=>{if(HUBO){mode='hub';$('#sI').classList.remove('on')}},780);
+ if(olIn())olMe().then(()=>{if(HUBO)hubCard()}).catch(()=>0)}
+function hubClose(e){if(e&&e.target.closest&&e.target.closest('.mzn,#mzc'))return;if(!HUBO||mode!='hub'||performance.now()-HSt<900)return;
+ HUBO=0;mode='intro2';hsDir(-1);const b=$('#mzb');b.classList.remove('go');$('#mzc').classList.remove('in');$('#sI').classList.add('on');requestAnimationFrame(()=>$('#sI').classList.remove('hs'));
+ clearTimeout(HUBT);HUBT=setTimeout(()=>{if(!HUBO)$('#sHm').classList.remove('on')},720)}
+/* back to the menu from Solo, Profile, Settings, Online and Multiplayer: the disc stays split */
+function hub(){clearTimeout(HUBT);mode='hub';HUBO=1;HSd=0;HSv=1;hubCard();const b=$('#mzb');b.classList.add('nt','go');$('#mzc').classList.add('in');void b.offsetWidth;requestAnimationFrame(()=>b.classList.remove('nt'));
+ $('#sI').classList.remove('on');$('#sI').classList.add('hs');show('#sHm');HSt=performance.now()-2000;
+ if(olIn())olMe().then(()=>{if(mode=='hub')hubCard()}).catch(()=>0)}
+function hubGo(k){
+ if(k=='solo')return go();
+ if(k=='mp'){if(olIn()){FDA=performance.now()+5000;muOpen()}else olOpen();return}
+ if(k=='prof')return prof();
+ if(k=='set')return stg()}
+function stg(){rset();mode='set';show('#sS')}
+function bkd(){if(DRS){DRS=0;stg();return}menu()}
+/* ---- Settings: split into tabs without touching the controls themselves ---- */
+function stTab(k){const s=$('#sS');s.querySelectorAll('.mzp').forEach(p=>p.classList.toggle('cur',p.dataset.p==k));s.querySelectorAll('.mzt .b').forEach(b=>b.classList.toggle('on',b.dataset.p==k));s.scrollTop=0;stTab.k=k}
+(function(){const s=$('#sS');if(!s||s.dataset.mz)return;s.dataset.mz=1;
+ const MAP={'Music volume':'a','Effects volume':'a','Hitsounds':'a','Hitsound delay':'a','Sound output':'a','Approach circles':'g','Scoring':'g','Button layout':'g','Button height':'g','Lyric faintness':'g','Effect intensity':'g','Keybinds':'g','Optimizer presets':'v','Graphics intensity':'v','Resolution':'v','FPS limit':'v','Fountain intensity':'v','Parallax strength':'v','Display mode':'v','Window size':'v','Refresh rate':'v','Selection transparency':'i'};
+ const NM={a:'Audio',g:'Gameplay',v:'Graphics',i:'Interface',o:'General'},P={};for(const k in NM){const d=document.createElement('div');d.className='mzp';d.dataset.p=k;P[k]=d}
+ const head=s.firstElementChild;let cur='o';
+ for(const e of[...s.children].slice(1)){const t=e.tagName=='DIV'&&!e.className&&!e.id?e.textContent.trim():'';
+  if(t=='DESKTOP'){e.remove();continue}
+  if(t)for(const k in MAP)if(t.startsWith(k)){cur=MAP[k];break}
+  P[cur].appendChild(e)}
+ const hd=document.createElement('div');hd.className='mzs';const tb=document.createElement('div');tb.className='mzt';
+ tb.innerHTML=Object.entries(NM).map(([k,n])=>`<button class="b" data-p="${k}">${n}</button>`).join('');tb.onclick=e=>{const b=e.target.closest('button');if(b)stTab(b.dataset.p)};
+ hd.append(head,tb);s.append(hd);for(const k in P)s.append(P[k]);stTab('a')})();
+/* ---- Profile ---- */
+function prof(){mode='prof';show('#sP');const p=pinfo(),n=v=>Math.floor(v||0).toLocaleString(),t=(k,v,c)=>`<div class="kv${c?' '+c:''}"><small>${k}</small><b>${v}</b></div>`;
+ const perf=tpr().slice(0,100).map(([k,b],i)=>{const w=Math.pow(.95,i),m=ml().find(m=>m.id==k);return`<div class="cd" style="padding:10px 14px"><b>${i+1}. ${esc(m?m.name:b.nm||'Deleted map')}</b><div style="opacity:.75;font-size:13px">${(b.tp||0).toFixed(1)} TP × ${(w*100).toFixed(0)}% = ${((b.tp||0)*w).toFixed(1)} · ${b.r}</div></div>`}).join('');
+ $('#sP').innerHTML=`<div class="r"><button class="b" onclick="S.nm=($('#pn')&&$('#pn').value.trim())||S.nm||'Player';sv();hub()">‹ Back</button><h1 style="font-size:22px;flex:1">PROFILE</h1><button class="b" onclick="S.nm=($('#pn')&&$('#pn').value.trim())||S.nm||'Player';sv();olOpen()">🌐 Online account</button></div>
+<div class="mpf">${hAv(p,'big')}<div class="mpi">${p.on?`<div class="nm">${esc(String(p.name))} ${olFl(p.country)}</div><div class="olm">UID #${esc(String(p.id))}</div>${p.bio?`<div class="mpb">${esc(String(p.bio))}</div>`:''}`:`<div class="olm">Your name</div><input type="text" id="pn" maxlength="20" value="${esc(String(p.name))}"><div class="olm">Offline profile. Log in on the Online account page to get a place on the leaderboard.</div>`}</div></div>
+<div class="mpg">${t('TP',p.tp.toFixed(2),'big')}${t('RANK PLACE',p.place?'#'+p.place:'—','big')}${t('COUNTRY PLACE',p.cc?'#'+p.cc:'—')}${t('STANDARD SCORE',n(p.rs))}${t('GAPPED SCORE',n(p.rg))}${t('ACCURACY',p.acc?p.acc.toFixed(2)+'%':'—')}${t('PLAYS',n(p.plays))}${t('MUTAPS SCORED',n(p.maps))}</div>
+${perf?'<div class="mph">BEST PERFORMANCES · WEIGHTED</div>'+perf:''}`}
+/* the BPM tile in the song info: hold it to hear the tempo */
+const bpk=(m,t)=>{const a=m.tm;if(!a||!a.length)return`<div class="kv"><small>BPM</small><b>${t||'—'}</b></div>`;const p=a[0];return`<button class="kv bpc bpt" style="--bl:${(60/p.bpm).toFixed(3)}s" oncontextmenu="return false" onpointerdown="tmHold.d=1;tmHold(1,${p.bpm},${p.sig});this.classList.add('pl')"><small>BPM · HOLD</small><b>${t||tmF(p.bpm)}</b></button>`};
+
+/* ===== Discord Rich Presence (desktop app): what you are doing is sent to the Discord app on this computer ===== */
+const DCP=window.MutapDesktop&&window.MutapDesktop.presence?window.MutapDesktop:null;
+let DCL='',DCS={set:0,on:0};
+function dcText(){
+ const nm=m=>String(m&&m.name||'Mutap').trim()||'Mutap',dn=m=>String(m&&m.dn||'Normal').trim()||'Normal',pl=m=>'Playing '+nm(m)+' | '+dn(m);
+ if(mode=='play'&&G&&G.m)return pl(G.m);
+ if(mode=='load'&&LM)return pl(LM);
+ if(mode=='edit'||mode=='free'||mode=='lyr')return'Making a Mutap';
+ if(DU&&DU.on)return'In a Duel';
+ if(mode=='mrm'||mode=='mrs')return'In Multiplayer Room';
+ if(mode=='mlb')return'In Multiplayer Lobby';
+ if(mode=='res')return'Viewing Results';
+ if(mode=='menu')return'In Solo Lobby';
+ if(mode=='set'||mode=='dir'||mode=='cr')return'In Settings';
+ if(mode=='prof')return'Viewing Profile';
+ if(mode=='onl'||mode=='obr')return'In Online Menu';
+ if(mode=='intro'||mode=='intro2')return'On the Title Screen';
+ return'In Main Menu'}
+function dcPush(force){
+ if(!DCP)return;
+ const st=r=>{if(r)DCS=r;dcRows(1)};
+ if(S.dc===0){if(DCL!=='off'||force){DCL='off';DCP.presence({off:1}).then(st).catch(()=>0)}return}
+ const t=dcText(),u=String(S.nm||'Player'),k=t+'\n'+u;
+ if(k===DCL&&!force)return;DCL=k;DCP.presence({details:t,state:u}).then(st).catch(()=>0)}
+function dcRows(soft){const r=$('#dcr'),s=$('#dcs');if(!r)return;
+ if(!soft)r.innerHTML=bs([['On',S.dc!==0,'S.dc=1;sv();dcPush(1)'],['Off',S.dc===0,'S.dc=0;sv();dcPush(1)']]);
+ if(s)s.textContent=!DCP?'· not available':!DCS.set?'· not set up (see DISCORD-SETUP.txt)':S.dc===0?'· off':DCS.on?'· connected':'· waiting for the Discord app'}
+{const _rs=rset;rset=function(){const r=_rs.apply(this,arguments);dcRows();return r}}
+setInterval(()=>{try{dcPush()}catch(e){}},1500);setTimeout(()=>dcPush(1),2500);
 </script></body></html>

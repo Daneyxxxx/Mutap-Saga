@@ -90,14 +90,15 @@ jobs:
       - name: Check the APK is signed with the saved key
         run: |
           apk=project/app/build/outputs/apk/debug/app-debug.apk
-          norm() { tr -d ':[:space:]' | tr 'A-F' 'a-f'; }
-          want=$(keytool -list -v -keystore debug.keystore -storepass android 2>/dev/null | grep -E '^[[:space:]]*SHA256:' | head -n 1 | sed 's/^[^:]*: *//' | norm || true)
+          # pulls the 64-digit fingerprint out of a line, whatever the line looks like around it
+          norm() { tr -d ':' | grep -oiE '[0-9a-f]{64}' | head -n 1 | tr 'A-F' 'a-f'; }
+          want=$(keytool -list -v -keystore debug.keystore -storepass android 2>/dev/null | grep -E '^[[:space:]]*SHA256:' | head -n 1 | norm || true)
           ab=$(ls -d "${ANDROID_HOME:-/nonexistent}"/build-tools/* 2>/dev/null | sort -V | tail -n 1 || true)
           if [ -z "$ab" ] || [ ! -x "$ab/apksigner" ]; then
             echo "::error::apksigner was not found on the build machine, so the signing key cannot be checked"
             exit 1
           fi
-          signer() { "$ab/apksigner" verify --print-certs "$apk" 2>&1 | grep -i 'certificate SHA-256 digest' | head -n 1 | sed 's/^[^:]*: *//' | norm || true; }
+          signer() { "$ab/apksigner" verify --print-certs "$apk" 2>&1 | grep -i 'certificate SHA-256 digest' | head -n 1 | norm || true; }
           got=$(signer)
           echo "Saved key (debug.keystore):   $want"
           echo "Key the APK was signed with:  $got"

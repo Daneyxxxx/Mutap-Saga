@@ -3,6 +3,8 @@ on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-24.04
+    env:
+      MUTAP_BUILD: ${{ github.run_number }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -52,19 +54,57 @@ jobs:
           else
             echo "::warning::mutap-saga-icons.zip is not on the main page of the repo, so the old app icon is used"
           fi
-      # The same signing key every build, so a new APK installs over the old one
+      # The same signing key every build, so a new APK installs over the old one.
+      # If debug.keystore is missing the build stops here: a random key would give "App not installed" on your phone.
       - name: Use the saved signing key
         run: |
-          if [ -f debug.keystore ]; then
-            dir="${ANDROID_USER_HOME:-$HOME/.android}"
-            mkdir -p "$dir"
-            cp debug.keystore "$dir/debug.keystore"
-          else
-            echo "::warning::debug.keystore is not on the main page of the repo, so this APK will not install over your next one"
+          if [ ! -f debug.keystore ]; then
+            echo "::error::debug.keystore is not on the main page of the repo. Without it every APK gets a new key and will not install over the old one. Upload debug.keystore to the main page, then run this again."
+            exit 1
           fi
+          cp debug.keystore project/app/mutap.keystore
+          dir="${ANDROID_USER_HOME:-$HOME/.android}"
+          mkdir -p "$dir"
+          cp debug.keystore "$dir/debug.keystore"
+          cat >> project/app/build.gradle.kts <<'EOF'
+
+          android {
+              signingConfigs {
+                  getByName("debug") {
+                      storeFile = file("mutap.keystore")
+                      storePassword = "android"
+                      keyAlias = "androiddebugkey"
+                      keyPassword = "android"
+                  }
+              }
+              defaultConfig {
+                  versionCode = System.getenv("MUTAP_BUILD")?.toIntOrNull() ?: 1
+                  versionName = "1.0." + (System.getenv("MUTAP_BUILD") ?: "1")
+              }
+          }
+          EOF
       - name: Build APK
         run: gradle assembleDebug --no-daemon
         working-directory: project
+      # The build stops if the APK was not signed with debug.keystore, instead of giving you an APK that will not install
+      - name: Check the APK is signed with the saved key
+        run: |
+          apk=project/app/build/outputs/apk/debug/app-debug.apk
+          norm() { tr -d ':[:space:]' | tr 'A-F' 'a-f'; }
+          want=$(keytool -list -keystore debug.keystore -storepass android 2>/dev/null | grep -i 'SHA-256' | head -n 1 | sed 's/^[^:]*: *//' | norm)
+          ab=$(ls -d "${ANDROID_HOME:-/nonexistent}"/build-tools/* 2>/dev/null | sort -V | tail -n 1)
+          if [ -n "$ab" ] && [ -x "$ab/apksigner" ]; then
+            got=$("$ab/apksigner" verify --print-certs "$apk" | grep -i 'certificate SHA-256 digest' | head -n 1 | sed 's/^[^:]*: *//' | norm)
+          else
+            got=$(keytool -printcert -jarfile "$apk" 2>/dev/null | grep -i 'SHA256' | head -n 1 | sed 's/^[^:]*: *//' | norm)
+          fi
+          echo "Saved key: $want"
+          echo "APK key:   $got"
+          if [ -z "$want" ] || [ "$want" != "$got" ]; then
+            echo "::error::The APK is NOT signed with debug.keystore, so it would not install over your old one."
+            exit 1
+          fi
+          echo "::notice::Signed with the saved key (${got:0:16}...). Build number $MUTAP_BUILD. It installs over the old app if that was made with this key."
       - name: Check which game is in the APK
         run: |
           v=$(unzip -p project/app/build/outputs/apk/debug/app-debug.apk assets/mutap-saga.html | grep -o '>build [0-9][^<]*' | head -n 1 | cut -c2- || true)

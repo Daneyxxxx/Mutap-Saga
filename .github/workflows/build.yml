@@ -86,22 +86,29 @@ jobs:
       - name: Build APK
         run: gradle assembleDebug --no-daemon
         working-directory: project
-      # The build stops if the APK was not signed with debug.keystore, instead of giving you an APK that will not install
+      # Whatever Gradle did, the APK is signed with debug.keystore here. The build stops if that is not the case, instead of giving you an APK that will not install.
       - name: Check the APK is signed with the saved key
         run: |
           apk=project/app/build/outputs/apk/debug/app-debug.apk
           norm() { tr -d ':[:space:]' | tr 'A-F' 'a-f'; }
-          want=$(keytool -list -keystore debug.keystore -storepass android 2>/dev/null | grep -i 'SHA-256' | head -n 1 | sed 's/^[^:]*: *//' | norm)
-          ab=$(ls -d "${ANDROID_HOME:-/nonexistent}"/build-tools/* 2>/dev/null | sort -V | tail -n 1)
-          if [ -n "$ab" ] && [ -x "$ab/apksigner" ]; then
-            got=$("$ab/apksigner" verify --print-certs "$apk" | grep -i 'certificate SHA-256 digest' | head -n 1 | sed 's/^[^:]*: *//' | norm)
-          else
-            got=$(keytool -printcert -jarfile "$apk" 2>/dev/null | grep -i 'SHA256' | head -n 1 | sed 's/^[^:]*: *//' | norm)
+          want=$(keytool -list -v -keystore debug.keystore -storepass android 2>/dev/null | grep -E '^[[:space:]]*SHA256:' | head -n 1 | sed 's/^[^:]*: *//' | norm || true)
+          ab=$(ls -d "${ANDROID_HOME:-/nonexistent}"/build-tools/* 2>/dev/null | sort -V | tail -n 1 || true)
+          if [ -z "$ab" ] || [ ! -x "$ab/apksigner" ]; then
+            echo "::error::apksigner was not found on the build machine, so the signing key cannot be checked"
+            exit 1
           fi
-          echo "Saved key: $want"
-          echo "APK key:   $got"
+          signer() { "$ab/apksigner" verify --print-certs "$apk" 2>&1 | grep -i 'certificate SHA-256 digest' | head -n 1 | sed 's/^[^:]*: *//' | norm || true; }
+          got=$(signer)
+          echo "Saved key (debug.keystore):   $want"
+          echo "Key the APK was signed with:  $got"
+          if [ -n "$want" ] && [ "$want" != "$got" ]; then
+            echo "::warning::Gradle did not sign with debug.keystore, so the APK is signed again with it now"
+            "$ab/apksigner" sign --ks debug.keystore --ks-pass pass:android --key-pass pass:android --ks-key-alias androiddebugkey --min-sdk-version 23 "$apk"
+            got=$(signer)
+            echo "Key after signing again:      $got"
+          fi
           if [ -z "$want" ] || [ "$want" != "$got" ]; then
-            echo "::error::The APK is NOT signed with debug.keystore, so it would not install over your old one."
+            echo "::error::The APK is NOT signed with debug.keystore, so it would not install over your old one. Saved key: $want / APK key: $got"
             exit 1
           fi
           echo "::notice::Signed with the saved key (${got:0:16}...). Build number $MUTAP_BUILD. It installs over the old app if that was made with this key."

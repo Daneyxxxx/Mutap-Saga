@@ -193,6 +193,9 @@ class MainActivity : Activity() {
             }
         }
 
+        // the game's Exit button: closes the app and removes it from the recent apps list
+        @JavascriptInterface fun exitApp() { runOnUiThread { finishAndRemoveTask() } }
+
         @JavascriptInterface fun root(): String = Environment.getExternalStorageDirectory().canonicalPath
 
         @JavascriptInterface

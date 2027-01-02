@@ -704,16 +704,84 @@ html.short .mzt .b{padding:6px 13px}
 #sI.xs h1,#sI.xs small,#sI.xs p{opacity:0!important;transition:opacity .2s}
 html.short #mzx{padding:7px 12px;font-size:11px}
 html.short #mzx svg{width:15px;height:15px}
+
+/* ===== build 42: rank graph, Mutap Browser, Browse button, results ranking page ===== */
+/* Browse Mutaps button under the four shapes */
+#sHm{--bw:clamp(104px,calc(var(--w)*.205),300px);--bh:clamp(118px,calc(var(--h)*.42),330px);--gp:clamp(10px,calc(var(--w)*.016),30px)}
+#mzd{display:flex;justify-content:center;margin-top:clamp(4px,calc(var(--h)*.012),14px);flex:none}
+#mzd .mzw{margin:0!important;animation-delay:-2.3s}
+#mzd .mzn{--ar:38,196,170;--i:1.5;width:calc(var(--bw)*1.3 + var(--gp));height:clamp(44px,calc(var(--bh)*.27),80px);flex-direction:row;gap:clamp(7px,calc(var(--bw)*.06),16px);padding:0 12px;transform:translateY(-150%) scale(.2)}
+#mzd .mzn svg{width:calc(var(--bh)*.16);height:calc(var(--bh)*.16);min-width:20px;min-height:20px}
+#mzd .mzt{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-width:0}
+html.short #mzd .mzt small{display:none}
+#mzb.go~#mzd .mzn{transform:none;opacity:1;border-radius:calc(var(--bh)*.13);transition:transform .8s cubic-bezier(.2,1.2,.4,1) .32s,opacity .3s .32s,border-radius .7s ease .32s}
+#mzb.go~#mzd .mzn:active{transform:scale(.96);transition:transform .12s}
+#mzb.nt~#mzd .mzn{transition:none!important}
+/* rank history graph */
+#rgc{gap:6px;padding-bottom:8px}
+.rgh{display:flex;gap:8px;align-items:stretch}
+.rgb2{flex:1;min-width:0;padding:6px 10px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid transparent;cursor:pointer}
+.rgb2.on{border-color:rgba(255,211,77,.7);background:rgba(255,211,77,.12)}
+.rgb2 small{display:block;font-size:9px;letter-spacing:.14em;opacity:.65;font-weight:700}.rgb2 b{font-size:17px;font-variant-numeric:tabular-nums}.rgb2.on b{color:#ffd34d}
+.rgt{flex:none;width:44px;height:44px;align-self:center;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.rgt svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rgt.on{background:#ffd34d;border-color:#ffd34d}.rgt.on svg{stroke:#2a1a00}
+.rgw{position:relative;min-height:60px}
+.rgm{padding:18px 8px;text-align:center;line-height:1.5}
+.rgl{stroke:rgba(255,255,255,.12);stroke-width:1}.rgx{fill:rgba(255,255,255,.6);font-size:10px;font-weight:600}
+.rgcl{stroke:rgba(255,255,255,.55);stroke-width:1.5;stroke-dasharray:3 3}.rgmk{fill:#1a0d2e;stroke:#ffd34d;stroke-width:3}
+.rgtp{position:absolute;display:none;pointer-events:none;padding:6px 10px;border-radius:10px;background:rgba(14,6,28,.95);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.45);white-space:nowrap;z-index:2}
+.rgtp b{display:block;font-size:12px}.rgtp small{display:block;font-size:11px;opacity:.7}
+/* Mutap Browser */
+.brh{flex-wrap:nowrap}.brvw{display:flex;gap:4px;flex:none}.brvw .b{width:40px;height:38px;padding:0;display:flex;align-items:center;justify-content:center}
+.brvw svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2}
+.brf{display:none;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}.brf.on{display:flex}
+.brfr{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.brfr small{flex:none;width:74px;font-size:9px;letter-spacing:.14em;opacity:.6;font-weight:800}
+.brfr .b{padding:6px 11px;font-size:12px;border-radius:999px}.brdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.brg{display:grid;gap:10px;align-content:start}
+.brg.sq{grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr))}.brg.cp{grid-template-columns:1fr}
+.bci{position:relative;overflow:hidden;background:linear-gradient(135deg,hsl(var(--g),55%,32%),hsl(calc(var(--g) + 50),60%,18%));flex:none}
+.bci img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bcn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:34px;opacity:.35}
+.bq{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15)}
+.bq .bci{aspect-ratio:16/10}
+.bqb{display:flex;flex-direction:column;gap:5px;padding:9px 11px 11px;flex:1}
+.bp{display:flex;align-items:center;gap:12px;padding:8px 10px 8px 8px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15)}
+.bp .bci{width:clamp(74px,calc(var(--w)*.13),130px);height:clamp(56px,calc(var(--w)*.09),84px);border-radius:999px}
+.bpb{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.bpf{flex:none;padding-right:8px}
+.bct{font-size:14px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bcs{font-size:11px;opacity:.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bcm{display:flex;flex-wrap:wrap;gap:4px 9px;align-items:center;font-size:11px;opacity:.9}
+.bcc{display:flex;flex-wrap:wrap;gap:4px}.bcc .dd{background:rgba(0,0,0,.25);font-family:inherit;cursor:default}.bcc button.dd{cursor:pointer}
+.bqf{margin-top:auto;display:flex;justify-content:flex-end;padding-top:4px}
+.bcd{padding:8px 14px;font-size:13px;border-radius:12px}.bch{font-size:12px;color:#7bffb2;font-weight:700;white-space:nowrap}
+.brp{justify-content:center;gap:14px;padding:6px 0 10px}
+/* results: ranking page (swipe left) */
+.rzq{position:absolute;left:4%;right:4%;top:6%;bottom:17%;box-sizing:border-box;padding:12px 16px;border-radius:20px;background:rgba(18,9,34,.7);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 10px 40px rgba(0,0,0,.45);
+ display:flex;flex-direction:column;justify-content:center;gap:10px;opacity:0;transform:translateX(70px);pointer-events:none;transition:opacity .4s,transform .55s cubic-bezier(.22,1,.36,1)}
+.rzw.p2 .rzq{opacity:1;transform:none;pointer-events:auto}
+.rzw.p2 .rzc,.rzw.p2 .rzr{opacity:0;transform:translateX(-70px);pointer-events:none}
+.rzqh{display:flex;align-items:baseline;gap:10px;min-width:0}.rzqh b{font-size:12px;letter-spacing:.22em;opacity:.75;flex:none}.rzqh span{font-size:12px;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rzqg{display:flex;flex-wrap:wrap;gap:8px}
+.rzt{flex:1 1 calc(25% - 8px);min-width:118px;box-sizing:border-box;padding:10px 10px 9px;border-radius:14px;background:rgba(255,255,255,.08);text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:92px;justify-content:center}
+.rzt small{font-size:10px;letter-spacing:.16em;opacity:.65;font-weight:700}
+.rzt b{font-size:min(calc(var(--h)*.075),30px);font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1}
+.rzt i{font-style:normal;font-size:13px;font-weight:800;min-height:17px;color:#7bffb2}.rzt i.dn{color:#ff8a8a}.rzt i.pop{animation:rzpop .5s cubic-bezier(.3,1.6,.5,1)}
+.rzt em{font-style:normal;font-size:11px;opacity:.6;min-height:14px}
+@keyframes rzpop{from{transform:scale(.5);opacity:0}to{transform:none;opacity:1}}
+.rzqm{min-height:18px;text-align:center;font-size:12px;opacity:.8}
+.rzpg{position:absolute;top:1.2%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;border:0;background:rgba(0,0,0,.25);color:#fff;font:700 10px system-ui,sans-serif;letter-spacing:.12em;cursor:pointer;z-index:4;opacity:.85}
+.rzpg i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35)}.rzpg i.on{background:#fff}.rzpg span{margin-left:4px}
+@media(prefers-reduced-motion:reduce){.rzq{transition:none}}
 </style></head><body><div id="iv"><div id="ivb"><video id="ivv" src="intro.mp4" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" preload="auto" playsinline webkit-playsinline disablepictureinpicture></video><div id="ivl"><div id="ivt"><i id="ivf"></i></div><div id="ivp">0%</div></div></div><div id="ivh">&#128263; tap for sound</div></div><div id="wn"><div class="wi">⚠</div><h2>WARNING</h2><p>This game has <b>flashing lights</b>, pulsing glows and fast-moving visuals. They can trigger <b>seizures</b> in people with photosensitive epilepsy, and may cause <b>eye strain, headaches, dizziness or eye twitching</b>.</p><p>If you have ever had a seizure, ask a doctor before playing. If you feel unwell at any point, stop playing right away. You can calm the effects down in Settings (Effect intensity).</p><button class="b" id="wk" disabled>Continue</button></div>
 <canvas id="c"></canvas><div id="mpb" onclick="mpc(0)"></div><div id="mp"></div><div id="vq"><div class="r"><b style="letter-spacing:.2em;flex:1">VOLUME</b><button class="b" onclick="vqClose()">Done</button></div><div>Music <span class="vmv"></span></div><input type="range" class="vmr" min="0" max="100" step="1" oninput="volIn('m',this.value)" onchange="volEnd('m')"><div>Effects <span class="vev"></span></div><input type="range" class="ver" min="0" max="100" step="1" oninput="volIn('e',this.value)" onchange="volEnd('e')"></div>
-<div class="s" id="sI" style="justify-content:center;align-items:center;text-align:center"><h1 id="ti"><span>Mutap</span><span>Saga!</span></h1><p style="opacity:.7;letter-spacing:.3em">TAP TO ENTER</p><small style="opacity:.45">build 41 · new main menu</small></div>
+<div class="s" id="sI" style="justify-content:center;align-items:center;text-align:center"><h1 id="ti"><span>Mutap</span><span>Saga!</span></h1><p style="opacity:.7;letter-spacing:.3em">TAP TO ENTER</p><small style="opacity:.45">build 42 · ranks and browser</small></div>
 <div class="s" id="sHm" onclick="hubClose(event)"><div id="mzl">MUTAP SAGA</div>
 <div id="mzb">
 <div class="mzw" style="--i:0"><button class="mzn s1" onclick="hubGo('solo')"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M20.5 17l12 7-12 7z" style="fill:#fff;stroke:none"/></svg><b>Solo</b><small>Play your mutaps</small></button></div>
 <div class="mzw" style="--i:1"><button class="mzn s2" onclick="hubGo('mp')"><svg viewBox="0 0 48 48"><circle cx="17" cy="17" r="6"/><circle cx="33" cy="19" r="5"/><path d="M5 40c0-8 5-12 12-12s12 4 12 12M30 30c6-2 13 1 13 9"/></svg><b>Multiplayer</b><small>Rooms and duels</small></button></div>
 <div class="mzw" style="--i:2"><button class="mzn s3" onclick="hubGo('prof')"><svg viewBox="0 0 48 48"><circle cx="24" cy="16" r="8"/><path d="M8 41c0-9 7-14 16-14s16 5 16 14"/></svg><b>Profile</b><small>Your stats and rank</small></button></div>
 <div class="mzw" style="--i:3"><button class="mzn s4" onclick="hubGo('set')"><svg viewBox="0 0 48 48"><path d="M7 14h34M7 24h34M7 34h34"/><circle cx="30" cy="14" r="4.5" style="fill:#fff"/><circle cx="17" cy="24" r="4.5" style="fill:#fff"/><circle cx="31" cy="34" r="4.5" style="fill:#fff"/></svg><b>Settings</b><small>Audio, gameplay, graphics</small></button></div>
-</div><div id="mzc" onclick="hubGo('prof')"></div><button id="mzx" onclick="hubExit()"><svg viewBox="0 0 24 24"><path d="M12 3v9M6.3 6.7a8 8 0 1 0 11.4 0"/></svg><span>Exit</span></button></div><div id="fdk"></div>
+</div><div id="mzd"><div class="mzw"><button class="mzn s5" onclick="hubGo('brw')"><svg viewBox="0 0 48 48"><path d="M24 7v23M14 21l10 10 10-10M8 34v5a2 2 0 0 0 2 2h28a2 2 0 0 0 2-2v-5"/></svg><span class="mzt"><b>Browse Mutaps</b><small>Download new songs</small></span></button></div></div><div id="mzc" onclick="hubGo('prof')"></div><button id="mzx" onclick="hubExit()"><svg viewBox="0 0 24 24"><path d="M12 3v9M6.3 6.7a8 8 0 1 0 11.4 0"/></svg><span>Exit</span></button></div><div id="fdk"></div>
 <div id="vzo" onclick="vzClose()"><canvas id="vzc"></canvas><div id="vzh">tap anywhere to go back</div></div>
 <div class="s" id="sM"><div class="tb"><button class="b bkb" onclick="hub()">‹ Back</button><div class="wm"><canvas id="mlg" onclick="vzOpen()"></canvas></div><div id="md"></div></div>
 <div id="sb"><div id="lc"><div id="ls"></div><div class="lac"><button class="b" onclick="fdDo(()=>edit({id:Date.now()+'',name:'New Mutap',dn:'Normal',od:5,cs:5,drop:1.4,len:0,v:2,notes:[]}))">＋ New mutap</button><button class="b" onclick="$('#imf').click()">⤓ Import</button></div></div><div id="ip"></div></div><input type="file" id="imf" multiple hidden></div>
@@ -1832,10 +1900,10 @@ ${OLS.tab=='reg'?`<div class="r">${olCt('')}</div><label class="olk"><input type
  else{const m=me||{name:S.nm,tp:0,rank:{},rs:0,rg:0,acc:0,plays:0,maps:0,id:'?',country:'',bio:''},rk=m.rank||{};
   h+=`<div class="oc"><div class="r" style="flex-wrap:nowrap;gap:12px">${olAv(m)}<div style="flex:1;min-width:0"><div style="font-size:20px;font-weight:800;overflow:hidden;text-overflow:ellipsis">${esc(m.name)} ${olFl(m.country)}</div><div class="olm">UID #${esc(m.id)}${m.owner?' · Owner':''}</div><div style="opacity:.85;font-size:13px;white-space:pre-wrap">${esc(m.bio||'')}</div></div></div>
 <div class="kg" style="margin-top:8px">${[['TOTAL TP',(m.tp||0).toFixed(2)],['GLOBAL RANK',rk.tp?'#'+rk.tp:'—'],['COUNTRY RANK',rk.cc?'#'+rk.cc:'—'],['SCORE (STANDARD)',(m.rs||0).toLocaleString()],['SCORE (GAPPED)',(m.rg||0).toLocaleString()],['ACCURACY',(m.acc||0).toFixed(2)+'%'],['RANKED PLAYS',m.plays||0],['MUTAPS SCORED',m.maps||0]].map(([k,v])=>`<div class="kv"><small>${k}</small><b>${v}</b></div>`).join('')}</div></div>
-<div class="r"><button class="b pr" style="flex:1" onclick="muOpen()">⚔ Multiplayer</button><button class="b" style="flex:1" onclick="olBrowse(0)">🎵 Ranked mutaps</button><button class="b" style="flex:1" onclick="olUpView()">⇪ Upload a mutap</button></div>
+<div class="oc" id="rgc"></div>
 <div class="oc"><div class="olh">EDIT PROFILE <span style="text-transform:none;letter-spacing:0">(your picture is changed on the website)</span></div><div class="r"><input type="text" id="opn" maxlength="20" value="${esc(m.name)}" placeholder="Name"></div><div class="r"><input type="text" id="opb" maxlength="240" value="${esc(m.bio||'')}" placeholder="Bio"></div><div class="r">${olCt(m.country||'')}<button class="b" onclick="olSave()">Save</button></div></div>
 <div class="r"><button class="b" onclick="olMe().then(olRender).catch(e=>toast(e.message))">↻ Refresh</button><button class="b" onclick="olOut()">Log out</button></div>`}
- el.innerHTML=h}
+ el.innerHTML=h;if(S.on.t&&OLS.view=='home')rgMount()}
 async function olPing(){const e=$('#osm');if(!e||OLS.view=='up')return;try{const r=await olApi('/api/ping',{ms:8000});const x=$('#osm');OLS.pst=`<span style="color:#7bffb2">● Connected</span> · ${r.online} online · ${r.ranked} ranked mutaps`;if(x)x.innerHTML=OLS.pst}catch(x){OLS.pst=`<span style="color:#ff8a8a">● ${esc(x.message)}</span> <button class="b" style="padding:2px 12px;font-size:12px" onclick="olRetry()">Retry</button>`;const y=$('#osm');if(y)y.innerHTML=OLS.pst}}
 function olRetry(){OLF=null;OLS.base='';OLS.ft=0;OLS.ct=null;OLS.pst='';if(mode=='onl')olOpen();else olSync()}
 async function olSave(){try{const me=await olApi('/api/profile',{body:{name:$('#opn').value.trim(),bio:$('#opb').value,country:$('#olc').value}});S.on.me=me;S.nm=me.name;sv();toast('Profile saved');olRender()}catch(e){toast(e.message,6000)}}
@@ -1849,25 +1917,11 @@ function olUpHtml(){const g=new Map();for(const m of maps){const k=sid(m);if(!g.
 const olUp=k=>upStart(k); /* the old one-tap upload is gone: every upload goes through the editor's rules screen */
 
 /* ---------- browse and download mutaps from the website ---------- */
-const olHave=d=>maps.some(m=>olNh(m)==d.nh);
-function olBrowse(pick){OLS.pick=!!pick;mode='obr';show('#sBr');const q=OLS.bq;
- $('#sBr').innerHTML=`<div class="r"><h1 style="font-size:20px;flex:1">${pick?'PICK A MUTAP':'WEBSITE MUTAPS'}</h1><button class="b" onclick="${pick?'muShowRoom()':'olOpen()'}">← Back</button></div>
-<div class="r" style="flex-wrap:nowrap"><input type="text" id="brq" placeholder="Search name, artist, creator or ID (#12)" value="${esc(q.q)}" onkeydown="if(event.key=='Enter'){OLS.bq.q=this.value;OLS.bq.page=1;olBrList()}"><button class="b" onclick="OLS.bq.q=$('#brq').value;OLS.bq.page=1;olBrList()">Search</button></div>
-<div class="r"><button class="b${q.st=='ranked'?' on':''}" onclick="OLS.bq.st='ranked';OLS.bq.page=1;olBrowse(OLS.pick)">✔ Ranked</button><button class="b${q.st=='pending'?' on':''}" onclick="OLS.bq.st='pending';OLS.bq.page=1;olBrowse(OLS.pick)">⏳ Pending</button><span style="flex:1"></span><div id="brp" class="r"></div></div><div id="brl" class="olist"></div>`;olBrList()}
-async function olBrList(){const q=OLS.bq,el=$('#brl');if(!el)return;el.innerHTML='<div class="olm" style="padding:24px;text-align:center">Loading…</div>';
- try{const d=await olApi(`/api/maps?status=${q.st}&q=${encodeURIComponent(q.q)}&page=${q.page}&per=10`);OLS.bl=d;if($('#brl')!==el)return;el.innerHTML=d.items.length?d.items.map(olRow).join(''):'<div class="olm" style="padding:24px;text-align:center">Nothing found.</div>';
-  const n=Math.ceil(d.total/d.per);$('#brp').innerHTML=n>1?`<button class="b" ${d.page<=1?'disabled':''} onclick="OLS.bq.page--;olBrList()">‹</button><span class="olm">${d.page} / ${n}</span><button class="b" ${d.page>=n?'disabled':''} onclick="OLS.bq.page++;olBrList()">›</button>`:`<span class="olm">${d.total} found</span>`}
- catch(e){el.innerHTML=`<div class="olm" style="padding:24px;text-align:center;color:#ff8a8a">${esc(e.message)}</div>`}}
-function olRow(m){const have=m.diffs.every(olHave);return`<div class="oc mr"><div class="mt"><b>${esc(m.name)}</b> <span class="idb">#${m.id}</span> ${m.status=='ranked'?'<span class="rkb">RANKED</span>':'<span class="rkb pd">PENDING</span>'}<div class="su">${m.art?'🎤 '+esc(m.art)+' · ':''}by ${esc(m.by)} · ${fl(m.len)} · ⬇${m.dl}</div><div class="dcs2">${m.diffs.map(d=>`<span class="dd" style="color:${fcol(d.sr)};border-color:${fcol(d.sr)}66">${esc(d.dn)} ★${d.sr.toFixed(1)}</span>`).join('')}</div></div>
-<div class="r" style="justify-content:flex-end">${OLS.pick?m.diffs.map(d=>`<button class="b pr" onclick="muPick('${m.id}',${d.i})">Use ${esc(d.dn)}</button>`).join(''):''}${have?'<span style="color:#7bffb2;font-size:13px">✔ Downloaded</span>':`<button class="b" onclick="olDl('${m.id}',this)">⬇ Download</button>`}</div></div>`}
-async function olDl(id,btn){try{if(btn){btn.disabled=true;btn.textContent='Downloading…'}const m=(OLS.bl&&OLS.bl.items.find(x=>x.id==id))||await olApi('/api/maps/'+id);const blob=await olApi('/api/maps/'+id+'/download',{blob:1,ms:240000});await impM(blob);const t=Date.now();for(const d of m.diffs)S.rk[d.nh]={id:m.id,d:d.i,s:m.status,t};sv();rm();toast('Downloaded "'+m.name+'"',3500);if(mode=='obr')olBrList();if(MU.room){muHas();if(mode=='mrm')muRoomRender()}}
- catch(e){toast(e.message||'Could not use that file',7000);if(btn){btn.disabled=false;btn.textContent='⬇ Download'}}}
-
 /* ---------- ranked plays: send the result, the server works out TP ---------- */
 function olPay(g){return{nh:olNh(g.m),mods:mdc(g.md),h:g.h.slice(),ms:g.ms,mx:g.mx,en:g.en,es:g.es,e2:g.e2,sc:Math.floor(g.sc)}}
 const RKD=document.createElement('div');async function olSub(pl,mid){const e=()=>$('#rkr')||RKD;if(!olIn()){if(e())e().innerHTML='Ranked mutap, but you are not logged in. <button class="b" onclick="olOpen()">🌐 Log in</button> to save your TP.';return}
  if(e())e().textContent='Sending to the ranking…';
- try{const r=await olApi('/api/scores',{body:pl,ms:20000});if(!r.ranked){S.rk[pl.nh]={s:r.status=='pending'?'pending':'none',t:Date.now()};sv();try{rsPlace(null)}catch(x){}if(e())e().textContent='This mutap is not ranked on the server (any more), so no TP.';return}
+ try{const r=await olApi('/api/scores',{body:pl,ms:20000});if(!r.ranked){S.rk[pl.nh]={s:r.status=='pending'?'pending':'none',t:Date.now()};sv();try{rsPlace(0)}catch(x){}if(e())e().textContent='This mutap is not ranked on the server (any more), so no TP.';return}
   const b=S.b[mid];if(b&&b.rk&&r.pb)b.tp=r.tp;S.on.me&&Object.assign(S.on.me,{tp:r.total,rank:Object.assign(S.on.me.rank||{},{tp:r.rank})});sv();
   try{rsPlace(r)}catch(x){}if(e())e().innerHTML=`<b style="color:#7bffb2">✔ Ranked</b> · TP ${r.tp.toFixed(2)}${r.pb?' · new best':' · not your best'} · profile ${r.total.toFixed(2)} TP${r.gain>.005?' (+'+r.gain.toFixed(2)+')':''} · global #${r.rank} · map #${r.mapRank}`}
  catch(x){try{rsPlace(null)}catch(y){}if(e())e().innerHTML=`${esc(x.message)} <button class="b" onclick="olRetry()">↻ Try again</button>`;MU.rpl=[pl,mid]}}
@@ -2080,7 +2134,7 @@ function muStands(){const m=MU.res,el=$('#sRs');if(!m)return;const old=$('#rss')
  d.innerHTML=`<div class="rsw"><div class="r"><b style="flex:1;letter-spacing:.16em">STANDINGS</b><button class="b" onclick="muStands()">Close</button></div><div class="olist">${m.r.map(x=>`<div class="mcp${x.u==MU.id?' self':''}"><span class="pl">${x.dnf?'—':x.rank}</span><span class="mn">${esc(x.n)} ${olFl(x.cc)}</span><span class="mmd">${muChips(x.mods||{k:[]})}</span><span class="ma">${x.dnf?'left':x.acc.toFixed(2)+'%'}</span><b class="ms">${rsN(x.sc)}</b></div>`).join('')}</div></div>`;el.appendChild(d)}
 
 /* ===================== UPDATES: Update Available popup, Find Update ===================== */
-const BUILD=41,UPD_REPO='https://github.com/Daneyxxxx/Mutap-Saga',UPD={later:0,pend:null,busy:0,open:0,dl:0,last:0,repo:''};
+const BUILD=42,UPD_REPO='https://github.com/Daneyxxxx/Mutap-Saga',UPD={later:0,pend:null,busy:0,open:0,dl:0,last:0,repo:''};
 /* which app is this: android, windows, mac, or '' for a plain browser (no updates there) */
 const olPf=()=>{try{const q=new URLSearchParams(location.search).get('pf');if(q=='android'||q=='windows'||q=='mac')return q}catch(e){}const D=window.MutapDesktop;if(D)return D.platform=='win32'?'windows':D.platform=='darwin'?'mac':'';return window.MutapNative||/Android/i.test(navigator.userAgent||'')?'android':''};
 const updMb=n=>(n/1048576).toFixed(n<10485760?2:1)+' MB',updName={android:'Android',windows:'Windows',mac:'macOS'};
@@ -2203,7 +2257,7 @@ function rzClr(){RZ.tm.forEach(clearTimeout);RZ.tm=[];cancelAnimationFrame(RZ.ra
 /* the song keeps playing, muffled, from the part you hear in the song list */
 function rzMus(m){if(!ac||!m||m.demo)return;const b=bufs[aK(m)];if(!b)return;spv();
  const f=Math.min(m.dr&&m.dr.length?Math.max(0,m.dr[0]-8):b.duration*.3,Math.max(0,b.duration-2)),s=ac.createBufferSource();s.buffer=b;s.connect(an);s.start(0,f);PV={s,m,b,t0:ac.currentTime-f,q:f}}
-function rsNew(o){
+function rsNew0(o){
  rzClr();const key=++RZ.k,g=o.g,me=(olIn()&&S.on.me)?S.on.me:{name:S.nm},col=RZC[o.r]||'#fff',acc=o.acc;
  mfNow(.05);try{rzMus(g.m)}catch(e){}
  const d=new Date(),ds=d.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'})+' · '+d.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'}),
@@ -2231,7 +2285,7 @@ function rsNew(o){
  el.addEventListener('pointerdown',e=>{if(e.target.closest('button,.rzd'))return;if(RZ.fin)RZ.fin()})}
 function rzDet(){const e=$('#rzd');if(e)e.classList.toggle('on')}
 /* the place on the map's online list arrives when the ranking answers */
-function rsPlace(r){const e=document.getElementById('rzpl');if(!e)return;if(r&&r.mapRank){e.textContent='#'+r.mapRank;e.parentNode.classList.add('on')}else if(e.textContent=='…')e.textContent='—'}
+function rsPlace0(r){const e=document.getElementById('rzpl');if(!e)return;if(r&&r.mapRank){e.textContent='#'+r.mapRank;e.parentNode.classList.add('on')}else if(e.textContent=='…')e.textContent='—'}
 
 /* ===== build 31: upload from the editor (rules screen, Ready / Left out, progress bar) + Rank Declaration ===== */
 const RDS=['Easy','Normal','Hard','Insane','Ultra Insane','Expert','Ultra Expert'],UPS={};let UP={on:0};
@@ -2726,6 +2780,7 @@ function hubGo(k){
  if(k=='solo')return go();
  if(k=='mp'){if(olIn()){FDA=performance.now()+5000;muOpen()}else olOpen();return}
  if(k=='prof')return prof();
+ if(k=='brw')return olBrowse(0);
  if(k=='set')return stg()}
 function stg(){rset();mode='set';show('#sS')}
 function bkd(){if(DRS){DRS=0;stg();return}menu()}
@@ -2797,4 +2852,119 @@ function hubExit(){if(EXB||mode!='hub')return;EXB=1;try{sv()}catch(e){}
  setTimeout(()=>{EXS={t0:performance.now(),c:0}},1350);
  setTimeout(()=>{const o=$('#fdk');o.style.transition='opacity .8s linear';o.classList.add('on')},2650);
  setTimeout(appExit,3500)}
+
+/* ===== build 42: rank graph, Mutap Browser, results ranking page ===== */
+/* ---- rank history graph (Online screen) ---- */
+const RGV={v:'g'};
+const rgAgo=n=>n<=0?'Today':n==1?'Yesterday':n+' days ago',rgN=n=>n?'#'+Math.round(n).toLocaleString():'—';
+function rgMount(){const e=$('#rgc'),me=S.on&&S.on.me;if(!e)return;if(!me||!me.id){e.innerHTML='<div class="olm" style="padding:14px;text-align:center">Loading your profile…</div>';return}
+ const c=OLS.rh;rgDraw();if(c&&c.id==me.id&&Date.now()-c.t<6e4)return;if(OLS.rhp)return;OLS.rhp=1;
+ olApi('/api/users/'+me.id+'/history',{ms:10000}).then(d=>{OLS.rh={id:me.id,t:Date.now(),d}}).catch(x=>{OLS.rh={id:me.id,t:Date.now()-55e3,d:null,er:x.message||'Could not load'}}).finally(()=>{OLS.rhp=0;if(mode=='onl'&&OLS.view=='home')rgDraw()})}
+function rgSet(v){const me=S.on.me||{};if(v=='c'&&!me.country){toast('Choose your country in Edit profile to see your country ranking',4500);return}RGV.v=v;rgDraw()}
+function rgRetry(){OLS.rh=null;rgMount()}
+function rgDraw(){const e=$('#rgc');if(!e)return;const me=S.on.me||{},c=OLS.rh,d=c&&c.id==me.id?c.d:null,er=c&&c.id==me.id?c.er:'';
+ if(RGV.v=='c'&&!me.country)RGV.v='g';const v=RGV.v,days=d?d.days:[],last=days[days.length-1];
+ const gNow=last?last.g:(me.rank&&me.rank.tp)||0,cNow=last?last.c:(me.rank&&me.rank.cc)||0;
+ e.innerHTML=`<div class="rgh"><div class="rgb2${v=='g'?' on':''}" onclick="rgSet('g')"><small>GLOBAL RANKING</small><b>${rgN(gNow)}</b></div><div class="rgb2${v=='c'?' on':''}" onclick="rgSet('c')"><small>COUNTRY RANKING</small><b>${rgN(cNow)}</b></div>
+<button class="rgt${v=='c'?' on':''}" onclick="rgSet(RGV.v=='g'?'c':'g')" title="Global / Country" aria-label="Switch between global and country ranking"><svg viewBox="0 0 48 48"><circle cx="17" cy="17" r="6"/><circle cx="33" cy="19" r="5"/><path d="M5 40c0-8 5-12 12-12s12 4 12 12M30 30c6-2 13 1 13 9"/></svg></button></div><div class="rgw" id="rgw"></div>`;
+ const w=$('#rgw'),msg=t=>{w.innerHTML=`<div class="olm rgm">${t}</div>`};
+ if(!d&&!er)return msg('Loading your rank history…');
+ if(er)return msg(`${esc(er)}<br><button class="b" style="margin-top:8px" onclick="rgRetry()">↻ Try again</button>`);
+ const pts=days.filter(x=>x[v=='g'?'g':'c']>0).map(x=>({d:x.d,v:x[v=='g'?'g':'c'],tp:x.tp}));
+ if(!pts.length)return msg('You are not on the ranking yet.<br>Play a ranked mutap and your rank line starts here.');
+ const today=Math.max(d.today,pts[pts.length-1].d),W=Math.max(220,w.clientWidth||320),H=document.documentElement.classList.contains('short')?118:150,T=12,B=22,R=14,
+  vs=pts.map(p=>p.v),mn=Math.min(...vs),mx=Math.max(...vs),lb=[rgN(mn),rgN(mx)],L=Math.min(86,12+Math.max(lb[0].length,lb[1].length)*6.4),iw=W-L-R,ih=H-T-B,x0=pts[0].d,span=Math.max(1,today-x0),
+  X=dd=>pts.length<2?L+iw/2:L+(dd-x0)/span*iw,Y=vv=>T+(mx>mn?(vv-mn)/(mx-mn):.5)*ih;
+ const line=pts.map((p,i)=>(i?'L':'M')+X(p.d).toFixed(1)+' '+Y(p.v).toFixed(1)).join(''),fx=X(pts[pts.length-1].d);
+ w.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;touch-action:pan-y">
+<defs><linearGradient id="rgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd34d" stop-opacity=".28"/><stop offset="1" stop-color="#ffd34d" stop-opacity="0"/></linearGradient></defs>
+${[0,.5,1].map(f=>`<line x1="${L}" x2="${W-R}" y1="${(T+ih*f).toFixed(1)}" y2="${(T+ih*f).toFixed(1)}" class="rgl"/>`).join('')}
+<text x="${L-7}" y="${T+4}" text-anchor="end" class="rgx">${lb[0]}</text><text x="${L-7}" y="${T+ih+4}" text-anchor="end" class="rgx">${lb[1]}</text>
+<text x="${L}" y="${H-5}" class="rgx">${rgAgo(today-x0)}</text><text x="${W-R}" y="${H-5}" text-anchor="end" class="rgx">Today</text>
+${pts.length>1?`<path d="${line}L${fx.toFixed(1)} ${T+ih}L${X(x0).toFixed(1)} ${T+ih}Z" fill="url(#rgg)"/><path d="${line}" fill="none" stroke="#ffd34d" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`:''}
+${pts.length<=40?pts.map(p=>`<circle cx="${X(p.d).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="2.6" fill="#ffd34d"/>`).join(''):''}
+<line id="rgvl" y1="${T}" y2="${T+ih}" class="rgcl"/><circle id="rgmk" r="6" class="rgmk"/></svg><div class="rgtp" id="rgtp"></div>${pts.length<2?'<div class="olm rgm" style="padding-top:2px">Your line grows by one point every day. Come back tomorrow!</div>':''}`;
+ const tp=$('#rgtp'),at=i=>{const p=pts[i],x=X(p.d),y=Y(p.v),vl=$('#rgvl'),mk=$('#rgmk');if(!vl)return;vl.setAttribute('x1',x);vl.setAttribute('x2',x);mk.setAttribute('cx',x);mk.setAttribute('cy',y);
+  tp.innerHTML=`<b>${v=='g'?'Global':'Country'} Ranking ${rgN(p.v)}</b><small>${rgAgo(today-p.d)}</small>`;tp.style.display='block';const tw=tp.offsetWidth,th=tp.offsetHeight;
+  tp.style.left=Math.max(2,Math.min(W-tw-2,x-tw/2))+'px';tp.style.top=(y-th-12>=0?y-th-12:y+14)+'px'};
+ const pick=ev=>{const r=lxRect(w),x=XY(ev)[0]-r.x;let bi=0,bd=1e9;pts.forEach((p,i)=>{const q=Math.abs(X(p.d)-x);if(q<bd){bd=q;bi=i}});at(bi)};
+ w.onpointermove=pick;w.onpointerdown=pick;w.onpointerleave=ev=>{if(ev.pointerType=='mouse')at(pts.length-1)};at(pts.length-1)}
+
+/* ---- Mutap Browser: pictures, difficulties, stars, download ---- */
+const BRS=[['new','Newest'],['dl','Most downloaded'],['plays','Most played'],['sr','Highest stars'],['len','Longest'],['name','Name A–Z']],
+ BRR=[['','Any',0,0],['a','Under 20',0,20],['b','20 – 45',20,45],['c','45 – 80',45,80],['d','80 – 130',80,130],['e','130 +',130,0]];
+const brv=()=>{try{return localStorage.getItem('mtbrv')=='cp'?'cp':'sq'}catch(e){return'sq'}},
+ brFn=()=>{const q=OLS.bq;return(q.st&&q.st!='ranked'?1:0)+(q.so&&q.so!='new'?1:0)+(q.sr?1:0)};
+const BRI={sq:'<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>',
+ cp:'<svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="6" rx="3"/><rect x="3" y="13.5" width="18" height="6" rx="3"/></svg>'};
+function brView(v){try{localStorage.setItem('mtbrv',v)}catch(e){}const l=$('#brl');if(!l)return;l.className='brg '+v;$('#brv1').classList.toggle('on',v=='sq');$('#brv2').classList.toggle('on',v=='cp');if(OLS.bl)brFill(OLS.bl)}
+function brFp(){const q=OLS.bq,f=$('#brf'),n=brFn();if(f)f.innerHTML=`<div class="brfr"><small>STATUS</small>${[['ranked','✔ Ranked'],['pending','⏳ Pending']].map(([k,t])=>`<button class="b${q.st==k?' on':''}" onclick="brSet('st','${k}')">${t}</button>`).join('')}</div>
+<div class="brfr"><small>SORT BY</small>${BRS.map(([k,t])=>`<button class="b${q.so==k?' on':''}" onclick="brSet('so','${k}')">${t}</button>`).join('')}</div>
+<div class="brfr"><small>STAR RATING</small>${BRR.map(([k,t,a])=>`<button class="b${q.sr==k?' on':''}" onclick="brSet('sr','${k}')">${k?`<i class="brdot" style="background:${fcol(a+1)}"></i>`:''}${t}</button>`).join('')}</div>
+<div class="brfr"><button class="b" onclick="OLS.bq.st='ranked';OLS.bq.so='new';OLS.bq.sr='';OLS.bq.page=1;brFp();olBrList()">Reset filters</button></div>`;
+ const b=$('#brfb');if(b){b.classList.toggle('on',!!OLS.bq.fo||n>0);b.textContent='⚙ Filters'+(n?' · '+n:'')}}
+function brSet(k,v){OLS.bq[k]=v;OLS.bq.page=1;brFp();olBrList()}
+function brFo(){OLS.bq.fo=OLS.bq.fo?0:1;const f=$('#brf');if(f)f.classList.toggle('on',!!OLS.bq.fo);brFp()}
+function brGo(){const e=$('#brq');OLS.bq.q=e?e.value:'';OLS.bq.page=1;olBrList()}
+const olHave=d=>maps.some(m=>olNh(m)==d.nh);
+function olBrowse(pick){OLS.pick=!!pick;mode='obr';show('#sBr');const q=OLS.bq,v=brv();q.so=q.so||'new';q.sr=q.sr||'';
+ $('#sBr').innerHTML=`<div class="r brh"><h1 style="font-size:20px;flex:1;min-width:0">${pick?'PICK A MUTAP':'MUTAP BROWSER'}</h1><div class="brvw"><button class="b${v=='sq'?' on':''}" id="brv1" onclick="brView('sq')" title="Squares" aria-label="Squares">${BRI.sq}</button><button class="b${v=='cp'?' on':''}" id="brv2" onclick="brView('cp')" title="Capsules" aria-label="Capsules">${BRI.cp}</button></div><button class="b" onclick="${pick?'muShowRoom()':'hub()'}">← Back</button></div>
+<div class="r" style="flex-wrap:nowrap"><input type="text" id="brq" placeholder="Search name, artist, creator or ID (#12)" value="${esc(q.q)}" onkeydown="if(event.key=='Enter')brGo()"><button class="b" onclick="brGo()">Search</button><button class="b" id="brfb" onclick="brFo()">⚙ Filters</button></div>
+<div id="brf" class="brf${q.fo?' on':''}"></div><div id="brl" class="brg ${v}"></div><div id="brp" class="r brp"></div>`;brFp();olBrList()}
+function brFill(d){const el=$('#brl');if(!el)return;el.innerHTML=d.items.length?d.items.map(olRow).join(''):'<div class="olm" style="padding:24px;text-align:center;grid-column:1/-1">Nothing found.</div>';
+ const n=Math.ceil(d.total/d.per);$('#brp').innerHTML=n>1?`<button class="b" ${d.page<=1?'disabled':''} onclick="brPg(-1)">‹</button><span class="olm">${d.page} / ${n} · ${d.total} mutaps</span><button class="b" ${d.page>=n?'disabled':''} onclick="brPg(1)">›</button>`:`<span class="olm">${d.total} found</span>`}
+function brPg(n){OLS.bq.page+=n;const s=$('#sBr');if(s)s.scrollTop=0;olBrList()}
+async function olBrList(){const q=OLS.bq,el=$('#brl');if(!el)return;const tk=OLS.bk=(OLS.bk||0)+1;el.innerHTML='<div class="olm" style="padding:24px;text-align:center;grid-column:1/-1">Loading…</div>';
+ const r=BRR.find(x=>x[0]==q.sr)||BRR[0];
+ try{const d=await olApi(`/api/maps?status=${q.st}&q=${encodeURIComponent(q.q)}&page=${q.page}&per=12&sort=${q.so||'new'}${r[2]?'&srmin='+r[2]:''}${r[3]?'&srmax='+r[3]:''}`);if(OLS.bk!=tk||$('#brl')!==el)return;OLS.bl=d;brFill(d)}
+ catch(e){if(OLS.bk==tk&&$('#brl')===el)el.innerHTML=`<div class="olm" style="padding:24px;text-align:center;color:#ff8a8a;grid-column:1/-1">${esc(e.message)}</div>`}}
+function olRow(m){const v=brv(),have=m.diffs.length&&m.diffs.every(olHave),base=olU()||'',hue=(parseInt(m.id,10)*47)%360,srs=m.diffs.map(d=>d.sr),lo=Math.min(...srs),hi=Math.max(...srs),
+  img=`<div class="bci" style="--g:${hue}"><span class="bcn">♪</span>${m.bg&&base?`<img loading="lazy" alt="" src="${base}/api/maps/${m.id}/bg" onerror="this.remove()">`:''}</div>`,
+  chips=m.diffs.map(d=>OLS.pick?`<button class="dd" style="color:${fcol(d.sr)};border-color:${fcol(d.sr)}88" title="Use ${esc(d.dn)}" onclick="muPick('${m.id}',${d.i})">${esc(d.dn)} ★${d.sr.toFixed(1)}</button>`:`<span class="dd" style="color:${fcol(d.sr)};border-color:${fcol(d.sr)}88">${esc(d.dn)} ★${d.sr.toFixed(1)}</span>`).join(''),
+  dl=have?'<span class="bch">✔ Downloaded</span>':`<button class="b pr bcd" data-dl="${m.id}" onclick="olDl('${m.id}',this)">⬇ Download</button>`,
+  info=`<b class="bct">${esc(m.name)}</b><small class="bcs">${m.art?esc(m.art)+' · ':''}mapped by ${esc(m.by)}</small>`,
+  meta=`<span class="bcm">${m.status=='ranked'?'<span class="rkb">RANKED</span>':'<span class="rkb pd">PENDING</span>'} <span>${fl(m.len)}</span> <span>⬇${m.dl}</span> <span style="color:${fcol(hi)}">★ ${lo==hi?lo.toFixed(1):lo.toFixed(1)+' – '+hi.toFixed(1)}</span></span>`;
+ return v=='sq'?`<div class="bq">${img}<div class="bqb">${info}${meta}<div class="bcc">${chips}</div><div class="bqf">${dl}</div></div></div>`
+  :`<div class="bp">${img}<div class="bpb">${info}${meta}<div class="bcc">${chips}</div></div><div class="bpf">${dl}</div></div>`}
+async function olDl(id,btn){try{if(btn){btn.disabled=true;btn.textContent='Downloading…'}const m=(OLS.bl&&OLS.bl.items.find(x=>x.id==id))||await olApi('/api/maps/'+id);const blob=await olApi('/api/maps/'+id+'/download',{blob:1,ms:240000});await impM(blob);const t=Date.now();for(const d of m.diffs)S.rk[d.nh]={id:m.id,d:d.i,s:m.status,t};sv();rm();toast('Downloaded "'+m.name+'"',3500);
+  document.querySelectorAll('[data-dl="'+id+'"]').forEach(b=>{const s=document.createElement('span');s.className='bch';s.textContent='✔ Downloaded';b.replaceWith(s)});if(MU.room){muHas();if(mode=='mrm')muRoomRender()}}
+ catch(e){toast(e.message||'Could not use that file',7000);if(btn){btn.disabled=false;btn.textContent='⬇ Download'}}}
+
+/* ---- results screen: swipe left for the ranking page ---- */
+const RZQ={st:'wait',r:null,an:0,pg:0};
+function rzAdd(o){const w=$('#rzw');if(!w)return;RZQ.k=RZ.k;RZQ.r=null;RZQ.an=0;RZQ.pg=0;cancelAnimationFrame(RZQ.raf);
+ RZQ.st=o.na?'na':!o.ork?'unr':!olIn()?'login':'wait';RZQ.mn=o.g&&o.g.m?o.g.m.name:'';
+ const tl=(id,l)=>`<div class="rzt" id="${id}"><small>${l}</small><b id="${id}v">—</b><i id="${id}d"></i><em id="${id}e"></em></div>`;
+ w.insertAdjacentHTML('beforeend',`<div class="rzq" id="rzq"><div class="rzqh"><b>YOUR RANKING</b><span>${esc(RZQ.mn)}</span></div><div class="rzqg">${tl('rq1','RANKED SCORE')}${tl('rq2','TOTAL TP')}${tl('rq3','RANK PLACE')}${tl('rq4','MUTAP RANKING')}</div><div class="rzqm" id="rzqm"></div></div>
+<button class="rzpg" id="rzpg" onclick="rzPg()" aria-label="Switch page"><i class="on"></i><i></i><span id="rzpgt">RANKING ›</span></button>`);
+ let sx=0,sy=0,st=0,ac=0;w.addEventListener('pointerdown',e=>{if(e.target.closest('button,.rzd'))return;[sx,sy]=XY(e);st=performance.now();ac=1});
+ w.addEventListener('pointerup',e=>{if(!ac)return;ac=0;const[ux,uy]=XY(e),dx=ux-sx,dy=uy-sy;if(Math.abs(dx)>46&&Math.abs(dx)>Math.abs(dy)*1.3&&performance.now()-st<1000)rzPg(dx<0?1:0)});
+ w.addEventListener('pointercancel',()=>{ac=0});rzRk()}
+function rzPg(n){const w=$('#rzw');if(!w)return;if(n==null)n=RZQ.pg?0:1;if(n&&RZ.fin)RZ.fin();RZQ.pg=n;w.classList.toggle('p2',!!n);const b=$('#rzpg');if(b){b.children[0].classList.toggle('on',!n);b.children[1].classList.toggle('on',!!n);$('#rzpgt').textContent=n?'‹ RESULTS':'RANKING ›'}
+ if(n)setTimeout(rzRk,420)}
+function rsRank(r){if(!$('#rzq'))return;if(r&&r.ranked){RZQ.st='ok';RZQ.r=r;RZQ.an=0}else if(RZQ.st!='ok')RZQ.st=r===null?'fail':'unr';rzRk()}
+const rzF=(n,d)=>d?(+n).toFixed(d):Math.round(n).toLocaleString();
+function rzSet(id,v,dl,sub,cls){const a=$('#'+id+'v'),b=$('#'+id+'d'),c=$('#'+id+'e');if(a)a.textContent=v;if(b){b.textContent=dl||'';b.className=cls||''}if(c)c.textContent=sub||''}
+function rzRk(){if(!$('#rzq')||RZ.k!=RZQ.k)return;const m=$('#rzqm'),s=RZQ.st,r=RZQ.r;
+ if(s!='ok'){['rq1','rq2','rq3','rq4'].forEach(i=>rzSet(i,s=='wait'?'…':'—'));m.innerHTML=s=='na'?'Assisted plays are not ranked, so there is no ranking to show.':s=='unr'?'This mutap is not ranked online, so it does not change your ranking.':s=='login'?'<button class="b" onclick="olOpen()">🌐 Log in</button> to see your rank, TP and ranked score.':s=='fail'?'Could not load your ranking. Check the message at the bottom and try again.':'Waiting for the ranking…';return}
+ m.textContent=r.pb?'':'Not a new best on this mutap, so your ranking stayed the same.';
+ if(RZQ.an==2)return rzFin(r);if(RZQ.an==1)return;
+ rzSet('rq1',rzF(r.rsBefore));rzSet('rq2',rzF(r.tpBefore,2));rzSet('rq3','#'+(r.rankBefore||r.rank),'',r.cc?'Country #'+r.cc:'');rzSet('rq4','#'+(r.mapRankBefore||r.mapRank));
+ if(RZQ.pg){RZQ.an=1;rzAn(r)}}
+function rzFin(r){rzSet('rq1',rzF(r.rs),r.rs>r.rsBefore?'+'+rzF(r.rs-r.rsBefore):'','','up');rzSet('rq2',rzF(r.total,2),r.gain>.005?'+'+r.gain.toFixed(2):'','','up');
+ const dk=r.rankBefore?r.rankBefore-r.rank:0;rzSet('rq3','#'+r.rank,dk>0?'▲ '+dk:dk<0?'▼ '+(-dk):'',r.cc?'Country #'+r.cc:'',dk>0?'up':dk<0?'dn':'');
+ const mk=r.mapRankBefore?r.mapRankBefore-r.mapRank:0;rzSet('rq4','#'+r.mapRank,r.mapRankBefore?(mk>0?'▲ '+mk:mk<0?'▼ '+(-mk):''):'NEW',r.mapRankBefore&&mk>0?'from #'+r.mapRankBefore:'',r.mapRankBefore?(mk>0?'up':''):'up')}
+function rzAn(r){const key=RZQ.k,t0=performance.now(),ms=RMO42()?1:1600;
+ const N=[[ 'rq1',r.rsBefore,r.rs,0],['rq2',r.tpBefore,r.total,2]],ease=p=>1-Math.pow(1-p,3);
+ const st=()=>{if(RZ.k!=key||!$('#rzq'))return;const p=Math.min(1,(performance.now()-t0)/ms),e=ease(p);
+  for(const[id,a,b,dg]of N){const v=a+(b-a)*e;rzSet(id,rzF(v,dg),b>a?'+'+rzF((b-a)*e,dg):'','',b>a?'up':'')}
+  const rk=r.rankBefore?Math.round(r.rankBefore+(r.rank-r.rankBefore)*e):r.rank;rzSet('rq3','#'+rk,'',r.cc?'Country #'+r.cc:'');
+  const mr=r.mapRankBefore?Math.round(r.mapRankBefore+(r.mapRank-r.mapRankBefore)*e):r.mapRank;rzSet('rq4','#'+mr,'','');
+  if(p<1)RZQ.raf=requestAnimationFrame(st);else{RZQ.an=2;rzFin(r);if(r.rs>r.rsBefore||r.gain>.005||r.rank<(r.rankBefore||1e9))rzPop()}};
+ RZQ.raf=requestAnimationFrame(st)}
+const RMO42=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rzPop(){document.querySelectorAll('#rzq .rzt i.up,#rzq .rzt i.dn').forEach(e=>{e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')})}
+function rsNew(o){rsNew0(o);try{rzAdd(o)}catch(e){console.error(e)}}
+function rsPlace(r){rsPlace0(r);try{rsRank(r)}catch(e){console.error(e)}}
+addEventListener('keydown',e=>{if(mode!='res'||!$('#rzq'))return;if(e.key=='ArrowRight')rzPg(1);else if(e.key=='ArrowLeft')rzPg(0)});
 </script></body></html>

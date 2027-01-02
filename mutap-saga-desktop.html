@@ -772,9 +772,20 @@ html.short #mzd .mzt small{display:none}
 .rzpg{position:absolute;top:1.2%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;border:0;background:rgba(0,0,0,.25);color:#fff;font:700 10px system-ui,sans-serif;letter-spacing:.12em;cursor:pointer;z-index:4;opacity:.85}
 .rzpg i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35)}.rzpg i.on{background:#fff}.rzpg span{margin-left:4px}
 @media(prefers-reduced-motion:reduce){.rzq{transition:none}}
+
+/* ===== build 43: clearer rank graph ===== */
+.rgh{flex-wrap:wrap}.rgb2{flex:1 1 104px}.rgb2 b{font-size:16px;white-space:nowrap}
+.rgr{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.rgr .b{padding:5px 13px;border-radius:999px;font-size:12px;font-weight:700}.rgr span{margin-left:auto;font-size:11px;opacity:.65}
+.rgx{font-size:11px;fill:rgba(255,255,255,.72)}.rgl{stroke:rgba(255,255,255,.16)}
+.rgtp{padding:8px 12px}.rgtp b{font-size:13px;margin-bottom:2px}.rgtp span{display:block;font-size:11px;opacity:.78;line-height:1.35}
+.rgst{display:flex;flex-wrap:wrap;gap:8px}.rgk2{flex:1 1 110px;box-sizing:border-box;padding:7px 10px;border-radius:12px;background:rgba(255,255,255,.07)}
+.rgk2 small{display:block;font-size:9px;letter-spacing:.14em;opacity:.6;font-weight:800}.rgk2 b{display:block;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}.rgk2 b.up{color:#7bffb2}.rgk2 b.dn{color:#ff8a8a}
+.rgk2 em{display:block;font-style:normal;font-size:10px;opacity:.6;margin-top:1px}.rgnote{flex:1 1 100%;font-size:11px;opacity:.6;line-height:1.4}
+#rgc{background:rgba(12,6,26,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.rgb2.sl{border-color:rgba(255,211,77,.75);background:rgba(255,211,77,.13)}.rgb2.sl b{color:#ffd34d}
 </style></head><body><div id="iv"><div id="ivb"><video id="ivv" src="intro.mp4" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" preload="auto" playsinline webkit-playsinline disablepictureinpicture></video><div id="ivl"><div id="ivt"><i id="ivf"></i></div><div id="ivp">0%</div></div></div><div id="ivh">&#128263; tap for sound</div></div><div id="wn"><div class="wi">⚠</div><h2>WARNING</h2><p>This game has <b>flashing lights</b>, pulsing glows and fast-moving visuals. They can trigger <b>seizures</b> in people with photosensitive epilepsy, and may cause <b>eye strain, headaches, dizziness or eye twitching</b>.</p><p>If you have ever had a seizure, ask a doctor before playing. If you feel unwell at any point, stop playing right away. You can calm the effects down in Settings (Effect intensity).</p><button class="b" id="wk" disabled>Continue</button></div>
 <canvas id="c"></canvas><div id="mpb" onclick="mpc(0)"></div><div id="mp"></div><div id="vq"><div class="r"><b style="letter-spacing:.2em;flex:1">VOLUME</b><button class="b" onclick="vqClose()">Done</button></div><div>Music <span class="vmv"></span></div><input type="range" class="vmr" min="0" max="100" step="1" oninput="volIn('m',this.value)" onchange="volEnd('m')"><div>Effects <span class="vev"></span></div><input type="range" class="ver" min="0" max="100" step="1" oninput="volIn('e',this.value)" onchange="volEnd('e')"></div>
-<div class="s" id="sI" style="justify-content:center;align-items:center;text-align:center"><h1 id="ti"><span>Mutap</span><span>Saga!</span></h1><p style="opacity:.7;letter-spacing:.3em">CLICK OR PRESS ANY KEY TO ENTER</p><small style="opacity:.45">build 42 · ranks and browser · desktop edition</small></div>
+<div class="s" id="sI" style="justify-content:center;align-items:center;text-align:center"><h1 id="ti"><span>Mutap</span><span>Saga!</span></h1><p style="opacity:.7;letter-spacing:.3em">CLICK OR PRESS ANY KEY TO ENTER</p><small style="opacity:.45">build 43 · clearer graph, music keeps going · desktop edition</small></div>
 <div class="s" id="sHm" onclick="hubClose(event)"><div id="mzl">MUTAP SAGA</div>
 <div id="mzb">
 <div class="mzw" style="--i:0"><button class="mzn s1" onclick="hubGo('solo')"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M20.5 17l12 7-12 7z" style="fill:#fff;stroke:none"/></svg><b>Solo</b><small>Play your mutaps</small></button></div>
@@ -1397,30 +1408,30 @@ function pvOut(o){const g=o.pg;if(!g||!ac){try{o.s.stop()}catch(e){}return}
  setTimeout(()=>{try{o.s.stop()}catch(e){}},PVO*1000+80)}
 function spv(){PT++;if(PV){const o=PV;PV=null;pvOut(o)}}
 /* from a song that is already decoded */
-function pvBuf(m,b,tk,sp){bus.disconnect();nb();mt0=0;const f=pvs(m,b.duration),s=ac.createBufferSource(),pg=pvG();s.buffer=b;s.connect(pg);s.start(0,f);PV={s,m,b,t0:ac.currentTime-f,q:f,pg};if(sp)PV.sp=1;
+function pvBuf(m,b,tk,sp,vc){bus.disconnect();nb();mt0=0;const f=pvPos(m,b.duration,vc),s=ac.createBufferSource(),pg=pvG();s.buffer=b;s.connect(pg);s.start(0,f);PV={s,m,b,t0:ac.currentTime-f,q:f,pg};if(sp)PV.sp=1;if(vc)PV.vc=1;
  if(!m.dr)setTimeout(()=>{if(!m.dr){m.dr=dd(b);sv()}},80)}
 /* straight from the file: the browser streams it from the preview point, so nothing waits for the whole song to be decoded */
-function pvEl(m,f,tk,sp){let u='',el,ms,pg=null;
+function pvEl(m,f,tk,sp,vc){let u='',el,ms,pg=null;
  const kill=()=>{try{el.pause()}catch(e){}try{ms.disconnect()}catch(e){}try{pg.disconnect()}catch(e){}try{el.removeAttribute('src');el.load()}catch(e){}try{URL.revokeObjectURL(u)}catch(e){}};
  try{u=URL.createObjectURL(f);el=new Audio();el.preload='auto';pg=pvG();ms=ac.createMediaElementSource(el);ms.connect(pg);el.src=u}catch(e){try{URL.revokeObjectURL(u)}catch(x){}return false}
- const st=pvs(m,0);bus.disconnect();nb();mt0=0;PV={s:{stop:kill},m,b:null,el,t0:0,q:st,pg};if(sp)PV.sp=1;
- const bad=()=>{if(PV&&PV.el===el&&tk==PT){PV=null;kill();gb(m).then(b=>{if(b&&tk==PT&&mode!='play'&&mode!='edit')pvBuf(m,b,tk,sp)}).catch(()=>0)}};
+ const st=pvPos(m,m.len||0,vc);bus.disconnect();nb();mt0=0;PV={s:{stop:kill},m,b:null,el,t0:0,q:st,pg};if(sp)PV.sp=1;if(vc)PV.vc=1;
+ const bad=()=>{if(PV&&PV.el===el&&tk==PT){PV=null;kill();gb(m).then(b=>{if(b&&tk==PT&&mode!='play'&&mode!='edit')pvBuf(m,b,tk,sp,vc)}).catch(()=>0)}};
  el.onerror=bad;
- el.addEventListener('loadedmetadata',()=>{if(tk!=PT||!isFinite(el.duration))return;const g=pvs(m,el.duration);if(el.currentTime<g-.05)el.currentTime=g},{once:true});
+ el.addEventListener('loadedmetadata',()=>{if(tk!=PT||!isFinite(el.duration))return;const g=Math.min(st,Math.max(0,el.duration-2));if(Math.abs(el.currentTime-g)>.3)el.currentTime=g},{once:true});
  try{el.currentTime=st}catch(e){}
  const p=el.play();if(p&&p.catch)p.catch(bad);return true}
 /* decode the song quietly in the background, so Play and the beat effects are ready by the time they are needed */
 function pvWarm(m){if(bufs[aK(m)])return;gb(m).then(b=>{if(b&&!m.dr){m.dr=dd(b);sv()}}).catch(()=>0)}
-async function pv(i,r,sp){const m=ml()[i];spv();const tk=PT;if(!ac||!m)return;
+async function pv(i,r,sp,vc){const m=ml()[i];if(vc==1&&m&&ac&&PV&&PV.vc&&!PV.mf&&!PV.fo&&PV.m&&aK(PV.m)==aK(m))return;spv();const tk=PT;if(!ac||!m)return;
 if(m.demo){if(r){bus.disconnect();nb();mt0=0}return}
-const k=aK(m);if(bufs[k]){if(mode=='play'||mode=='edit')return;pvBuf(m,bufs[k],tk,sp);return}
+const k=aK(m);if(bufs[k]){if(mode=='play'||mode=='edit')return;pvBuf(m,bufs[k],tk,sp,vc);return}
 let f;try{f=await ida('a'+k)}catch(e){return}
 if(!f||tk!=PT||mode=='play'||mode=='edit')return;
-if(!pvEl(m,f,tk,sp)){try{const b=await gb(m);if(b&&tk==PT&&mode!='play'&&mode!='edit')pvBuf(m,b,tk,sp)}catch(e){}return}
+if(!pvEl(m,f,tk,sp,vc)){try{const b=await gb(m);if(b&&tk==PT&&mode!='play'&&mode!='edit')pvBuf(m,b,tk,sp,vc)}catch(e){}return}
 setTimeout(()=>{if(tk==PT)pvWarm(m)},700)}
-function pvt(){if(!PV||!ac)return;const el=PV.el,q=PV.q,p=el?el.currentTime:ac.currentTime-PV.t0,L=el?el.duration:PV.b.duration;PV.q=p;for(const t of PV.m.dr||[])if(t>q&&t<=p&&p-q<.5)drop();
+function pvt(){if(!PV||!ac){pvPulse(-1);return}const el=PV.el,q=PV.q,p=el?el.currentTime:ac.currentTime-PV.t0,L=el?el.duration:PV.b.duration;PV.q=p;if(PV.vc&&p>0&&PVC&&PVC.k==aK(PV.m))PVC.pos=p;pvPulse(p);for(const t of PV.m.dr||[])if(t>q&&t<=p&&p-q<.5)drop();
 if(PV.pg&&!PV.fo&&L>0&&isFinite(L)&&p>=L-PVO){PV.fo=1;const g=PV.pg.gain,t=ac.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(0,t+Math.max(.2,L-p))}
-if(el?(el.ended||(L>0&&isFinite(L)&&p>=L-.05)):p>=L-.05){const sp=PV.sp,i=ml().indexOf(PV.m);spv();if(i>=0)pv(i,0,sp)}}
+if(el?(el.ended||(L>0&&isFinite(L)&&p>=L-.05)):p>=L-.05){const sp=PV.sp,vc=PV.vc?2:0,i=ml().indexOf(PV.m);spv();if(i>=0)pv(i,0,sp,vc)}}
 /* hit error bar: early left, late right */
 function heb(L,R,th,y){const u=Math.min(W,H),w=Math.min(W*.44,u*.8),cx=W/2,now=performance.now(),cs=['#fff','#8cf','#fa6'];X.save();
 X.globalAlpha=.18;X.fillStyle=cs[2];X.fillRect(cx-w/2,y-5,w,10);X.fillStyle=cs[1];X.fillRect(cx-w*th[1]/R/2,y-5,w*th[1]/R,10);X.fillStyle=cs[0];X.fillRect(cx-w*th[0]/R/2,y-5,w*th[0]/R,10);
@@ -1506,7 +1517,7 @@ $('#lo').oninput=e=>{if(!LM)return;LM.off=+e.target.value;$('#lov').textContent=
 $('#ld').oninput=e=>{if(!LM)return;LM.dim=+e.target.value;$('#ldv').textContent=Math.round(LM.dim*100)+'%'};
 $('#lf2').oninput=e=>{S.lf=+e.target.value;$('#lf2v').textContent=Math.round(S.lf*100)+'%'};
 /* menu + settings */
-function menu(){if(!S.tt&&!S.pf.n){S.tt=1;sv();sel=1;setTimeout(()=>toast('New here? Try the Tutorial first.'),1200)}sta();mode='menu';show('#sM');IDL=performance.now();rm();mbg();ctr(0);pv(sel);if(NP){NP=0;toast('Open Settings > General > Directory settings to reconnect your Mutap folder',6000)}try{olSync()}catch(e){}}
+function menu(){if(!S.tt&&!S.pf.n){S.tt=1;sv();sel=1;setTimeout(()=>toast('New here? Try the Tutorial first.'),1200)}sta();mode='menu';show('#sM');IDL=performance.now();rm();mbg();ctr(0);pv(sel,0,0,1);if(NP){NP=0;toast('Open Settings > General > Directory settings to reconnect your Mutap folder',6000)}try{olSync()}catch(e){}}
 const fl=v=>{v=Math.round(v||0);return Math.floor(v/60)+':'+String(v%60).padStart(2,'0')},sta=()=>document.documentElement.style.setProperty('--sa',(.9*(1-(S.sa==null?40:S.sa)/100)).toFixed(3));
 let ET=1;function etab(n){ET=n;document.querySelectorAll('#edt .b').forEach((b,i)=>b.classList.toggle('on',i==n));document.querySelectorAll('.edp').forEach((p,i)=>p.classList.toggle('cur',i==n));const b=$('.edb');if(b)b.scrollTop=0}
 let LSH='';
@@ -1517,11 +1528,11 @@ const ls=$('#ls');if(h!==LSH){ls.innerHTML=h;LSH=h}[...ls.children].forEach((e,i
 function pc(e,i){if(!e.classList.contains('sel'))pick(i)}
 function ctr(sm){const ls=$('#ls'),e=ls&&ls.querySelector('.sc.sel');if(!e)return;ls.scrollTo({top:Math.max(0,e.offsetTop-(ls.clientHeight-e.offsetHeight)/2),behavior:sm?'smooth':'auto'})}
 function swp(){const p=$('#ip');p.classList.remove('sw');void p.offsetWidth;p.classList.add('sw')}
-function pick(i){const o=ml()[sel],m=ml()[i];pks(o,m,i);sel=i;dm=null;hv=1;rm();swp();mbg();ctr(1);if(!o||sid(o)!=sid(m))pv(sel,1)}
+function pick(i){const o=ml()[sel],m=ml()[i];pks(o,m,i);sel=i;dm=null;hv=1;rm();swp();mbg();ctr(1);if(!o||sid(o)!=sid(m))pv(sel,1,0,2)}
 let dm=null,hv=0,NP=0;async function del(){const m=ml()[sel];if(m.demo)return toast('Built-in map cannot be deleted');if(dm!==m){dm=m;return toast('Tap the bin again to delete '+m.name+(m.dn?' ['+m.dn+']':''))}
 const k=aK(m);maps=maps.filter(x=>x!==m);dm=null;for(const r of R.filter(r=>r.mid==m.id))await delRep(r.id);const left=sib(m);
 if(!left.length){ida('a'+k,0,1);ida('b'+k,0,1);delete bufs[k];if(BG&&BG.id==k)ubg();if(S.ud)delete S.ud[k];qq(async()=>{const f=S.sf[k];if(f){delete S.sf[k];sv();await stDel('songs',f)}})}else{mark(k);qq(()=>stSet(left))}
-sel=Math.max(0,Math.min(sel,ml().length-1));hv=0;sv();rm();spv();pv(sel,1)}
+sel=Math.max(0,Math.min(sel,ml().length-1));hv=0;sv();rm();spv();pv(sel,1,0,2)}
 function mbl(){$('#md').innerHTML=`<button class="b" onclick="mpc(1)">⚙ MODS${mlb(mdM())?' · '+mlb(mdM()):''}</button>`}mbl();
 const bs=a=>a.map(([t,o,c])=>`<button class="b${o?' on':''}" onclick="${c};rset()">${t}</button>`).join('');
 function rset(){setTimeout(dkset,0);$('#hsr').innerHTML=bs(['Hit · synced','Hit · instant','Off'].map((t,i)=>[t,S.hsm==i,'S.hsm='+i]));$('#apx').innerHTML=bs([['On',S.apc,'S.apc=1'],['Off',!S.apc,'S.apc=0']]);$('#fti').innerHTML=bs(['Low','Medium','High'].map((t,i)=>[t,S.fi==i,'S.fi='+i+';fo(40,-1)']));$('#pxi').innerHTML=bs(['Subtle','Normal','Strong'].map((t,i)=>[t,S.pi==i,'S.pi='+i]));$('#pt').innerHTML=bs([['Battery saver',0,'pre(0)'],['Balanced',0,'pre(1)'],['Max quality',0,'pre(2)']]);
@@ -1599,7 +1610,7 @@ p.innerHTML=`<div class="ph"><h2>${esc(m.name)}</h2>${m.art?`<div class="pa">${e
 <details class="rps"><summary>REPLAYS<span>${rs.length}</span></summary>${rs.length?rs.map(r=>`<div class="rp"><b>${esc(r.player)}</b> · ${rsv(r).toLocaleString()} · ${r.acc.toFixed(2)}% · ${r.r}<div class="mu">${new Date(r.date).toLocaleDateString()} · TP ${r.tp.toFixed(1)}${mlb(r.mods)?' · '+mlb(r.mods):''}</div><div class="r"><button class="b" style="flex:1" onclick="watch('${r.id}')">▶ Watch</button><button class="b" onclick="xrp('${r.id}')">⤓ .msr</button><button class="b" onclick="drp('${r.id}')">🗑</button></div></div>`).join(''):'<div style="opacity:.6;font-size:13px">No replays yet. Finish a play to record one.</div>'}</details></div>
 <div class="pf"><button class="b pr" style="flex:2" onclick="fdDo(()=>load(ml()[sel]))">▶ Play</button><button class="b" style="flex:1" onclick="fdDo(()=>edit(ml()[sel]))">✎ Edit</button><button class="b" onclick="del()">🗑</button></div>`}
 $('#imf').onchange=async e=>{const fs=[...e.target.files];e.target.value='';let m=0,r=0,bad=0,last=null;toast('Importing…');for(const f of fs){try{if(/\.msr$/i.test(f.name))r+=await impR(f);else{last=await impM(f);m++}}catch(x){bad++}}
-if(last){sel=ml().indexOf(last[0]);hv=1;pv(sel,1)}rm();toast([m&&m+' mutap'+(m>1?'s':''),r&&r+' replay'+(r>1?'s':''),bad&&bad+' file'+(bad>1?'s':'')+' not readable'].filter(Boolean).join(' · ')||'Nothing new to import')};
+if(last){sel=ml().indexOf(last[0]);hv=1;pv(sel,1,0,2)}rm();toast([m&&m+' mutap'+(m>1?'s':''),r&&r+' replay'+(r>1?'s':''),bad&&bad+' file'+(bad>1?'s':'')+' not readable'].filter(Boolean).join(' · ')||'Nothing new to import')};
 /* ===== storage: Mutap / Songs + Replays, chosen once through the browser's folder permission ===== */
 const AN=window.MutapNative||null,ST={sup:!!(AN||window.showDirectoryPicker),root:null,songs:null,reps:null},FN='Mutap',FA='Mutap_Saga',FO='Mutap:Saga';
 /* Android app: MutapNative bridge (see android/MainActivity.kt). NF / ND copy the browser folder-handle API so the rest of the storage code is shared */
@@ -1750,7 +1761,7 @@ X.globalAlpha=al;X.fillStyle=rem<3?'#ff6a70':'#fff';X.textAlign='right';X.font=`
 const bw=pw*.8,bh=Math.max(5,u*.018),bx=cx-bw/2,bY=y0+ph*.76,fw=bw*Math.max(0,Math.min(1,rem/tot));X.fillStyle='rgba(255,255,255,.2)';X.beginPath();(X.roundRect||X.rect).call(X,bx,bY,bw,bh,bh/2);X.fill();
 X.fillStyle='#d9545a';X.beginPath();(X.roundRect||X.rect).call(X,cx-fw/2,bY,fw,bh,bh/2);X.fill();
 X.fillStyle='#fff';X.textAlign='center';X.globalAlpha=al*.7;X.font=`600 ${u*.03}px system-ui`;X.fillText('get ready for the next note',cx,y0+ph*.92);X.restore();skd(q,now,jy,u,al);if(!g.p){if(rem<1.2){if(VQS=='b')vqClose()}else{const bw=Math.min(u*.4,W*.34),bh=u*.095;vpd(cx-bw/2,y0+ph+u*.03,bw,bh,al)}}}
-async function edit(m){if(m.demo)return toast('Built-in map: tap New and import a song to make your own');await au();spv();stp();E={m,pos:0,pl:0,k:0,sn:1,dv:S.dv||4,ti:0,mq:0};$('#snb').classList.add('on');mode='edit';show('#sE');etab(m.au?1:0);$('#nm').value=m.name;$('#art').value=m.art||'';rdRender();upInfo();$('#dn').value=m.dn||'';$('#lyt').value=m.lyr||'';$('#dr').value=m.drop;$('#od').value=m.od;$('#dv').textContent=m.drop+'s';$('#ov').textContent=m.od;$('#cs').value=m.cs==null?5:m.cs;$('#csv').textContent=(+$('#cs').value).toFixed(1);$('#eac').classList.toggle('on',!!S.apc);$('#bd').value=m.dim==null?.45:m.dim;lbg(m);$('#ps').max=m.len||1;$('#ps').value=0;$('#fd').value=S.fd||0;$('#fdv').textContent=(S.fd||0)+' ms';shp();fields(m);m.tm=m.tm||[];$('#mv').value=S.mv==null?.6:S.mv;tmUI();pvUI();E.sg=JSON.stringify(m);gb(m).then(b=>{if(b){const same=E.m===m&&JSON.stringify(m)===E.sg;$('#ps').max=m.len=b.duration;if(!m.dr)m.dr=dd(b);if(same)E.sg=JSON.stringify(m)}})}
+async function edit(m){if(m.demo)return toast('Built-in map: tap New and import a song to make your own');await au();spv();PVC=null;stp();E={m,pos:0,pl:0,k:0,sn:1,dv:S.dv||4,ti:0,mq:0};$('#snb').classList.add('on');mode='edit';show('#sE');etab(m.au?1:0);$('#nm').value=m.name;$('#art').value=m.art||'';rdRender();upInfo();$('#dn').value=m.dn||'';$('#lyt').value=m.lyr||'';$('#dr').value=m.drop;$('#od').value=m.od;$('#dv').textContent=m.drop+'s';$('#ov').textContent=m.od;$('#cs').value=m.cs==null?5:m.cs;$('#csv').textContent=(+$('#cs').value).toFixed(1);$('#eac').classList.toggle('on',!!S.apc);$('#bd').value=m.dim==null?.45:m.dim;lbg(m);$('#ps').max=m.len||1;$('#ps').value=0;$('#fd').value=S.fd||0;$('#fdv').textContent=(S.fd||0)+' ms';shp();fields(m);m.tm=m.tm||[];$('#mv').value=S.mv==null?.6:S.mv;tmUI();pvUI();E.sg=JSON.stringify(m);gb(m).then(b=>{if(b){const same=E.m===m&&JSON.stringify(m)===E.sg;$('#ps').max=m.len=b.duration;if(!m.dr)m.dr=dd(b);if(same)E.sg=JSON.stringify(m)}})}
 const shp=()=>$('#sh').innerHTML=['1','2','3','4','5'].map((t,i)=>`<button class="b${E.k==i?' on':''}" onclick="E.k=${i};shp()">${t}</button>`).join('')+'<span style="opacity:.6">tap above the red line = add / tap a number = remove / drag the field to move through the song</span>';
 $('#dr').oninput=e=>{E.m.drop=+e.target.value;$('#dv').textContent=E.m.drop+'s'};
 $('#bd').oninput=e=>{E.m.dim=+e.target.value};
@@ -2134,7 +2145,7 @@ function muStands(){const m=MU.res,el=$('#sRs');if(!m)return;const old=$('#rss')
  d.innerHTML=`<div class="rsw"><div class="r"><b style="flex:1;letter-spacing:.16em">STANDINGS</b><button class="b" onclick="muStands()">Close</button></div><div class="olist">${m.r.map(x=>`<div class="mcp${x.u==MU.id?' self':''}"><span class="pl">${x.dnf?'—':x.rank}</span><span class="mn">${esc(x.n)} ${olFl(x.cc)}</span><span class="mmd">${muChips(x.mods||{k:[]})}</span><span class="ma">${x.dnf?'left':x.acc.toFixed(2)+'%'}</span><b class="ms">${rsN(x.sc)}</b></div>`).join('')}</div></div>`;el.appendChild(d)}
 
 /* ===================== UPDATES: Update Available popup, Find Update ===================== */
-const BUILD=42,UPD_REPO='https://github.com/Daneyxxxx/Mutap-Saga',UPD={later:0,pend:null,busy:0,open:0,dl:0,last:0,repo:''};
+const BUILD=43,UPD_REPO='https://github.com/Daneyxxxx/Mutap-Saga',UPD={later:0,pend:null,busy:0,open:0,dl:0,last:0,repo:''};
 /* which app is this: android, windows, mac, or '' for a plain browser (no updates there) */
 const olPf=()=>{try{const q=new URLSearchParams(location.search).get('pf');if(q=='android'||q=='windows'||q=='mac')return q}catch(e){}const D=window.MutapDesktop;if(D)return D.platform=='win32'?'windows':D.platform=='darwin'?'mac':'';return window.MutapNative||/Android/i.test(navigator.userAgent||'')?'android':''};
 const updMb=n=>(n/1048576).toFixed(n<10485760?2:1)+' MB',updName={android:'Android',windows:'Windows',mac:'macOS'};
@@ -2256,7 +2267,7 @@ const rzT=(f,ms)=>{RZ.tm.push(setTimeout(f,ms))};
 function rzClr(){RZ.tm.forEach(clearTimeout);RZ.tm=[];cancelAnimationFrame(RZ.raf);RZ.fin=null}
 /* the song keeps playing, muffled, from the part you hear in the song list */
 function rzMus(m){if(!ac||!m||m.demo)return;const b=bufs[aK(m)];if(!b)return;spv();
- const f=Math.min(m.dr&&m.dr.length?Math.max(0,m.dr[0]-8):b.duration*.3,Math.max(0,b.duration-2)),s=ac.createBufferSource();s.buffer=b;s.connect(an);s.start(0,f);PV={s,m,b,t0:ac.currentTime-f,q:f}}
+ const f=pvPos(m,b.duration,1),pg=pvG(),s=ac.createBufferSource();s.buffer=b;s.connect(pg);s.start(0,f);PV={s,m,b,t0:ac.currentTime-f,q:f,pg,vc:1,mf:1}}
 function rsNew0(o){
  rzClr();const key=++RZ.k,g=o.g,me=(olIn()&&S.on.me)?S.on.me:{name:S.nm},col=RZC[o.r]||'#fff',acc=o.acc;
  mfNow(.05);try{rzMus(g.m)}catch(e){}
@@ -2691,7 +2702,7 @@ const MTQ=[];let MTB=0;
 async function mtDrain(){if(MTB||!MTQ.length||mode!='menu')return;MTB=1;
  try{const fs=MTQ.splice(0,MTQ.length);let m=0,r=0,bad=0,last=null;toast('Importing…');
   for(const f of fs){try{if(/\.msr$/i.test(f.name))r+=await impR(f);else{last=await impM(f);m++}}catch(x){bad++}}
-  if(last){sel=ml().indexOf(last[0]);hv=1;pv(sel,1)}rm();
+  if(last){sel=ml().indexOf(last[0]);hv=1;pv(sel,1,0,2)}rm();
   toast([m&&m+' mutap'+(m>1?'s':''),r&&r+' replay'+(r>1?'s':''),bad&&bad+' file'+(bad>1?'s':'')+' not readable'].filter(Boolean).join(' · ')||'Nothing new to import')}
  catch(e){}MTB=0}
 /* Android: the app copies the file it was given and the game reads it from the bridge in pieces */
@@ -2938,41 +2949,69 @@ function hubExit(){if(EXB||mode!='hub')return;EXB=1;try{sv()}catch(e){}
  setTimeout(appExit,3500)}
 
 /* ===== build 42: rank graph, Mutap Browser, results ranking page ===== */
-/* ---- rank history graph (Online screen) ---- */
-const RGV={v:'g'};
-const rgAgo=n=>n<=0?'Today':n==1?'Yesterday':n+' days ago',rgN=n=>n?'#'+Math.round(n).toLocaleString():'—';
+/* ---- rank history graph (Online screen): whole history since the account was made ---- */
+const RGV={v:'g',r:'all'};
+const rgAgo=n=>n<=0?'Today':n==1?'Yesterday':n+' days ago',rgN=n=>n?'#'+Math.round(n).toLocaleString():'—',
+ rgD=(d,y)=>new Date(d*864e5).toLocaleDateString('en',y?{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}:{month:'short',day:'numeric',timeZone:'UTC'}),
+ rgR=[['7','7D',7],['30','30D',30],['90','90D',90],['365','1Y',365],['all','ALL',1e9]],
+ rgV2=(k,x)=>k=='t'?x.tp:k=='g'?x.g:x.c;
 function rgMount(){const e=$('#rgc'),me=S.on&&S.on.me;if(!e)return;if(!me||!me.id){e.innerHTML='<div class="olm" style="padding:14px;text-align:center">Loading your profile…</div>';return}
  const c=OLS.rh;rgDraw();if(c&&c.id==me.id&&Date.now()-c.t<6e4)return;if(OLS.rhp)return;OLS.rhp=1;
- olApi('/api/users/'+me.id+'/history',{ms:10000}).then(d=>{OLS.rh={id:me.id,t:Date.now(),d}}).catch(x=>{OLS.rh={id:me.id,t:Date.now()-55e3,d:null,er:x.message||'Could not load'}}).finally(()=>{OLS.rhp=0;if(mode=='onl'&&OLS.view=='home')rgDraw()})}
+ olApi('/api/users/'+me.id+'/history',{ms:15000}).then(d=>{OLS.rh={id:me.id,t:Date.now(),d}}).catch(x=>{OLS.rh={id:me.id,t:Date.now()-55e3,d:null,er:x.message||'Could not load'}}).finally(()=>{OLS.rhp=0;if(mode=='onl'&&OLS.view=='home')rgDraw()})}
 function rgSet(v){const me=S.on.me||{};if(v=='c'&&!me.country){toast('Choose your country in Edit profile to see your country ranking',4500);return}RGV.v=v;rgDraw()}
+function rgRng(r){RGV.r=r;rgDraw()}
 function rgRetry(){OLS.rh=null;rgMount()}
+/* nice axis numbers: 1 2 5 10 … for ranks on a log scale, 1 2 2.5 5 10 … otherwise */
+function rgTicks(lo,hi,log,n,rk){const o=[];if(log){for(let p=Math.floor(Math.log10(lo));p<=Math.ceil(Math.log10(hi));p++)for(const m of[1,2,5]){const v=m*Math.pow(10,p);if(v>=lo&&v<=hi)o.push(v)}return o}
+ const st=(()=>{const r=(hi-lo)/n,p=Math.pow(10,Math.floor(Math.log10(r||1))),f=r/p;return Math.max(rk?1:0,(f<=1?1:f<=2?2:!rk&&f<=2.5?2.5:f<=5?5:10)*p)})();for(let v=Math.ceil(lo/st)*st;v<=hi+1e-9;v+=st)o.push(+v.toFixed(6));return o}
 function rgDraw(){const e=$('#rgc');if(!e)return;const me=S.on.me||{},c=OLS.rh,d=c&&c.id==me.id?c.d:null,er=c&&c.id==me.id?c.er:'';
  if(RGV.v=='c'&&!me.country)RGV.v='g';const v=RGV.v,days=d?d.days:[],last=days[days.length-1];
- const gNow=last?last.g:(me.rank&&me.rank.tp)||0,cNow=last?last.c:(me.rank&&me.rank.cc)||0;
- e.innerHTML=`<div class="rgh"><div class="rgb2${v=='g'?' on':''}" onclick="rgSet('g')"><small>GLOBAL RANKING</small><b>${rgN(gNow)}</b></div><div class="rgb2${v=='c'?' on':''}" onclick="rgSet('c')"><small>COUNTRY RANKING</small><b>${rgN(cNow)}</b></div>
-<button class="rgt${v=='c'?' on':''}" onclick="rgSet(RGV.v=='g'?'c':'g')" title="Global / Country" aria-label="Switch between global and country ranking"><svg viewBox="0 0 48 48"><circle cx="17" cy="17" r="6"/><circle cx="33" cy="19" r="5"/><path d="M5 40c0-8 5-12 12-12s12 4 12 12M30 30c6-2 13 1 13 9"/></svg></button></div><div class="rgw" id="rgw"></div>`;
+ const gNow=last?last.g:(me.rank&&me.rank.tp)||0,cNow=last?last.c:(me.rank&&me.rank.cc)||0,tNow=last?last.tp:me.tp||0;
+ const bl=(k,t,val)=>`<div class="rgb2${v==k?' sl':''}" onclick="rgSet('${k}')"><small>${t}</small><b>${val}</b></div>`;
+ e.innerHTML=`<div class="rgh">${bl('g','GLOBAL RANKING',rgN(gNow))}${bl('c','COUNTRY RANKING',rgN(cNow))}${bl('t','TOTAL TP',tNow?tNow.toFixed(2):'—')}
+<button class="rgt${v=='c'?' on':''}" onclick="rgSet(RGV.v=='c'?'g':'c')" title="Global / Country" aria-label="Switch between global and country ranking"><svg viewBox="0 0 48 48"><circle cx="17" cy="17" r="6"/><circle cx="33" cy="19" r="5"/><path d="M5 40c0-8 5-12 12-12s12 4 12 12M30 30c6-2 13 1 13 9"/></svg></button></div>
+<div class="rgr">${rgR.map(([k,t])=>`<button class="b${RGV.r==k?' on':''}" onclick="rgRng('${k}')">${t}</button>`).join('')}<span id="rgs"></span></div><div class="rgw" id="rgw"></div><div class="rgst" id="rgst"></div>`;
  const w=$('#rgw'),msg=t=>{w.innerHTML=`<div class="olm rgm">${t}</div>`};
  if(!d&&!er)return msg('Loading your rank history…');
  if(er)return msg(`${esc(er)}<br><button class="b" style="margin-top:8px" onclick="rgRetry()">↻ Try again</button>`);
- const pts=days.filter(x=>x[v=='g'?'g':'c']>0).map(x=>({d:x.d,v:x[v=='g'?'g':'c'],tp:x.tp}));
- if(!pts.length)return msg('You are not on the ranking yet.<br>Play a ranked mutap and your rank line starts here.');
- const today=Math.max(d.today,pts[pts.length-1].d),W=Math.max(220,w.clientWidth||320),H=document.documentElement.classList.contains('short')?118:150,T=12,B=22,R=14,
-  vs=pts.map(p=>p.v),mn=Math.min(...vs),mx=Math.max(...vs),lb=[rgN(mn),rgN(mx)],L=Math.min(86,12+Math.max(lb[0].length,lb[1].length)*6.4),iw=W-L-R,ih=H-T-B,x0=pts[0].d,span=Math.max(1,today-x0),
-  X=dd=>pts.length<2?L+iw/2:L+(dd-x0)/span*iw,Y=vv=>T+(mx>mn?(vv-mn)/(mx-mn):.5)*ih;
+ const all=days.filter(x=>rgV2(v,x)>0).map(x=>({d:x.d,v:rgV2(v,x),tp:x.tp,g:x.g,c:x.c}));
+ if(!all.length)return msg('You are not on the ranking yet.<br>Play a ranked mutap and your line starts here.');
+ const today=Math.max(d.today,all[all.length-1].d),rn=(rgR.find(x=>x[0]==RGV.r)||rgR[4])[2],from=today-rn+1,pts=all.filter(p=>p.d>=from),
+  cr=d.created||all[0].d;$('#rgs').textContent='Since '+rgD(cr,1)+' · '+Math.max(1,today-cr+1)+' days';
+ if(!pts.length)return msg('No days saved in this range. Try a longer one.');
+ const rk=v!='t',vs=pts.map(p=>p.v);let mn=Math.min(...vs),mx=Math.max(...vs);const log=rk&&mx/Math.max(1,mn)>=12;
+ let lo=mn,hi=mx;if(log){lo=Math.max(1,mn/1.25);hi=mx*1.25}else{const pad=Math.max(rk?1.5:mx*.01,(mx-mn)*.12);lo=mn-pad;hi=mx+pad;if(rk)lo=Math.max(1,lo)}
+ const W=Math.max(260,w.clientWidth||340),H=document.documentElement.classList.contains('short')?170:210,T=16,B=26,R=16,fmt=x=>rk?'#'+Math.round(x).toLocaleString():x>=1000?Math.round(x).toLocaleString():x.toFixed(x<10?2:1),
+  q=f=>log?Math.log(f):f,yf=x=>{const a=q(lo),b=q(hi);return(q(x)-a)/(b-a)},ih=H-T-B,
+  Y=x=>T+(rk?yf(x):1-yf(x))*ih,ticks=rgTicks(lo,hi,log,4,rk),
+  L=Math.min(92,14+Math.max(...ticks.map(t=>fmt(t).length),4)*7),iw=W-L-R,x0=pts[0].d,span=Math.max(1,today-x0),X=dd=>pts.length<2&&span<2?L+iw/2:L+(dd-x0)/span*iw;
+ /* a date tick every 1,2,3,7,14,30,60,90,180,365 days, never more than ~6 */
+ const stp=[1,2,3,7,14,30,60,90,180,365,730].find(s=>span/s<=(W<420?4:6))||730,xt=[];for(let dd=Math.ceil(x0/stp)*stp;dd<=today;dd+=stp)xt.push(dd);
+ const yr=span>300,xl=dd=>dd==today?'Today':yr?new Date(dd*864e5).toLocaleDateString('en',{month:'short',year:'2-digit',timeZone:'UTC'}):rgD(dd);
  const line=pts.map((p,i)=>(i?'L':'M')+X(p.d).toFixed(1)+' '+Y(p.v).toFixed(1)).join(''),fx=X(pts[pts.length-1].d);
+ const bestI=rk?vs.indexOf(mn):vs.indexOf(mx),lastI=pts.length-1;
  w.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;touch-action:pan-y">
-<defs><linearGradient id="rgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd34d" stop-opacity=".28"/><stop offset="1" stop-color="#ffd34d" stop-opacity="0"/></linearGradient></defs>
-${[0,.5,1].map(f=>`<line x1="${L}" x2="${W-R}" y1="${(T+ih*f).toFixed(1)}" y2="${(T+ih*f).toFixed(1)}" class="rgl"/>`).join('')}
-<text x="${L-7}" y="${T+4}" text-anchor="end" class="rgx">${lb[0]}</text><text x="${L-7}" y="${T+ih+4}" text-anchor="end" class="rgx">${lb[1]}</text>
-<text x="${L}" y="${H-5}" class="rgx">${rgAgo(today-x0)}</text><text x="${W-R}" y="${H-5}" text-anchor="end" class="rgx">Today</text>
-${pts.length>1?`<path d="${line}L${fx.toFixed(1)} ${T+ih}L${X(x0).toFixed(1)} ${T+ih}Z" fill="url(#rgg)"/><path d="${line}" fill="none" stroke="#ffd34d" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`:''}
-${pts.length<=40?pts.map(p=>`<circle cx="${X(p.d).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="2.6" fill="#ffd34d"/>`).join(''):''}
-<line id="rgvl" y1="${T}" y2="${T+ih}" class="rgcl"/><circle id="rgmk" r="6" class="rgmk"/></svg><div class="rgtp" id="rgtp"></div>${pts.length<2?'<div class="olm rgm" style="padding-top:2px">Your line grows by one point every day. Come back tomorrow!</div>':''}`;
- const tp=$('#rgtp'),at=i=>{const p=pts[i],x=X(p.d),y=Y(p.v),vl=$('#rgvl'),mk=$('#rgmk');if(!vl)return;vl.setAttribute('x1',x);vl.setAttribute('x2',x);mk.setAttribute('cx',x);mk.setAttribute('cy',y);
-  tp.innerHTML=`<b>${v=='g'?'Global':'Country'} Ranking ${rgN(p.v)}</b><small>${rgAgo(today-p.d)}</small>`;tp.style.display='block';const tw=tp.offsetWidth,th=tp.offsetHeight;
-  tp.style.left=Math.max(2,Math.min(W-tw-2,x-tw/2))+'px';tp.style.top=(y-th-12>=0?y-th-12:y+14)+'px'};
- const pick=ev=>{const r=lxRect(w),x=XY(ev)[0]-r.x;let bi=0,bd=1e9;pts.forEach((p,i)=>{const q=Math.abs(X(p.d)-x);if(q<bd){bd=q;bi=i}});at(bi)};
- w.onpointermove=pick;w.onpointerdown=pick;w.onpointerleave=ev=>{if(ev.pointerType=='mouse')at(pts.length-1)};at(pts.length-1)}
+<defs><linearGradient id="rgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd34d" stop-opacity=".32"/><stop offset="1" stop-color="#ffd34d" stop-opacity="0"/></linearGradient></defs>
+${ticks.map(t=>`<line x1="${L}" x2="${W-R}" y1="${Y(t).toFixed(1)}" y2="${Y(t).toFixed(1)}" class="rgl"/><text x="${L-8}" y="${(Y(t)+4).toFixed(1)}" text-anchor="end" class="rgx">${fmt(t)}</text>`).join('')}
+${xt.map(dd=>`<line x1="${X(dd).toFixed(1)}" x2="${X(dd).toFixed(1)}" y1="${T+ih}" y2="${T+ih+4}" class="rgl" style="stroke:rgba(255,255,255,.4)"/><text x="${Math.min(W-R-10,Math.max(L+10,X(dd))).toFixed(1)}" y="${H-7}" text-anchor="middle" class="rgx">${xl(dd)}</text>`).join('')}
+<text x="${L+6}" y="11" class="rgx" style="font-size:10px;opacity:.6">${rk?'↑ better rank'+(log?' · log scale':''):'↑ more TP'}</text>
+${pts.length>1?`<path d="${line}L${fx.toFixed(1)} ${T+ih}L${X(x0).toFixed(1)} ${T+ih}Z" fill="url(#rgg)"/><path d="${line}" fill="none" stroke="#ffd34d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`:''}
+${pts.length<=45?pts.map(p=>`<circle cx="${X(p.d).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="3" fill="#ffd34d"/>`).join(''):''}
+${rk&&pts.length>2&&bestI!=lastI?`<circle cx="${X(pts[bestI].d).toFixed(1)}" cy="${Y(pts[bestI].v).toFixed(1)}" r="6" fill="none" stroke="#7bffb2" stroke-width="2.5"/>`:''}
+<circle cx="${fx.toFixed(1)}" cy="${Y(pts[lastI].v).toFixed(1)}" r="5" fill="#ffd34d" stroke="#fff" stroke-width="2"/>
+<line id="rgvl" y1="${T}" y2="${T+ih}" class="rgcl"/><circle id="rgmk" r="7" class="rgmk"/></svg><div class="rgtp" id="rgtp"></div>`;
+ const nm=v=='g'?'Global Ranking':v=='c'?'Country Ranking':'Total TP',tp=$('#rgtp'),at=i=>{const p=pts[i],x=X(p.d),y=Y(p.v),vl=$('#rgvl'),mk=$('#rgmk');if(!vl)return;vl.setAttribute('x1',x);vl.setAttribute('x2',x);mk.setAttribute('cx',x);mk.setAttribute('cy',y);
+  tp.innerHTML=`<b>${nm} ${rk?rgN(p.v):p.v.toFixed(2)}</b><span>${rgD(p.d,1)} · ${rgAgo(today-p.d)}</span>${rk?`<span>TP ${p.tp.toFixed(2)}</span>`:`<span>Global ${rgN(p.g)}</span>`}`;tp.style.display='block';const tw=tp.offsetWidth,th=tp.offsetHeight;
+  tp.style.left=Math.max(2,Math.min(W-tw-2,x-tw/2))+'px';tp.style.top=(y-th-14>=0?y-th-14:Math.min(H-th-2,y+16))+'px'};
+ const pick=ev=>{const r=lxRect(w),x=XY(ev)[0]-r.x;let bi=0,bd=1e9;pts.forEach((p,i)=>{const q2=Math.abs(X(p.d)-x);if(q2<bd){bd=q2;bi=i}});at(bi)};
+ w.onpointermove=pick;w.onpointerdown=pick;w.onpointerleave=ev=>{if(ev.pointerType=='mouse')at(lastI)};at(lastI);
+ /* numbers under the graph */
+ const f0=pts[0],f1=pts[lastI],ch=rk?f0.v-f1.v:f1.v-f0.v,best=pts[bestI],
+  tile=(l,val,sub,cls)=>`<div class="rgk2"><small>${l}</small><b${cls?` class="${cls}"`:''}>${val}</b><em>${sub||''}</em></div>`;
+ $('#rgst').innerHTML=tile('NOW',rk?rgN(f1.v):f1.v.toFixed(2),rgD(f1.d))+tile(rk?'BEST':'PEAK',rk?rgN(best.v):best.v.toFixed(2),rgD(best.d,1))
+  +tile('CHANGE',pts.length<2?'—':rk?(ch>0?'▲ '+Math.round(ch).toLocaleString():ch<0?'▼ '+Math.round(-ch).toLocaleString():'no change'):(ch>0?'+'+ch.toFixed(2):ch<0?ch.toFixed(2):'no change'),RGV.r=='all'?'since the start':'last '+rn+' days',ch>0?'up':ch<0?'dn':'')
+  +tile('DAYS SAVED',String(pts.length),pts.length<2?'grows by one a day':'in this range')
+  +(d.real&&pts[0].d<d.real?`<div class="rgnote">Days before ${rgD(d.real,1)} were rebuilt from your saved scores, so they can be slightly off.</div>`:'')}
 
 /* ---- Mutap Browser: pictures, difficulties, stars, download ---- */
 const BRS=[['new','Newest'],['dl','Most downloaded'],['plays','Most played'],['sr','Highest stars'],['len','Longest'],['name','Name A–Z']],
@@ -3051,4 +3090,18 @@ function rzPop(){document.querySelectorAll('#rzq .rzt i.up,#rzq .rzt i.dn').forE
 function rsNew(o){rsNew0(o);try{rzAdd(o)}catch(e){console.error(e)}}
 function rsPlace(r){rsPlace0(r);try{rsRank(r)}catch(e){console.error(e)}}
 addEventListener('keydown',e=>{if(mode!='res'||!$('#rzq'))return;if(e.key=='ArrowRight')rzPg(1);else if(e.key=='ArrowLeft')rzPg(0)});
+
+/* ===== build 43: the song you hear in the list keeps going (results, leaving and coming back), pulse on effect timing ===== */
+/* where the list preview was when it was last heard. Only changing the song (or tapping another one) starts it again from its preview point */
+let PVC=null;
+function pvPos(m,L,vc){const f=pvs(m,L);if(!vc)return f;const k=aK(m);if(vc==1&&PVC&&PVC.k==k&&PVC.pos>=f-.01&&PVC.pos<(L||1e9)-2)return PVC.pos;PVC={k,pos:f};return f}
+/* a soft pulse on the selected song capsule, only inside the effect ranges set in the editor (m.fxr), with the beat of the song */
+let PPE=null,PPV=0;
+function pvPulse(p){const m=PV&&PV.m,fe=(S.fe==null?100:S.fe)/100;let a=0;
+ if(p>=0&&m&&m.fxr&&m.fxr.length&&mode=='menu'&&fe>0){const k=aK(m),en=BE[k];
+  if(!en){if(!BP[k]&&bufs[k])beBuild(bufs[k],k)}else{const s=fxs(m.fxr,p);a=s?s*beAt(en,p)*Math.min(1.5,fe):0}}
+ PPV+=(a-PPV)*.45;if(PPV<.01)PPV=0;
+ const e=mode=='menu'?document.querySelector('#ls .sc.sel'):null;
+ if(PPE&&PPE!==e){PPE.style.scale='';PPE.style.filter='';PPE=null}
+ if(e&&(PPV>0||e.style.scale)){PPE=e;e.style.scale=PPV>0?String((1+.028*PPV).toFixed(4)):'';e.style.filter=PPV>0?'brightness('+(1+.16*PPV).toFixed(3)+')':''}}
 </script></body></html>
